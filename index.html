@@ -1433,6 +1433,62 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
 .og-cx { margin: 10px 4px 2px; font-size: 13px; line-height: 1.4; color: #17213A; } .og-cx.muted { color: #56627D; }
 .fs-btn { font: 700 12px/1 var(--font-body); padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink-2); cursor: pointer; white-space: nowrap; margin-left: 6px; }
 .fs-btn:hover { color: var(--accent); border-color: var(--accent); }
+/* v4.23: серия и цель дня */
+.sk-chip { margin-left: 6px; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: 700 12px/1 var(--font-mono); white-space: nowrap; }
+.sk-chip.cold { background: var(--surface-2); color: var(--ink-2); }
+.sk-card { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin: 0 0 14px; padding: 12px 14px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+.sk-card.risk { border-color: var(--accent); }
+.sk-fire { display: grid; justify-items: center; min-width: 58px; }
+.sk-fire b { display: flex; align-items: center; gap: 2px; font: 700 24px/1 var(--font-display); color: var(--ink); }
+.sk-fire b span { font-size: 20px; }
+.sk-fire small { margin-top: 4px; font: 600 11px/1.1 var(--font-body); color: var(--ink-2); text-align: center; }
+.sk-mid { min-width: 0; }
+.sk-mid p { margin: 0 0 8px; font: 600 13px/1.35 var(--font-body); color: var(--ink); }
+.sk-card.risk .sk-mid p { color: var(--accent); }
+.sk-week { display: flex; gap: 4px; }
+.sk-week span { display: grid; justify-items: center; gap: 3px; flex: 1 1 0; min-width: 0; font: 600 10px/1 var(--font-mono); color: var(--ink-2); }
+.sk-week i { display: block; width: 100%; max-width: 22px; height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
+.sk-week span.on i { background: var(--accent); border-color: var(--accent); }
+.sk-week span.now { color: var(--ink); font-weight: 800; }
+.sk-ring { position: relative; display: grid; justify-items: center; width: 64px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; font: inherit; }
+.sk-ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+.sk-ring circle { fill: none; stroke-width: 4.5; }
+.sk-ring .bg { stroke: var(--surface-2); }
+.sk-ring .fg { stroke: var(--accent); stroke-linecap: round; transition: stroke-dashoffset .5s ease-out; }
+.sk-ring b { position: absolute; top: 15px; left: 0; right: 0; text-align: center; font: 700 15px/1 var(--font-display); }
+.sk-ring b small { font: 600 10px var(--font-body); color: var(--ink-2); }
+.sk-ring em { margin-top: 2px; font: 600 10px/1 var(--font-body); font-style: normal; color: var(--ink-2); white-space: nowrap; }
+.sk-pop { position: fixed; z-index: 60; left: 50%; top: calc(14px + var(--tg-top, 0px)); transform: translateX(-50%); display: flex; gap: 12px; align-items: center; width: min(92vw, 400px); padding: 14px 16px; border-radius: 18px; background: var(--ink); color: var(--bg); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: skIn .35s ease-out; cursor: pointer; }
+.sk-pop.out { opacity: 0; transform: translate(-50%, -20px); transition: .35s; }
+.sk-pop-i { font-size: 30px; line-height: 1; }
+.sk-pop b { display: block; font: 700 15px/1.25 var(--font-display); }
+.sk-pop small { display: block; margin-top: 3px; font: 500 13px/1.35 var(--font-body); opacity: .85; }
+@keyframes skIn { from { opacity: 0; transform: translate(-50%, -16px); } }
+@media (min-width: 768px) { .sk-card { padding: 14px 18px; gap: 18px; } .sk-mid p { font-size: 14px; } }
+@media (max-width: 380px) { .sk-chip { display: none; } .sk-card { grid-template-columns: auto 1fr; grid-template-areas: "f r" "m m"; gap: 10px 12px; } .sk-fire { grid-area: f; justify-items: start; } .sk-ring { grid-area: r; justify-self: end; } .sk-mid { grid-area: m; } }
+/* v4.23: «Организм человека» */
+.ch-3d { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin: 12px 0 4px; }
+.ch-3d-b { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 11px 13px; border-radius: 16px; border: 1.5px solid var(--line); background: linear-gradient(135deg, #0f1b33, #17213A); color: #E8F3FA; text-align: left; font: 600 14px/1.3 var(--font-body); cursor: pointer; }
+.ch-3d-i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: rgba(79, 214, 255, .14); color: #4fd6ff; font: 700 12px var(--font-mono); }
+.ch-3d-b em { font-style: normal; color: #4fd6ff; font-weight: 700; }
+.ch-fmt { margin: 8px 0 0; font: 500 12.5px var(--font-body); color: var(--ink-2); }
+.ch-hint { display: block; margin-top: 4px; font: 500 12.5px var(--font-body); color: var(--ink-2); }
+.ch-traps > div b { color: var(--accent); }
+.ch-cats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 4px 0 10px; }
+.ch-cats span { padding: 5px 10px; border-radius: 999px; background: var(--surface-2); font: 600 13px var(--font-body); color: var(--ink); }
+.ch-cats b { color: var(--accent); margin-right: 2px; }
+.ch-m { display: grid; gap: 8px; text-align: left; }
+.ch-mr { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 9px 10px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--paper); }
+.ch-mr.ok { border-color: var(--ok); background: var(--ok-soft); } .ch-mr.no { border-color: var(--bad); background: var(--bad-soft); }
+.ch-mt { display: flex; gap: 8px; align-items: flex-start; font: 500 14.5px/1.35 var(--font-body); color: var(--ink); min-width: 0; overflow-wrap: anywhere; }
+.ch-mt i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--edge); font: 800 12px var(--font-body); font-style: normal; }
+.ch-mb { display: flex; gap: 5px; }
+.ch-mb button { width: 34px; height: 34px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px var(--font-body); cursor: pointer; }
+.ch-mb button.on { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.ch-mr.no .ch-mb button.right { border-color: var(--ok); color: var(--ok); }
+.ch-mr.no .ch-mb button.on:not(.right) { border-color: var(--bad); background: var(--bad); color: #fff; }
+@media (max-width: 360px) { .ch-mr { grid-template-columns: 1fr; } .ch-mb { justify-content: flex-end; } }
+.nk-tab { table-layout: fixed; } .nk-tab th, .nk-tab td { overflow-wrap: anywhere; }
 </style>
 </head>
 <body class="locked">
@@ -1490,7 +1546,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <header class="app-head">
     <div class="brand">
       <h1>Химбио без зубрёжки</h1>
-      <span class="ver" id="ver">v4.22</span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
+      <span class="ver" id="ver">v4.23</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
     </div>
     <div class="subj" role="group" aria-label="Предмет">
       <button type="button" id="s-chem" aria-pressed="true">Химия</button>
@@ -1557,6 +1613,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <section class="view" id="v-nauka" hidden></section>
   <section class="view" id="v-kl-teor" hidden></section>
   <section class="view" id="v-kl-del" hidden></section>
+  <section class="view" id="v-ch" hidden></section>
   <section class="view" id="v-kl-voda" hidden></section>
   <section class="view" id="v-kl-belki" hidden></section>
   <section class="view" id="v-kl-ferm" hidden></section>
@@ -1568,7 +1625,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="foot">
-    <p>Версия 4.19. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
+    <p>Версия 4.23. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
   </footer>
 </div>
 
@@ -1622,11 +1679,11 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       {"group": "4 · Многообразие органического мира", "id": "cikly", "title": "Жизненные циклы растений", "desc": "Где n, а где 2n: мхи, папоротники, голосеменные, цветковые.", "st": "скоро"},
       {"group": "4 · Многообразие органического мира", "id": "mn-zhiv", "title": "Животные", "desc": "От простейших до млекопитающих.", "st": "скоро"},
       {"group": "5 · Организм человека", "id": "anat", "lab": "anat", "title": "Анатомия 3D: тело человека", "desc": "Новое: 15 органов в разрезе. Разбери тело по полочкам, запусти сердце, нефрон и рефлекс — всё, что спрашивают в ЕГЭ.", "st": "3D · 263 структуры", "ready": true, "rel": "2026-11-22"},
-      {"group": "5 · Организм человека", "id": "ch-tkani", "title": "Ткани и органы человека", "desc": "Строение и функции тканей.", "st": "скоро"},
-      {"group": "5 · Организм человека", "id": "ch-reg", "title": "Нервная и эндокринная регуляция", "desc": "Рефлекторная дуга, гормоны.", "st": "3D уже готово · тесты скоро", "a3d": "brain"},
-      {"group": "5 · Организм человека", "id": "ch-krov", "title": "Кровь и кровообращение", "desc": "Сердце, круги кровообращения, иммунитет.", "st": "3D уже готово · тесты скоро", "a3d": "heart"},
-      {"group": "5 · Организм человека", "id": "ch-obmen", "title": "Дыхание, пищеварение, выделение", "desc": "Как работают системы органов.", "st": "3D уже готово · тесты скоро", "a3d": "nephron"},
-      {"group": "5 · Организм человека", "id": "ch-analiz", "title": "Анализаторы", "desc": "Зрение, слух, равновесие.", "st": "3D уже готово · тесты скоро", "a3d": "eye"},
+      {"group": "5 · Организм человека", "id": "ch-tkani", "title": "Ткани и органы человека", "desc": "Новое: четыре типа тканей, кожа и кости — кожа, кость, мышца и нейрон в 3D. Задания в форматах ЕГЭ.", "st": "4 сцены 3D · 20 заданий ЕГЭ", "ready": true, "rel": "2026-12-05"},
+      {"group": "5 · Организм человека", "id": "ch-reg", "title": "Нервная и эндокринная регуляция", "desc": "Новое: рефлекторная дуга, отделы мозга, вегетативная система и гормоны. Мозг и спинной мозг в 3D.", "st": "3 сцены 3D · 21 задание ЕГЭ", "ready": true, "rel": "2026-12-05"},
+      {"group": "5 · Организм человека", "id": "ch-krov", "title": "Кровь и кровообращение", "desc": "Новое: клетки крови, свёртывание, иммунитет, сердце и два круга. Сердце бьётся в 3D.", "st": "сердце в 3D · 23 задания ЕГЭ", "ready": true, "rel": "2026-12-05"},
+      {"group": "5 · Организм человека", "id": "ch-obmen", "title": "Дыхание, пищеварение, выделение", "desc": "Новое: путь воздуха, пищи и мочи. Лёгкие, желудок, ворсинка и нефрон в 3D.", "st": "5 сцен 3D · 22 задания ЕГЭ", "ready": true, "rel": "2026-12-05"},
+      {"group": "5 · Организм человека", "id": "ch-analiz", "title": "Анализаторы", "desc": "Новое: зрение, слух и равновесие — оболочки глаза, отделы уха, близорукость и дальнозоркость. Глаз в 3D.", "st": "глаз в 3D · 20 заданий ЕГЭ", "ready": true, "rel": "2026-12-05"},
       {"group": "6 · Эволюция живой природы", "id": "ev-uch", "title": "Эволюционное учение", "desc": "Движущие силы, видообразование, доказательства эволюции.", "st": "скоро"},
       {"group": "6 · Эволюция живой природы", "id": "ev-chel", "title": "Происхождение человека", "desc": "Антропогенез, предки человека.", "st": "скоро"},
       {"group": "7 · Экосистемы", "id": "eko-sist", "title": "Экосистемы и цепи питания", "desc": "Продуценты, консументы, редуценты, правило 10%.", "st": "скоро"},
@@ -2124,6 +2181,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     const showUL = state.subject === "bio" && state.tab === "learn" && state.module === "kl-ugl";
     const showNK = state.subject === "bio" && state.tab === "learn" && state.module === "kl-nk";
     const showOG = state.subject === "bio" && state.tab === "learn" && state.module === "kl-org";
+    const showCH = state.subject === "bio" && state.tab === "learn" && /^ch-(tkani|reg|krov|obmen|analiz)$/.test(state.module || "");
     const showMap = state.subject === "chem" && ((state.tab === "learn" && state.module === "organika") || chemQuiz);
     const showZ = state.subject === "chem" && state.tab === "learn" && state.module === "z32";
     const showC = state.subject === "chem" && state.tab === "learn" && state.module === "cards";
@@ -2155,8 +2213,9 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     vNK.hidden = !showNK;
     if (!showNK) cancelAnimationFrame(DNL.raf);
     vOG.hidden = !showOG;
+    vCH.hidden = !showCH;
     if (!showOG) cancelAnimationFrame(OGL.raf);
-    vList.hidden = showMap || showZ || showC || showL || showG || showE || showH || showI || showK || showR || showOV || showN || showKT || showDL || showVD || showBK || showFM || showUL || showNK || showOG || state.tab === "traps";
+    vList.hidden = showMap || showZ || showC || showL || showG || showE || showH || showI || showK || showR || showOV || showN || showKT || showDL || showVD || showBK || showFM || showUL || showNK || showOG || showCH || state.tab === "traps";
     vTraps.hidden = state.tab !== "traps";
 
     if (showMap) {
@@ -2196,6 +2255,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       else if (showUL) ulRender();
       else if (showNK) nkRender();
       else if (showOG) ogRender();
+      else if (showCH) chRender();
       else if (state.tab === "traps") renderTraps(); else renderList();
     }
     syncPeek();
@@ -2333,13 +2393,93 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     try {
       const d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
       let days = []; try { days = JSON.parse(localStorage.getItem(HB_DAYS_KEY) || "[]") || []; } catch (e) { days = []; }
-      if (!days.includes(k)) { days.push(k); if (days.length > 60) days = days.slice(-60); localStorage.setItem(HB_DAYS_KEY, JSON.stringify(days)); }
+      if (!days.includes(k)) { days.push(k); if (days.length > 60) days = days.slice(-60); localStorage.setItem(HB_DAYS_KEY, JSON.stringify(days)); hbStreakNewDay(); }
       const t0 = +localStorage.getItem("hb_up10_at") || 0;   /* когда показали первую плашку (у старых пользователей нет — тогда не ждём) */
       if (days.length >= 7 && localStorage.getItem("hb_up10_toast") && !localStorage.getItem("hb_up7") && Date.now() - t0 > 3 * 864e5) setTimeout(() => up10Show("week", days.length), 1400);
     } catch (e) {}
   }
+
+  /* ════════ v4.23: серия дней подряд и цель дня ════════
+     День засчитывается, как и раньше (hbDay): хоть один верный ответ или шаг в 3D.
+     Серия жива, пока вчера или сегодня был засчитан день. Цель дня — 5, 10 или 20 верных ответов (тап по кольцу).
+     Первый засчитанный день сегодня → один раз сообщаем боту (window.hbSk): вечером он напомнит тем, у кого серия сгорает. */
+  const HB_GOAL_KEY = "hb.goal.v1", HB_TODAY_KEY = "hb.today.v1", HB_SK_MS = [3, 7, 14, 30, 50, 100];
+  function hbDayKey(d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
+  function hbDaysList() { try { return JSON.parse(localStorage.getItem(HB_DAYS_KEY) || "[]") || []; } catch (e) { return []; } }
+  function hbStreak() {
+    const set = new Set(hbDaysList()), d = new Date(), today = set.has(hbDayKey(d));
+    if (!today) d.setDate(d.getDate() - 1);
+    let n = 0;
+    while (set.has(hbDayKey(d)) && n < 400) { n++; d.setDate(d.getDate() - 1); }
+    return { n, today };
+  }
+  function hbGoalN() { const g = +localStorage.getItem(HB_GOAL_KEY); return g === 5 || g === 10 || g === 20 ? g : 10; }
+  function hbTodayGet() { try { const t = JSON.parse(localStorage.getItem(HB_TODAY_KEY) || "{}") || {}; return t.d === hbDayKey(new Date()) ? t : { d: hbDayKey(new Date()), n: 0 }; } catch (e) { return { d: hbDayKey(new Date()), n: 0 }; } }
+  function hbCountRight() {
+    try {
+      const t = hbTodayGet(); t.n = (t.n || 0) + 1;
+      const g = hbGoalN(), hit = t.n >= g && !t.g;
+      if (hit) t.g = 1;
+      localStorage.setItem(HB_TODAY_KEY, JSON.stringify(t));
+      if (hit) setTimeout(() => hbPop("🎯", `Цель дня выполнена: ${g} верных`, `Серия — ${hbStreak().n} ${hbPlDays(hbStreak().n)} подряд. Завтра продолжаем!`), 700);
+      hbSkPaint();
+    } catch (e) {}
+  }
+  /* новый засчитанный день (зовёт hbDay) */
+  function hbStreakNewDay() {
+    const s = hbStreak();
+    hbSkPaint();
+    try { if (window.hbSk) window.hbSk(s.n); } catch (e) {}
+    if (HB_SK_MS.includes(s.n)) setTimeout(() => hbPop("🔥", `${s.n} ${hbPlDays(s.n)} подряд!`, s.n >= 7 ? "Это уже привычка. Не отпускай её до самого экзамена." : "Серия растёт. Заходи завтра — хотя бы на одно задание."), 900);
+  }
+  function hbPlDays(n) { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? "день" : m >= 2 && m <= 4 && (h < 12 || h > 14) ? "дня" : "дней"; }
+  function hbPop(ico, title, sub) {
+    try {
+      document.querySelectorAll(".sk-pop").forEach(x => x.remove());
+      const p = document.createElement("div"); p.className = "sk-pop"; p.setAttribute("role", "status");
+      p.innerHTML = `<span class="sk-pop-i" aria-hidden="true">${ico}</span><span><b>${title}</b><small>${sub}</small></span>`;
+      document.body.appendChild(p); haptic("success");
+      setTimeout(() => { p.classList.add("out"); setTimeout(() => p.remove(), 400); }, 3800);
+      p.addEventListener("click", () => p.remove());
+    } catch (e) {}
+  }
+  function hbSkPaint() {
+    try {
+      const s = hbStreak(), c = document.getElementById("sk-chip");
+      if (c) { c.hidden = s.n < 1; c.textContent = "🔥 " + s.n; c.classList.toggle("cold", !s.today); c.title = s.today ? "Серия: сегодня засчитано" : "Серия сгорит в полночь — реши хотя бы одно задание"; }
+      const card = document.getElementById("sk-card");
+      if (card) card.outerHTML = hbSkCard();
+      hbSkBind();
+    } catch (e) {}
+  }
+  function hbSkCard() {
+    const s = hbStreak(), g = hbGoalN(), t = hbTodayGet(), k = Math.min(t.n || 0, g), set = new Set(hbDaysList());
+    const R = 17, C = 2 * Math.PI * R, off = C * (1 - k / g);
+    const WD = ["вс", "пн", "вт", "ср", "чт", "пт", "сб"], days = [];
+    for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push([WD[d.getDay()], set.has(hbDayKey(d)), i === 0]); }
+    const msg = s.n === 0 ? "Реши первое задание — начнётся твоя серия."
+      : s.today ? (k >= g ? "Сегодня засчитано, цель дня выполнена ✓" : "Сегодня засчитано ✓ Добей цель дня.")
+      : "Реши хотя бы одно задание сегодня — иначе серия сгорит в полночь.";
+    return `<div class="sk-card${s.today ? "" : s.n ? " risk" : ""}" id="sk-card">
+      <div class="sk-fire"><b><span aria-hidden="true">🔥</span>${s.n}</b><small>${hbPlDays(s.n)} подряд</small></div>
+      <div class="sk-mid"><p>${msg}</p><div class="sk-week" aria-label="Последние 7 дней">${days.map(([w, on, now]) => `<span class="${on ? "on" : ""}${now ? " now" : ""}"><i></i>${w}</span>`).join("")}</div></div>
+      <button type="button" class="sk-ring" id="sk-goal" aria-label="Цель дня: ${k} из ${g} верных. Нажми, чтобы сменить цель">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${R}" class="bg"/><circle cx="20" cy="20" r="${R}" class="fg" style="stroke-dasharray:${C.toFixed(1)};stroke-dashoffset:${off.toFixed(1)}"/></svg>
+        <b>${k}<small>/${g}</small></b><em>цель дня</em></button>
+    </div>`;
+  }
+  function hbSkBind() {
+    const b = document.getElementById("sk-goal");
+    if (!b || b.dataset.on) return; b.dataset.on = "1";
+    b.addEventListener("click", () => {
+      const g = hbGoalN(), n = g === 5 ? 10 : g === 10 ? 20 : 5;
+      try { localStorage.setItem(HB_GOAL_KEY, String(n)); const t = hbTodayGet(); if ((t.n || 0) < n) { delete t.g; localStorage.setItem(HB_TODAY_KEY, JSON.stringify(t)); } } catch (e) {}
+      hbSkPaint(); toast(`Цель дня: ${n} верных ответов`);
+    });
+  }
+  window.hbStreakInfo = hbStreak;
   function hbRight(tag, q, id) {
-    hbDay();
+    hbDay(); hbCountRight();
     try {
       if (localStorage.getItem("hb_up10") === "1") return;
       let st = {};
@@ -3357,6 +3497,510 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     ["Перед мейозом II нет S-периода", "ДНК удваивается один раз — в интерфазе перед мейозом I. Поэтому после мейоза I n2c, а после мейоза II nc."],
     ["Кроссинговер — только в профазе I", "Гомологичные хромосомы обмениваются участками в профазе мейоза I. В митозе конъюгации и кроссинговера нет."],
   ];
+
+
+  /* ════════ v4.23: БИОЛОГИЯ 5 «Организм человека» — 5 тем с заданиями ЕГЭ и 3D из «Анатомии» ════════
+     Один движок на пять тем. Форматы как в ЕГЭ: один ответ, «три верных из шести», соответствие, последовательность.
+     one:   [вопрос, верный, неверный, неверный, (неверный), пояснение]
+     three: [вопрос, [[утверждение, верно?, почему], ×6]]
+     match: [вопрос, [группы], [[пункт, номер группы], …]]
+     seq:   [вопрос, [пункты в правильном порядке], пояснение] */
+  const vCH = document.getElementById("v-ch");
+  const CHK = "hb.ch.v1";
+  let chs = {};
+  try { chs = JSON.parse(localStorage.getItem(CHK) || "{}") || {}; } catch (e) { chs = {}; }
+  function chsave() { try { localStorage.setItem(CHK, JSON.stringify(chs)); } catch (e) {} }
+  const CHR = { run: null };
+  const CH = {
+    "ch-tkani": {
+      t: "Ткани и органы человека", short: "Ткани",
+      intro: "Четыре типа тканей, кожа и кости. Открой ткань в 3D, пробеги шпаргалку — и 10 заданий в форматах ЕГЭ.",
+      a3d: [["skin", "Кожа в разрезе"], ["bone", "Кость изнутри"], ["muscle", "Мышца до волокна"], ["neuron", "Нейрон"]],
+      rules: [
+        ["Эпителиальная", "Клетки плотно прилегают, межклеточного вещества мало. Покровы, слизистые, железы. Сосудов нет, быстро восстанавливается."],
+        ["Соединительная", "Много межклеточного вещества: кровь и лимфа, кость, хрящ, жировая, сухожилия и связки. Опора, транспорт, защита."],
+        ["Мышечная", "Гладкая — стенки органов и сосудов, непроизвольная. Скелетная — многоядерные волокна, произвольная. Сердечная — вставочные диски, автоматия."],
+        ["Нервная", "Нейроны (тело, дендриты, аксон) проводят импульс. Нейроглия — опора, питание и защита нейронов."],
+        ["Кожа", "Эпидермис (многослойный эпителий) → дерма (железы, рецепторы, сосуды, волосяные луковицы) → подкожная жировая клетчатка."],
+        ["Кость", "В толщину растёт за счёт надкостницы, в длину — за счёт хрящевых пластинок. Оссеин даёт упругость, соли кальция — твёрдость."],
+        ["Костный мозг", "Красный — в губчатом веществе, кроветворение. Жёлтый — жировой, в полости трубчатых костей."],
+        ["Соединения костей", "Неподвижные — швы черепа. Полуподвижные — тела позвонков через хрящевые диски. Подвижные — суставы."],
+      ],
+      traps: [
+        ["Кровь — соединительная ткань", "Её межклеточное вещество — жидкая плазма. В ЕГЭ кровь часто прячут среди «тканей внутренней среды»."],
+        ["Сердечная мышца — поперечнополосатая, но непроизвольная", "Полосатость как у скелетной, а сокращается сама — автоматия."],
+        ["Рост кости: толщина ≠ длина", "В толщину — надкостница, в длину — хрящевые (ростовые) пластинки между телом и концами кости."],
+        ["В эпидермисе нет сосудов", "Его питает дерма, поэтому неглубокая царапина не кровоточит."],
+        ["Жёлтый костный мозг не кроветворит", "Кровь образует только красный костный мозг."],
+        ["Нейроглия не проводит импульс", "Она опорная, питательная и защитная. Импульс проводят нейроны."],
+      ],
+      one: [
+        ["Какая ткань образует сухожилия?", "Плотная волокнистая соединительная", "Гладкая мышечная", "Эпителиальная", "Нервная", "Сухожилия и связки — плотная волокнистая соединительная ткань: много прочных коллагеновых волокон."],
+        ["К какому типу тканей относят кровь?", "Соединительная", "Эпителиальная", "Мышечная", "Нервная", "Межклеточное вещество крови — плазма, поэтому кровь — соединительная ткань."],
+        ["Клетки какой ткани соединены вставочными дисками?", "Сердечной мышечной", "Гладкой мышечной", "Скелетной мышечной", "Эпителиальной", "Вставочные диски связывают клетки миокарда — возбуждение быстро бежит по всему сердцу."],
+        ["Какой тканью образован эпидермис кожи?", "Многослойным эпителием", "Однослойным эпителием", "Рыхлой соединительной тканью", "Гладкой мышечной тканью", "Эпидермис — многослойный плоский эпителий, верхние клетки ороговевают и слущиваются."],
+        ["Где у взрослого человека находится красный костный мозг?", "В губчатом веществе костей", "В полости тела трубчатых костей", "В надкостнице", "В суставном хряще", "Красный костный мозг — в ячейках губчатого вещества. В полости трубчатых костей — жёлтый."],
+        ["За счёт чего кость растёт в толщину?", "Надкостницы", "Хрящевых пластинок", "Жёлтого костного мозга", "Суставного хряща", "Внутренний слой надкостницы делится и откладывает новые слои кости. Он же сращивает переломы."],
+        ["Что придаёт кости упругость?", "Органические вещества (оссеин)", "Соли кальция", "Жёлтый костный мозг", "Надкостница", "Органика — упругость, минеральные соли — твёрдость. Кость, вымоченная в кислоте, гнётся."],
+        ["Как соединены между собой тела позвонков?", "Полуподвижно — через хрящевые диски", "Неподвижно — швами", "Подвижно — суставами", "Неподвижно — срастаются", "Хрящевые межпозвоночные диски дают позвоночнику гибкость и смягчают толчки."],
+        ["Какие клетки нервной ткани выполняют опорную и питательную функции?", "Клетки нейроглии", "Вставочные нейроны", "Чувствительные нейроны", "Двигательные нейроны", "Нейроглия окружает нейроны, питает и защищает их, но импульс не проводит."],
+        ["Как называют короткие ветвящиеся отростки нейрона, по которым импульс идёт к телу клетки?", "Дендриты", "Аксоны", "Синапсы", "Нервные волокна", "Дендриты несут импульс к телу нейрона, аксон — от тела к другим клеткам."],
+        ["Где находится гладкая мышечная ткань?", "В стенках желудка и сосудов", "В двуглавой мышце плеча", "В сердце", "В мышцах языка", "Гладкие мышцы — в стенках внутренних полых органов и сосудов. Язык и бицепс — скелетная ткань, сердце — сердечная."],
+        ["В каком слое кожи лежат потовые и сальные железы?", "В дерме", "В эпидермисе", "В подкожной жировой клетчатке", "В роговом слое", "Дерма — собственно кожа: в ней железы, волосяные луковицы, рецепторы и сосуды."],
+      ],
+      three: [
+        ["Какие признаки характерны для эпителиальной ткани?", [
+          ["Клетки плотно прилегают друг к другу", true, "Да, межклеточного вещества почти нет."],
+          ["Много межклеточного вещества", false, "Это признак соединительной ткани."],
+          ["Образует покровы тела и слизистые оболочки", true, "Да, это покровный эпителий."],
+          ["Способна сокращаться", false, "Сокращается мышечная ткань."],
+          ["Образует железы", true, "Да, железистый эпителий."],
+          ["Проводит нервные импульсы", false, "Импульсы проводит нервная ткань."]]],
+        ["Какие ткани относят к соединительным?", [
+          ["Кровь", true, "Межклеточное вещество — плазма."],
+          ["Хрящ", true, "Да, опорная соединительная ткань."],
+          ["Эпидермис", false, "Это эпителий."],
+          ["Жировая ткань", true, "Да, соединительная ткань с запасом жира."],
+          ["Миокард", false, "Это сердечная мышечная ткань."],
+          ["Нейроглия", false, "Это клетки нервной ткани."]]],
+        ["Какие признаки характерны для скелетной поперечнополосатой мышечной ткани?", [
+          ["Образована многоядерными волокнами", true, "Волокно — результат слияния многих клеток."],
+          ["Сокращается произвольно", true, "Ею управляем по своей воле."],
+          ["Образует стенки сосудов", false, "Это гладкая мышечная ткань."],
+          ["Быстро сокращается и быстро утомляется", true, "Да, в отличие от гладкой."],
+          ["Клетки соединены вставочными дисками", false, "Это сердечная мышечная ткань."],
+          ["Работает только под контролем вегетативной нервной системы", false, "Скелетными мышцами управляет соматическая нервная система."]]],
+        ["Какие функции выполняет кожа?", [
+          ["Терморегуляция", true, "Потоотделение и работа сосудов кожи."],
+          ["Выделение", true, "С потом выводятся вода, соли, немного мочевины."],
+          ["Образование витамина D", true, "Под действием ультрафиолета."],
+          ["Кроветворение", false, "Кровь образует красный костный мозг."],
+          ["Основной газообмен организма", false, "Через кожу идёт лишь около 1–2% газообмена, основной — в лёгких."],
+          ["Образование жёлчи", false, "Жёлчь образует печень."]]],
+      ],
+      match: [
+        ["Установите соответствие между примером и типом ткани.", ["Эпителиальная", "Соединительная", "Мышечная"], [
+          ["Эпидермис кожи", 0], ["Хрящ", 1], ["Кровь", 1], ["Миокард", 2], ["Выстилка желудка изнутри", 0], ["Сухожилие", 1]]],
+        ["Установите соответствие между признаком и видом мышечной ткани.", ["Гладкая", "Скелетная"], [
+          ["Веретеновидные одноядерные клетки", 0], ["Многоядерные волокна", 1], ["Сокращается произвольно", 1],
+          ["Образует стенки кишечника", 0], ["Быстро утомляется", 1], ["Сокращается медленно и долго не устаёт", 0]]],
+      ],
+      seq: [
+        ["Расположите слои кожи начиная с наружного.", ["Роговой слой эпидермиса", "Ростковый слой эпидермиса", "Дерма", "Подкожная жировая клетчатка"], "Снаружи эпидермис (роговой слой сверху, ростковый — у дермы), под ним дерма, глубже всего жировая клетчатка."],
+        ["Расположите части нейрона в порядке прохождения импульса.", ["Дендрит", "Тело нейрона", "Аксон", "Нервное окончание (синапс)"], "Импульс идёт по дендриту к телу, от тела — по аксону к синапсу."],
+      ],
+    },
+
+    "ch-reg": {
+      t: "Нервная и эндокринная регуляция", short: "Регуляция",
+      intro: "Рефлекторная дуга, отделы мозга, вегетативная система и гормоны. Покрути мозг и спинной мозг в 3D — потом 10 заданий ЕГЭ.",
+      a3d: [["brain", "Головной мозг"], ["spine", "Рефлекторная дуга"], ["neuron", "Нейрон"]],
+      rules: [
+        ["Рефлекторная дуга", "Рецептор → чувствительный нейрон → вставочный (в ЦНС) → двигательный нейрон → рабочий орган."],
+        ["Спинной мозг", "Серое вещество внутри («бабочка»), белое снаружи. Задние корешки — чувствительные, передние — двигательные."],
+        ["Продолговатый мозг", "Центры дыхания и работы сердца, кашель, чихание, глотание, рвота."],
+        ["Мозжечок · средний мозг", "Мозжечок — координация и равновесие. Средний — ориентировочные рефлексы на свет и звук, тонус мышц."],
+        ["Промежуточный мозг", "Таламус — переключает чувствительные пути. Гипоталамус — голод, жажда, температура, управляет гипофизом."],
+        ["Доли коры", "Затылочная — зрение, височная — слух, теменная — кожно-мышечная чувствительность, лобная — движения и мышление."],
+        ["Вегетативная система", "Симпатическая — «бей или беги»: пульс ↑, зрачки и бронхи шире, пищеварение тормозится. Парасимпатическая — наоборот."],
+        ["Гормоны", "Инсулин снижает глюкозу, глюкагон и адреналин повышают. Тироксин (йод) — обмен веществ. Гормон роста — гипофиз."],
+      ],
+      traps: [
+        ["Вставочные нейроны — только в ЦНС", "В головном и спинном мозге. Тела чувствительных нейронов — в спинномозговых узлах."],
+        ["Задние корешки — чувствительные", "Передние — двигательные. Перепутать их — классическая ошибка."],
+        ["Гипоталамус ≠ гипофиз", "Гипоталамус — отдел промежуточного мозга. Гипофиз — железа под ним, которой он управляет."],
+        ["Поджелудочная — смешанной секреции", "Инсулин и глюкагон — в кровь, пищеварительный сок — в двенадцатиперстную кишку."],
+        ["Симпатическая система тормозит пищеварение", "При стрессе не до еды: слюны и соков меньше, перистальтика слабее."],
+        ["Дыхательный центр — в продолговатом мозге", "Не в мозжечке и не в коре."],
+        ["Гормон роста: детство ≠ взрослый", "Избыток в детстве — гигантизм, у взрослого — акромегалия. Недостаток в детстве — карликовость."],
+      ],
+      one: [
+        ["В каком отделе мозга находится дыхательный центр?", "В продолговатом мозге", "В мозжечке", "В среднем мозге", "В лобной доле коры", "Продолговатый мозг — центры дыхания, работы сердца и защитных рефлексов."],
+        ["Какой отдел мозга обеспечивает координацию движений и равновесие?", "Мозжечок", "Продолговатый мозг", "Гипоталамус", "Таламус", "При повреждении мозжечка движения становятся размашистыми и неточными."],
+        ["В какой доле коры находится зрительная зона?", "В затылочной", "В височной", "В теменной", "В лобной", "Затылочная — зрение, височная — слух."],
+        ["К какому заболеванию приводит недостаток инсулина?", "Сахарному диабету", "Базедовой болезни", "Карликовости", "Кретинизму", "Без инсулина глюкоза не уходит из крови в клетки, её уровень в крови растёт."],
+        ["Какой гормон поджелудочной железы повышает уровень глюкозы в крови?", "Глюкагон", "Инсулин", "Тироксин", "Вазопрессин", "Глюкагон расщепляет гликоген печени до глюкозы — антагонист инсулина."],
+        ["К чему приводит избыток гормона роста у взрослого человека?", "К акромегалии", "К гигантизму", "К карликовости", "К микседеме", "У взрослого кости в длину уже не растут — разрастаются кисти, стопы, черты лица."],
+        ["Какой отдел вегетативной нервной системы сужает зрачок и усиливает перистальтику?", "Парасимпатический", "Симпатический", "Соматическая нервная система", "Спинномозговые нервы", "Парасимпатическая система — режим покоя и пищеварения."],
+        ["Где находятся тела двигательных нейронов спинного мозга?", "В передних рогах серого вещества", "В задних рогах серого вещества", "В белом веществе", "В спинномозговых узлах", "Передние рога — двигательные нейроны, их аксоны выходят через передние корешки."],
+        ["Где лежат тела чувствительных нейронов спинномозговых нервов?", "В спинномозговых узлах", "В передних рогах", "В белом веществе", "В продолговатом мозге", "Спинномозговой узел — утолщение на заднем корешке."],
+        ["В состав какого гормона входит йод?", "Тироксина", "Инсулина", "Адреналина", "Гормона роста", "Тироксин — гормон щитовидной железы. Без йода в пище развивается зоб."],
+        ["Какая железа внутренней секреции расположена над почками?", "Надпочечник", "Щитовидная", "Гипофиз", "Эпифиз", "Мозговое вещество надпочечников выделяет адреналин."],
+        ["Какой отдел мозга регулирует голод, жажду, температуру тела и работу гипофиза?", "Гипоталамус", "Таламус", "Мозжечок", "Мост", "Гипоталамус — главный центр гомеостаза и связь нервной системы с эндокринной."],
+        ["В какой доле коры находится зона кожно-мышечной чувствительности?", "В теменной", "В лобной", "В затылочной", "В височной", "Задняя центральная извилина теменной доли."],
+      ],
+      three: [
+        ["Какие эффекты вызывает возбуждение симпатической нервной системы?", [
+          ["Учащение сердцебиения", true, "Сердце работает сильнее и чаще."],
+          ["Расширение зрачков", true, "Глаз пропускает больше света."],
+          ["Усиление выделения пищеварительных соков", false, "Это парасимпатический эффект — симпатическая тормозит пищеварение."],
+          ["Расширение бронхов", true, "В лёгкие поступает больше воздуха."],
+          ["Замедление сердцебиения", false, "Это парасимпатический эффект."],
+          ["Сужение зрачков", false, "Это парасимпатический эффект."]]],
+        ["Какие железы относят к железам внутренней секреции?", [
+          ["Гипофиз", true, "Выделяет гормоны в кровь."],
+          ["Щитовидная железа", true, "Тироксин — в кровь."],
+          ["Слюнные железы", false, "Это железы внешней секреции: слюна идёт по протокам в рот."],
+          ["Надпочечники", true, "Адреналин — в кровь."],
+          ["Потовые железы", false, "Внешняя секреция: пот выходит на поверхность кожи."],
+          ["Печень", false, "Жёлчь идёт по протоку в кишку — внешняя секреция."]]],
+        ["Какие функции выполняет продолговатый мозг?", [
+          ["Содержит дыхательный центр", true, "Да."],
+          ["Регулирует работу сердца и сосудов", true, "Да, сердечно-сосудистый центр."],
+          ["Отвечает за кашель и чихание", true, "Да, защитные рефлексы."],
+          ["Координирует движения", false, "Это мозжечок."],
+          ["Формирует зрительные ощущения", false, "Это затылочная доля коры."],
+          ["Формирует чувство голода и жажды", false, "Это гипоталамус."]]],
+      ],
+      match: [
+        ["Установите соответствие между гормоном и железой.", ["Поджелудочная", "Щитовидная", "Надпочечники", "Гипофиз"], [
+          ["Инсулин", 0], ["Глюкагон", 0], ["Тироксин", 1], ["Адреналин", 2], ["Гормон роста", 3], ["Кальцитонин", 1]]],
+        ["Установите соответствие между функцией и отделом мозга.", ["Продолговатый", "Мозжечок", "Гипоталамус"], [
+          ["Дыхательный центр", 0], ["Координация движений", 1], ["Терморегуляция", 2], ["Кашель и чихание", 0], ["Равновесие тела", 1], ["Чувство голода и жажды", 2]]],
+        ["Установите соответствие между эффектом и отделом вегетативной нервной системы.", ["Симпатический", "Парасимпатический"], [
+          ["Учащение пульса", 0], ["Сужение зрачка", 1], ["Усиление слюноотделения", 1], ["Расширение бронхов", 0], ["Замедление пульса", 1], ["Повышение давления", 0]]],
+      ],
+      seq: [
+        ["Расположите элементы рефлекторной дуги рефлекса отдёргивания руки от горячего в правильном порядке.", ["Болевой рецептор кожи", "Чувствительный нейрон", "Вставочный нейрон спинного мозга", "Двигательный нейрон", "Мышца-сгибатель"], "Импульс всегда идёт от рецептора через ЦНС к рабочему органу."],
+        ["Расположите отделы головного мозга, начиная от спинного мозга.", ["Продолговатый мозг", "Мост", "Средний мозг", "Промежуточный мозг", "Большие полушария"], "Продолговатый мозг продолжает спинной, большие полушария — самый верхний отдел."],
+      ],
+    },
+
+    "ch-krov": {
+      t: "Кровь и кровообращение", short: "Кровь",
+      intro: "Клетки крови, свёртывание, иммунитет, сердце и два круга. Запусти сердце в 3D — потом 10 заданий ЕГЭ.",
+      a3d: [["heart", "Сердце: камеры, клапаны, круги"]],
+      rules: [
+        ["Эритроциты", "Двояковогнутые, без ядра, с гемоглобином — переносят O₂ и CO₂. Образуются в красном костном мозге, живут около 120 дней."],
+        ["Лейкоциты и тромбоциты", "Лейкоциты — с ядром: фагоцитоз (Мечников), антитела (лимфоциты). Тромбоциты — безъядерные пластинки, свёртывание."],
+        ["Свёртывание", "Тромбоциты разрушаются → протромбин → тромбин (нужен Ca²⁺) → растворимый фибриноген → нити фибрина → тромб."],
+        ["Иммунитет", "Вакцина (ослабленные или убитые микробы) → активный, надолго. Сыворотка (готовые антитела) → пассивный, быстро и ненадолго."],
+        ["Сердце", "4 камеры. Самая толстая стенка — у левого желудочка. Слева двустворчатый клапан, справа трёхстворчатый, у артерий — полулунные."],
+        ["Цикл сердца — 0,8 с", "Сокращение предсердий 0,1 с → сокращение желудочков 0,3 с → общая пауза 0,4 с. Водитель ритма — в правом предсердии."],
+        ["Большой круг", "Левый желудочек → аорта → артерии → капилляры органов → вены → полые вены → правое предсердие."],
+        ["Малый круг", "Правый желудочек → лёгочные артерии (венозная кровь) → капилляры лёгких → лёгочные вены (артериальная) → левое предсердие."],
+      ],
+      traps: [
+        ["Лёгочные артерии несут венозную кровь", "А лёгочные вены — артериальную. Артерия — сосуд ОТ сердца, а не «сосуд с артериальной кровью»."],
+        ["Эритроциты человека без ядра", "Лейкоциты — с ядром. У лягушки эритроциты ядерные — ловушка в заданиях на сравнение."],
+        ["Вакцина — активный, сыворотка — пассивный", "Активный: организм сам делает антитела. Пассивный: антитела вводят готовыми."],
+        ["Скорость — в капиллярах, давление — в полых венах", "Скорость крови минимальна в капиллярах, давление минимально в полых венах."],
+        ["Фибриноген растворим, фибрин — нет", "Тромб — это нити фибрина с застрявшими клетками крови."],
+        ["Большой круг — из левого желудочка", "Малый — из правого. Оба заканчиваются в предсердиях: большой — в правом, малый — в левом."],
+      ],
+      one: [
+        ["В какой камере сердца начинается большой круг кровообращения?", "В левом желудочке", "В правом желудочке", "В левом предсердии", "В правом предсердии", "Из левого желудочка кровь выходит в аорту."],
+        ["Где заканчивается малый круг кровообращения?", "В левом предсердии", "В правом предсердии", "В левом желудочке", "В правом желудочке", "Лёгочные вены приносят артериальную кровь в левое предсердие."],
+        ["Какая кровь течёт по лёгочной артерии?", "Венозная", "Артериальная", "Смешанная", "Венозная: правый желудочек отправляет в лёгкие кровь, бедную кислородом."],
+        ["Какие клетки крови способны к фагоцитозу?", "Лейкоциты", "Эритроциты", "Тромбоциты", "Клетки эндотелия", "Фагоцитоз открыл И. И. Мечников — лейкоциты захватывают и переваривают микробов."],
+        ["Какой белок плазмы превращается в нити фибрина?", "Фибриноген", "Гемоглобин", "Протромбин", "Альбумин", "Тромбин превращает растворимый фибриноген в нерастворимый фибрин."],
+        ["Какой иммунитет формируется после введения вакцины?", "Искусственный активный", "Искусственный пассивный", "Естественный врождённый", "Естественный приобретённый", "Организм сам вырабатывает антитела на антигены вакцины."],
+        ["Что содержит лечебная сыворотка?", "Готовые антитела", "Ослабленных микробов", "Антигены возбудителя", "Эритроциты донора", "Сыворотку вводят, когда помощь нужна сразу: антитела действуют быстро, но недолго."],
+        ["Где скорость движения крови самая низкая?", "В капиллярах", "В аорте", "В полых венах", "В крупных артериях", "Общий просвет капилляров огромен, кровь течёт медленно — успевает обмен веществ."],
+        ["У какой камеры сердца самая толстая стенка?", "У левого желудочка", "У правого желудочка", "У левого предсердия", "У правого предсердия", "Левый желудочек гонит кровь по большому кругу — ему нужна самая мощная мышца."],
+        ["Какой клапан находится между левым предсердием и левым желудочком?", "Двустворчатый", "Трёхстворчатый", "Полулунный", "Клапан полой вены", "Слева — двустворчатый (митральный), справа — трёхстворчатый."],
+        ["Где у взрослого человека образуются эритроциты?", "В красном костном мозге", "В печени", "В селезёнке", "В лимфатических узлах", "В селезёнке и печени старые эритроциты разрушаются."],
+        ["Сколько длится один сердечный цикл при 75 ударах в минуту?", "0,8 с", "0,4 с", "0,1 с", "1,2 с", "60 с / 75 = 0,8 с: 0,1 — предсердия, 0,3 — желудочки, 0,4 — общая пауза."],
+        ["В стенке какой камеры сердца находится водитель ритма?", "Правого предсердия", "Левого желудочка", "Левого предсердия", "Правого желудочка", "Синусный узел в правом предсердии задаёт ритм — это автоматия сердца."],
+        ["Какие ионы необходимы для свёртывания крови?", "Кальция", "Натрия", "Калия", "Железа", "Без Ca²⁺ протромбин не переходит в тромбин."],
+      ],
+      three: [
+        ["Какие признаки характерны для эритроцитов человека?", [
+          ["Не имеют ядра", true, "Больше места для гемоглобина."],
+          ["Содержат гемоглобин", true, "Он связывает O₂ и CO₂."],
+          ["Имеют форму двояковогнутого диска", true, "Так больше поверхность для газообмена."],
+          ["Способны к фагоцитозу", false, "Фагоцитоз — у лейкоцитов."],
+          ["Участвуют в свёртывании крови", false, "Это тромбоциты."],
+          ["Вырабатывают антитела", false, "Это лимфоциты."]]],
+        ["Какие утверждения о венах верны?", [
+          ["Несут кровь к сердцу", true, "Это определение вены."],
+          ["Имеют клапаны", true, "Особенно в венах ног — не дают крови течь вниз."],
+          ["Их стенка тоньше, чем у артерий", true, "Давление в венах ниже."],
+          ["Всегда несут венозную кровь", false, "Лёгочные вены несут артериальную кровь."],
+          ["В них самое высокое давление крови", false, "Самое высокое — в аорте."],
+          ["Их стенка состоит из одного слоя клеток", false, "Так устроены капилляры."]]],
+        ["Какие утверждения о малом круге кровообращения верны?", [
+          ["Начинается в правом желудочке", true, "Да."],
+          ["По лёгочным венам течёт артериальная кровь", true, "Она уже насытилась кислородом в лёгких."],
+          ["Газообмен идёт в капиллярах, оплетающих альвеолы", true, "Да."],
+          ["Начинается в левом желудочке", false, "Это большой круг."],
+          ["Заканчивается в правом предсердии", false, "Малый круг заканчивается в левом предсердии."],
+          ["Кровь попадает в лёгкие через аорту", false, "Через лёгочный ствол и лёгочные артерии."]]],
+      ],
+      match: [
+        ["Установите соответствие между признаком и клетками крови.", ["Эритроциты", "Лейкоциты", "Тромбоциты"], [
+          ["Перенос кислорода", 0], ["Фагоцитоз", 1], ["Свёртывание крови", 2], ["Содержат гемоглобин", 0], ["Выработка антител", 1], ["Безъядерные кровяные пластинки", 2]]],
+        ["Установите соответствие между примером и видом иммунитета.", ["Активный", "Пассивный"], [
+          ["Введение вакцины", 0], ["Введение лечебной сыворотки", 1], ["Перенесённая болезнь", 0], ["Антитела от матери с молоком", 1], ["Организм сам вырабатывает антитела", 0], ["Действует быстро, но недолго", 1]]],
+        ["Установите соответствие между сосудом и кругом кровообращения.", ["Большой круг", "Малый круг"], [
+          ["Аорта", 0], ["Лёгочный ствол", 1], ["Верхняя полая вена", 0], ["Лёгочные вены", 1], ["Сонная артерия", 0], ["Капилляры альвеол", 1]]],
+      ],
+      seq: [
+        ["Расположите в правильном порядке путь крови по большому кругу.", ["Левый желудочек", "Аорта", "Капилляры органов", "Полые вены", "Правое предсердие"], "Большой круг: из левого желудочка — к органам — и обратно в правое предсердие."],
+        ["Расположите в правильном порядке путь крови по малому кругу.", ["Правый желудочек", "Лёгочный ствол", "Капилляры лёгких", "Лёгочные вены", "Левое предсердие"], "Малый круг: из правого желудочка через лёгкие в левое предсердие."],
+        ["Расположите этапы свёртывания крови.", ["Повреждение сосуда", "Разрушение тромбоцитов", "Превращение протромбина в тромбин", "Превращение фибриногена в фибрин", "Образование тромба"], "Каскад: тромбоциты → тромбин → фибрин → сгусток."],
+      ],
+    },
+
+    "ch-obmen": {
+      t: "Дыхание, пищеварение, выделение", short: "Обмен",
+      intro: "Путь воздуха, пищи и мочи — от входа до выхода. Лёгкие, желудок, ворсинки и нефрон в 3D — потом 10 заданий ЕГЭ.",
+      a3d: [["lungs", "Лёгкие"], ["stomach", "Желудок"], ["villus", "Ворсинка кишки"], ["kidney", "Почка"], ["nephron", "Нефрон"]],
+      rules: [
+        ["Путь воздуха", "Носовая полость → носоглотка → гортань (голосовые связки) → трахея → бронхи → бронхиолы → альвеолы."],
+        ["Вдох и выдох", "Вдох: наружные межрёберные мышцы и диафрагма сокращаются, объём грудной клетки ↑, давление в лёгких ↓. Спокойный выдох пассивный."],
+        ["Регуляция дыхания", "Центр — в продолговатом мозге. Главный стимул — рост CO₂ в крови."],
+        ["Рот и желудок", "Амилаза слюны — крахмал, среда слабощелочная. Желудок: пепсин — белки, соляная кислота, среда кислая."],
+        ["Двенадцатиперстная кишка", "Сок поджелудочной: трипсин — белки, липаза — жиры, амилаза — углеводы. Жёлчь (печень) эмульгирует жиры — это не фермент."],
+        ["Всасывание", "В ворсинках тонкой кишки: глюкоза и аминокислоты — в кровь, глицерин и жирные кислоты — в лимфу. В толстой — вода, бактерии синтезируют витамины K и B."],
+        ["Нефрон", "Клубочек + капсула: фильтрация → первичная моча, 150–180 л в сутки, без белков. Канальцы: обратное всасывание → вторичная моча ≈ 1,5 л."],
+        ["Путь мочи", "Почка → мочеточник → мочевой пузырь → мочеиспускательный канал. Выделяют также лёгкие (CO₂), кожа (пот), кишечник."],
+      ],
+      traps: [
+        ["Жёлчь — не фермент", "Она дробит жир на капельки (эмульгирует), а расщепляет его липаза."],
+        ["Пепсин — в кислой среде", "Амилаза слюны работает в слабощелочной среде и в желудке перестаёт действовать."],
+        ["Жиры всасываются в лимфу", "Глицерин и жирные кислоты — в лимфатический капилляр ворсинки. Глюкоза и аминокислоты — в кровь."],
+        ["Первичная моча без белков, вторичная без глюкозы", "Белки не проходят фильтр клубочка, глюкоза полностью всасывается обратно в канальцах."],
+        ["Вдох активный, спокойный выдох — пассивный", "Выдох идёт за счёт расслабления мышц и упругости лёгких."],
+        ["Жёлчь образуется в печени", "Жёлчный пузырь её только накапливает."],
+        ["Дыхательный центр реагирует на CO₂", "Задержишь дыхание — растёт CO₂, и вдохнуть хочется именно из-за него."],
+      ],
+      one: [
+        ["Где начинается расщепление белков?", "В желудке", "В ротовой полости", "В тонкой кишке", "В толстой кишке", "Пепсин желудочного сока начинает расщепление белков в кислой среде."],
+        ["Что расщепляет фермент слюны?", "Крахмал", "Белки", "Жиры", "Клетчатку", "Амилаза слюны расщепляет крахмал. Клетчатку ферменты человека не расщепляют."],
+        ["Какую функцию выполняет жёлчь?", "Эмульгирует жиры", "Расщепляет белки", "Расщепляет крахмал", "Всасывает воду", "Жёлчь дробит жир на мелкие капли, ускоряя работу липазы."],
+        ["Где образуется жёлчь?", "В печени", "В жёлчном пузыре", "В поджелудочной железе", "В желудке", "Жёлчный пузырь только накапливает жёлчь."],
+        ["Куда всасывается глюкоза в ворсинках тонкой кишки?", "В кровь", "В лимфу", "В полость кишки", "В клетки печени напрямую", "Глюкоза и аминокислоты — в кровеносные капилляры, оттуда по воротной вене в печень."],
+        ["Где происходит основное всасывание питательных веществ?", "В тонкой кишке", "В желудке", "В толстой кишке", "В ротовой полости", "Ворсинки тонкой кишки дают огромную поверхность всасывания."],
+        ["Где происходит газообмен в лёгких?", "В альвеолах", "В бронхах", "В трахее", "В гортани", "Стенка альвеолы и капилляра — по одному слою клеток, газы проходят диффузией."],
+        ["Что происходит с диафрагмой при вдохе?", "Сокращается и уплощается", "Расслабляется и становится куполом", "Не меняется", "Сокращается и поднимается вверх", "Диафрагма опускается — объём грудной клетки растёт."],
+        ["Что сильнее всего возбуждает дыхательный центр?", "Рост CO₂ в крови", "Рост O₂ в крови", "Снижение CO₂ в крови", "Рост глюкозы в крови", "Углекислый газ — главный гуморальный стимул дыхания."],
+        ["Где происходит фильтрация плазмы крови в почке?", "В капсуле нефрона", "В извитых канальцах", "В мочеточнике", "В мочевом пузыре", "Из капилляров клубочка жидкость фильтруется в полость капсулы — это первичная моча."],
+        ["Сколько вторичной мочи образуется за сутки?", "Около 1,5 л", "Около 150 л", "Около 15 л", "Около 0,1 л", "Из 150–180 л первичной мочи почти всё возвращается в кровь."],
+        ["Где находятся голосовые связки?", "В гортани", "В трахее", "В носоглотке", "В бронхах", "Гортань — между глоткой и трахеей, её хрящи защищают связки."],
+        ["Какой фермент работает в кислой среде?", "Пепсин", "Амилаза слюны", "Трипсин", "Мальтаза", "Соляная кислота желудка создаёт кислую среду для пепсина."],
+        ["Что в норме отсутствует во вторичной моче здорового человека?", "Глюкоза", "Мочевина", "Вода", "Соли", "Глюкоза полностью всасывается обратно в канальцах. Глюкоза в моче — признак диабета."],
+      ],
+      three: [
+        ["Какие утверждения о тонкой кишке верны?", [
+          ["Её стенка образует ворсинки", true, "Это увеличивает поверхность всасывания."],
+          ["В двенадцатиперстную кишку открываются протоки печени и поджелудочной", true, "Да."],
+          ["Аминокислоты всасываются в кровь", true, "Да."],
+          ["Здесь начинается переваривание крахмала", false, "Начинается в ротовой полости."],
+          ["Среда в ней кислая", false, "Среда слабощелочная."],
+          ["Здесь живёт основная масса бактерий, синтезирующих витамин K", false, "Это толстая кишка."]]],
+        ["Что происходит при вдохе?", [
+          ["Наружные межрёберные мышцы сокращаются", true, "Рёбра поднимаются."],
+          ["Диафрагма уплощается", true, "Она сокращается и опускается."],
+          ["Объём грудной клетки увеличивается", true, "Поэтому давление в лёгких падает."],
+          ["Давление в лёгких повышается", false, "Оно понижается — воздух входит."],
+          ["Диафрагма расслабляется", false, "Расслабляется при выдохе."],
+          ["Рёбра опускаются", false, "Опускаются при выдохе."]]],
+        ["Какие утверждения о первичной моче верны?", [
+          ["Образуется в капсуле нефрона", true, "Фильтрацией из клубочка."],
+          ["Содержит глюкозу", true, "Глюкоза потом всасывается обратно."],
+          ["Её образуется 150–180 л в сутки", true, "Да."],
+          ["Содержит белки плазмы", false, "Белки не проходят через фильтр."],
+          ["Содержит эритроциты", false, "Клетки крови не фильтруются."],
+          ["Выводится из организма через мочеточник", false, "Выводится вторичная моча."]]],
+      ],
+      match: [
+        ["Установите соответствие между ферментом и веществами, которые он расщепляет.", ["Белки", "Жиры", "Углеводы"], [
+          ["Пепсин", 0], ["Трипсин", 0], ["Липаза", 1], ["Амилаза", 2], ["Мальтаза", 2]]],
+        ["Установите соответствие между процессом и отделом пищеварительной системы.", ["Ротовая полость", "Желудок", "Тонкая кишка", "Толстая кишка"], [
+          ["Начало расщепления крахмала", 0], ["Расщепление белков пепсином", 1], ["Всасывание аминокислот ворсинками", 2], ["Синтез витамина K бактериями", 3], ["Действие соляной кислоты", 1], ["Эмульгирование жиров жёлчью", 2]]],
+      ],
+      seq: [
+        ["Расположите в правильном порядке путь воздуха при вдохе.", ["Носовая полость", "Носоглотка", "Гортань", "Трахея", "Бронхи", "Альвеолы"], "Воздух согревается и очищается в носу, проходит гортань и трахею, по бронхам — в альвеолы."],
+        ["Расположите в правильном порядке отделы пищеварительного канала.", ["Ротовая полость", "Глотка", "Пищевод", "Желудок", "Тонкая кишка", "Толстая кишка"], "Пища идёт от рта до толстой кишки — по порядку отделов."],
+        ["Расположите структуры в порядке движения мочи.", ["Капсула нефрона", "Извитые канальцы", "Почечная лоханка", "Мочеточник", "Мочевой пузырь"], "Моча образуется в нефроне, собирается в лоханке и по мочеточнику уходит в пузырь."],
+      ],
+    },
+
+    "ch-analiz": {
+      t: "Анализаторы", short: "Анализаторы",
+      intro: "Зрение, слух и равновесие: как устроены глаз и ухо и куда идёт сигнал. Глаз в 3D — потом 10 заданий ЕГЭ.",
+      a3d: [["eye", "Глаз в разрезе"]],
+      rules: [
+        ["Анализатор", "Рецепторы → проводящий путь (нерв) → зона коры. Ощущение возникает только в коре."],
+        ["Оболочки глаза", "Наружная — белочная (склера) и роговица. Средняя — сосудистая: радужка и ресничное тело. Внутренняя — сетчатка."],
+        ["Палочки и колбочки", "Палочки — сумеречное чёрно-белое зрение, по периферии, родопсин (витамин A). Колбочки — цвет, больше всего в жёлтом пятне."],
+        ["Слепое пятно", "Место выхода зрительного нерва — рецепторов нет. Изображение на сетчатке действительное, уменьшенное, перевёрнутое."],
+        ["Аккомодация и очки", "Ресничная мышца меняет кривизну хрусталика. Близорукость — двояковогнутые линзы, дальнозоркость — двояковыпуклые."],
+        ["Ухо", "Наружное: раковина и проход до барабанной перепонки. Среднее: молоточек, наковальня, стремечко, слуховая труба. Внутреннее: улитка и вестибулярный аппарат."],
+        ["Слух и равновесие", "Слуховые рецепторы — в улитке. Равновесие — преддверие и три полукружных канала внутреннего уха."],
+        ["Зоны коры", "Зрение — затылочная доля, слух — височная. Обоняние — верх носовой полости, вкус — вкусовые почки языка."],
+      ],
+      traps: [
+        ["Слепое пятно ≠ жёлтое пятно", "Слепое — выход нерва, рецепторов нет. Жёлтое — больше всего колбочек, самое чёткое зрение."],
+        ["Близорукость — двояковогнутые линзы", "Изображение перед сетчаткой — рассеивающая линза отодвигает его назад."],
+        ["Барабанная перепонка — между наружным и средним ухом", "Внутреннее ухо от среднего отделяют овальное и круглое окна."],
+        ["Вестибулярный аппарат — во внутреннем ухе", "Не в среднем: там только косточки и слуховая труба."],
+        ["Изображение на сетчатке перевёрнутое", "Видим мир прямым благодаря коре — это результат опыта."],
+        ["Цвет глаз — пигмент радужки", "Не сетчатки и не хрусталика."],
+        ["Слуховая труба — среднее ухо и носоглотка", "Она выравнивает давление на барабанную перепонку."],
+      ],
+      one: [
+        ["Какие фоторецепторы обеспечивают цветовое зрение?", "Колбочки", "Палочки", "Клетки радужки", "Клетки роговицы", "Колбочки трёх типов дают цветное зрение, больше всего их в жёлтом пятне."],
+        ["Как называется место выхода зрительного нерва из глаза?", "Слепое пятно", "Жёлтое пятно", "Зрачок", "Ресничное тело", "В слепом пятне нет ни палочек, ни колбочек."],
+        ["Какие линзы нужны при близорукости?", "Двояковогнутые (рассеивающие)", "Двояковыпуклые (собирающие)", "Цилиндрические", "При близорукости изображение фокусируется перед сетчаткой."],
+        ["Изменение кривизны какой структуры обеспечивает аккомодацию?", "Хрусталика", "Роговицы", "Стекловидного тела", "Сетчатки", "Ресничная мышца натягивает или отпускает хрусталик."],
+        ["Каким получается изображение предмета на сетчатке?", "Действительным, уменьшенным, перевёрнутым", "Мнимым, увеличенным, прямым", "Действительным, увеличенным, прямым", "Мнимым, уменьшенным, перевёрнутым", "Оптическая система глаза работает как собирающая линза."],
+        ["Где находятся слуховые рецепторы?", "В улитке", "В полукружных каналах", "В барабанной полости", "В слуховой трубе", "Рецепторы кортиева органа улитки переводят колебания жидкости в нервные импульсы."],
+        ["Что соединяет среднее ухо с носоглоткой?", "Слуховая (евстахиева) труба", "Наружный слуховой проход", "Улитка", "Овальное окно", "Труба выравнивает давление по обе стороны барабанной перепонки."],
+        ["Где находятся рецепторы равновесия?", "В вестибулярном аппарате", "В улитке", "В барабанной перепонке", "В слуховых косточках", "Преддверие и полукружные каналы внутреннего уха."],
+        ["В какой доле коры находится слуховая зона?", "В височной", "В затылочной", "В лобной", "В теменной", "Слух — височная доля, зрение — затылочная."],
+        ["К чему приводит недостаток витамина A?", "К куриной слепоте", "К цинге", "К рахиту", "К близорукости", "Из витамина A образуется родопсин палочек — без него плохо видно в сумерках."],
+        ["Какая структура регулирует количество света, попадающего в глаз?", "Радужка", "Хрусталик", "Сетчатка", "Стекловидное тело", "Мышцы радужки сужают и расширяют зрачок."],
+        ["Что разделяет наружное и среднее ухо?", "Барабанная перепонка", "Овальное окно", "Улитка", "Слуховая труба", "Звук колеблет перепонку, она передаёт колебания косточкам."],
+        ["Где в сетчатке больше всего колбочек?", "В жёлтом пятне", "В слепом пятне", "По периферии сетчатки", "В радужке", "Жёлтое пятно — место самого чёткого цветного зрения."],
+      ],
+      three: [
+        ["Какие утверждения о палочках верны?", [
+          ["Обеспечивают сумеречное зрение", true, "Чувствительны к слабому свету."],
+          ["Содержат родопсин", true, "Зрительный пигмент, нужен витамин A."],
+          ["Расположены в основном по периферии сетчатки", true, "Да."],
+          ["Обеспечивают цветовое зрение", false, "Это колбочки."],
+          ["Сосредоточены в жёлтом пятне", false, "Там колбочки."],
+          ["Находятся в сосудистой оболочке", false, "Фоторецепторы — в сетчатке."]]],
+        ["Какие утверждения о среднем ухе верны?", [
+          ["Содержит молоточек, наковальню и стремечко", true, "Слуховые косточки."],
+          ["Соединено с носоглоткой слуховой трубой", true, "Да."],
+          ["Отделено от наружного уха барабанной перепонкой", true, "Да."],
+          ["Содержит улитку", false, "Улитка — во внутреннем ухе."],
+          ["Содержит полукружные каналы", false, "Они во внутреннем ухе."],
+          ["В нём находятся слуховые рецепторы", false, "Рецепторы — в улитке внутреннего уха."]]],
+      ],
+      match: [
+        ["Установите соответствие между структурой и отделом уха.", ["Наружное", "Среднее", "Внутреннее"], [
+          ["Ушная раковина", 0], ["Наружный слуховой проход", 0], ["Стремечко", 1], ["Слуховая труба", 1], ["Улитка", 2], ["Полукружные каналы", 2]]],
+        ["Установите соответствие между структурой и оболочкой глаза.", ["Наружная", "Средняя (сосудистая)", "Внутренняя"], [
+          ["Роговица", 0], ["Склера (белочная оболочка)", 0], ["Радужка", 1], ["Ресничное тело", 1], ["Сетчатка", 2], ["Колбочки", 2]]],
+      ],
+      seq: [
+        ["Расположите структуры глаза в порядке прохождения света.", ["Роговица", "Передняя камера", "Зрачок", "Хрусталик", "Стекловидное тело", "Сетчатка"], "Свет проходит прозрачные среды глаза и попадает на фоторецепторы сетчатки."],
+        ["Расположите структуры в порядке передачи звуковых колебаний.", ["Ушная раковина", "Наружный слуховой проход", "Барабанная перепонка", "Слуховые косточки", "Овальное окно", "Улитка"], "Звук идёт по проходу, колеблет перепонку и косточки, они толкают жидкость улитки."],
+        ["Расположите звенья зрительного анализатора по ходу сигнала.", ["Фоторецепторы сетчатки", "Зрительный нерв", "Подкорковые центры", "Затылочная доля коры"], "Рецептор → проводящий путь → кора: ощущение возникает только в коре."],
+      ],
+    },
+  };
+  const CH_IDS = Object.keys(CH);
+  const hbSel = () => { try { const h = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback; if (h) h.selectionChanged(); } catch (e) {} };
+  const chNum = (n) => ({ one: "Один ответ", three: "Три верных", match: "Соответствие", seq: "Последовательность" })[n];
+  function chNew(id) {
+    const d = CH[id], qs = [];
+    const take = (arr, n) => sShuf(arr).slice(0, n);
+    take(d.three, 2).forEach(([ask, it]) => { const items = sShuf(it); qs.push({ t: "three", ask, items, pick: [], done: false }); });
+    take(d.match, 2).forEach(([ask, cats, it]) => { const items = sShuf(it); qs.push({ t: "match", ask, cats, items, put: items.map(() => null), done: false }); });
+    take(d.seq, 2).forEach(([ask, it, ex]) => { qs.push({ t: "seq", ask, right: it, items: sShuf(it), order: [], ex, done: false }); });
+    const nOne = 10 - qs.length;
+    take(d.one, nOne).forEach((x) => { const ex = x[x.length - 1], opts = x.slice(1, -1), ans = opts[0]; qs.push({ t: "one", ask: x[0], opts: sShuf(opts), ans, ex, pick: null, done: false }); });
+    /* порядок: перемешиваем, но первым идёт задание с одним ответом — разогрев */
+    const rest = sShuf(qs.filter(q => q !== qs.find(z => z.t === "one")));
+    return [qs.find(z => z.t === "one"), ...rest];
+  }
+  function chRender() {
+    const id = state.module, d = CH[id];
+    if (!d) return;
+    if (CHR.run && CHR.run.id === id) return chRun();
+    CHR.run = null;
+    const best = chs[id] && chs[id].best;
+    vCH.innerHTML = `
+      <div class="z-head"><button type="button" class="back" data-ch="back">← к модулям</button><h2 class="mod-title">${d.t}</h2></div>
+      <p class="intro">${d.intro}</p>
+      <div class="ch-3d">${d.a3d.map(([s, l]) => `<button type="button" class="ch-3d-b" data-ch3="${s}"><span class="ch-3d-i" aria-hidden="true">3D</span><span>${l}</span><em>→</em></button>`).join("")}</div>
+      <div class="l-start">${best != null ? `<p class="cd-total">Лучший результат: <b>${best}</b> из 10</p>` : ""}<button type="button" class="btn primary" data-ch="go">Начать: 10 заданий ЕГЭ</button>
+        <p class="ch-fmt">Один ответ · три верных · соответствие · последовательность</p></div>
+      <h3 class="cd-h">Шпаргалка</h3>
+      <div class="l-rules">${d.rules.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>
+      <h3 class="cd-h">Ловушки ЕГЭ</h3>
+      <div class="l-rules ch-traps">${d.traps.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
+    vCH.querySelector('[data-ch="back"]').addEventListener("click", () => go({ tab: "learn", module: null }));
+    vCH.querySelector('[data-ch="go"]').addEventListener("click", () => { CHR.run = { id, qs: chNew(id), k: 0, ok: 0 }; hbGoal("start", { module: id }); chRun(); zScroll(vCH); });
+    vCH.querySelectorAll("[data-ch3]").forEach(b => b.addEventListener("click", () => hbOpenAnat("topic", b.dataset.ch3)));
+  }
+  function chRun() {
+    const r = CHR.run, d = CH[r.id];
+    if (r.k >= r.qs.length) return chEnd();
+    const q = r.qs[r.k];
+    let body = "", ready = false, good = false, ex = "";
+    if (q.t === "one") {
+      good = q.done && q.opts[q.pick] === q.ans;
+      body = `<p class="l-ask">${q.ask}</p>
+        <div class="kt-list">${q.opts.map((o, i) => { const st = q.done ? (o === q.ans ? " ok" : q.pick === i ? " no" : " fade") : ""; return `<button type="button" class="kt-st${st}" data-co="${i}"${q.done ? " disabled" : ""}><i>${i + 1}</i><span>${o}</span></button>`; }).join("")}</div>`;
+      if (q.done) ex = `<div class="kt-ex"><p class="t">${good ? "" : "Ответ: <b>" + q.ans + "</b>. "}${q.ex}</p></div>`;
+    } else if (q.t === "three") {
+      ready = q.pick.length === 3;
+      const ans = q.items.map((x, i) => x[1] ? i + 1 : 0).filter(Boolean).join("");
+      good = q.done && q.pick.slice().sort().join("") === ans;
+      body = `<p class="l-ask">${q.ask} <small class="ch-hint">Выберите три верных ответа из шести.</small></p>
+        <div class="kt-list">${q.items.map((x, i) => { const on = q.pick.includes(i + 1), st = q.done ? (x[1] ? " ok" : on ? " no" : " fade") : on ? " on" : ""; return `<button type="button" class="kt-st${st}" data-cs="${i + 1}"${q.done ? " disabled" : ""}><i>${i + 1}</i><span>${x[0]}</span></button>`; }).join("")}</div>
+        ${q.done ? `<p class="kt-ans">Ответ: <b>${ans}</b>${good ? "" : ` · у тебя: ${q.pick.slice().sort().join("")}`}</p>` : ""}`;
+      if (q.done) ex = `<div class="kt-ex">${q.items.map((x, i) => `<p class="${x[1] ? "t" : "f"}"><b>${i + 1}.</b> ${x[2]}</p>`).join("")}</div>`;
+    } else if (q.t === "match") {
+      ready = q.put.every(v => v != null);
+      good = q.done && q.items.every(([, c], i) => q.put[i] === c);
+      const L = "АБВГД";
+      body = `<p class="l-ask">${q.ask} <small class="ch-hint">Для каждого пункта нажми букву группы.</small></p>
+        <div class="ch-cats">${q.cats.map((c, j) => `<span><b>${L[j]}</b> ${c}</span>`).join("")}</div>
+        <div class="ch-m">${q.items.map(([t, c], i) => `<div class="ch-mr${q.done ? (q.put[i] === c ? " ok" : " no") : ""}"><span class="ch-mt"><i>${i + 1}</i>${t}</span>
+          <span class="ch-mb">${q.cats.map((_, j) => `<button type="button" class="${q.put[i] === j ? "on" : ""}${q.done && j === c ? " right" : ""}" data-cm="${i}.${j}"${q.done ? " disabled" : ""} aria-label="${t}: ${q.cats[j]}">${L[j]}</button>`).join("")}</span></div>`).join("")}</div>
+        ${q.done ? `<p class="kt-ans">Ответ: <b>${q.items.map(([, c]) => L[c]).join("")}</b>${good ? "" : ` · у тебя: ${q.put.map(v => L[v]).join("")}`}</p>` : ""}`;
+      if (q.done && !good) ex = `<div class="kt-ex">${q.items.filter(([, c], i) => q.put[i] !== c).map(([t, c]) => `<p class="f"><b>${t}</b> — ${q.cats[c].toLowerCase()}</p>`).join("")}</div>`;
+    } else {
+      ready = q.order.length === q.items.length;
+      const ansIdx = q.right.map(x => q.items.indexOf(x) + 1);
+      good = q.done && q.order.every((v, i) => q.items[v] === q.right[i]);
+      body = `<p class="l-ask">${q.ask} <small class="ch-hint">Нажимай по порядку. Ошибся — нажми ещё раз, чтобы убрать.</small></p>
+        <div class="kt-list">${q.items.map((x, i) => { const k = q.order.indexOf(i); const st = q.done ? (q.right[k] === x ? " ok" : " no") : k >= 0 ? " on" : ""; return `<button type="button" class="kt-st ch-sq${st}" data-cq="${i}"${q.done ? " disabled" : ""}><i>${k >= 0 ? k + 1 : ""}</i><span>${x}</span></button>`; }).join("")}</div>
+        ${q.done ? `<p class="kt-ans">Ответ: <b>${ansIdx.join("")}</b>${good ? "" : ` · у тебя: ${q.order.map(i => i + 1).join("")}`}</p>` : ""}`;
+      if (q.done) ex = `<div class="kt-ex"><p class="t">${q.right.join(" → ")}.</p><p class="t">${q.ex}</p></div>`;
+    }
+    vCH.innerHTML = `
+      <div class="z-head"><button type="button" class="back" data-ch="list">← ${d.t}</button></div>
+      <div class="cd-top"><span class="num">${chNum(q.t)} · ${r.k + 1} из ${r.qs.length}</span><span class="score">верно: ${r.ok}</span></div>
+      ${cBar(r.k, r.qs.length)}
+      <div class="l-card kt-card">${body}</div>
+      ${q.done ? `<div class="z-ex"><p class="fb ${good ? "good" : "wrong"}">${good ? "Верно!" : q.t === "one" ? "Неверно." : "Есть ошибки — посмотри разбор."}</p>${ex}
+        <div class="actions"><button type="button" class="btn primary" data-ch="next">${r.k + 1 < r.qs.length ? "Дальше" : "Итог"}</button></div></div>`
+        : q.t === "one" ? "" : `<div class="actions l-act"><button type="button" class="btn primary" data-ch="check"${ready ? "" : " disabled"}>Проверить</button></div>`}`;
+    vCH.querySelector('[data-ch="list"]').addEventListener("click", () => { CHR.run = null; chRender(); zScroll(vCH); });
+    const finish = () => {
+      q.done = true;
+      const ok = q.t === "one" ? q.opts[q.pick] === q.ans
+        : q.t === "three" ? q.pick.slice().sort().join("") === q.items.map((x, i) => x[1] ? i + 1 : 0).filter(Boolean).join("")
+        : q.t === "match" ? q.items.every(([, c], i) => q.put[i] === c)
+        : q.order.every((v, i) => q.items[v] === q.right[i]);
+      if (ok) { r.ok++; hbRight("ch", { id: r.id, ask: q.ask, t: q.t, k: q.ans || q.right || q.items }); }
+      haptic(ok ? "success" : "error"); chRun(); zScroll(vCH.querySelector(".z-ex"), 160);
+    };
+    if (q.done) { vCH.querySelector('[data-ch="next"]').addEventListener("click", () => { r.k++; chRun(); zScroll(vCH); }); return; }
+    vCH.querySelectorAll("[data-co]").forEach(b => b.addEventListener("click", () => { q.pick = +b.dataset.co; finish(); }));
+    vCH.querySelectorAll("[data-cs]").forEach(b => b.addEventListener("click", () => {
+      const n = +b.dataset.cs, i = q.pick.indexOf(n);
+      if (i >= 0) q.pick.splice(i, 1); else if (q.pick.length < 3) q.pick.push(n); else { toast("Можно выбрать только три. Сними лишний."); return; }
+      hbSel(); chRun();
+    }));
+    vCH.querySelectorAll("[data-cm]").forEach(b => b.addEventListener("click", () => { const [i, j] = b.dataset.cm.split(".").map(Number); q.put[i] = q.put[i] === j ? null : j; hbSel(); chRun(); }));
+    vCH.querySelectorAll("[data-cq]").forEach(b => b.addEventListener("click", () => { const i = +b.dataset.cq, k = q.order.indexOf(i); if (k >= 0) q.order.splice(k, 1); else q.order.push(i); hbSel(); chRun(); }));
+    const chk = vCH.querySelector('[data-ch="check"]');
+    if (chk) chk.addEventListener("click", finish);
+  }
+  function chEnd() {
+    const r = CHR.run, d = CH[r.id];
+    const st = chs[r.id] || (chs[r.id] = {});
+    if (st.best == null || r.ok > st.best) st.best = r.ok;
+    st.n = (st.n || 0) + 1; chsave();
+    vCH.innerHTML = `
+      <div class="z-head"><button type="button" class="back" data-ch="list">← ${d.t}</button></div>
+      <div class="z-res"><span class="num">Итог</span><p class="final">${r.ok} из ${r.qs.length}</p>
+        <p>${r.ok === r.qs.length ? "Все задания верно 🔥 Задания каждый раз новые — проверь себя ещё раз." : r.ok >= 7 ? "Хорошо! Загляни в «Ловушки ЕГЭ» этой темы — и добей до 10." : "Пробеги шпаргалку и ловушки — и ещё раз. Задания будут другие."}</p>
+        <div class="actions"><button type="button" class="btn primary" data-ch="again">Ещё 10 заданий</button><button type="button" class="btn" data-ch="list2">Шпаргалка</button></div></div>`;
+    const back = () => { CHR.run = null; chRender(); zScroll(vCH); };
+    vCH.querySelector('[data-ch="list"]').addEventListener("click", back);
+    vCH.querySelector('[data-ch="list2"]').addEventListener("click", back);
+    vCH.querySelector('[data-ch="again"]').addEventListener("click", () => { CHR.run = { id: r.id, qs: chNew(r.id), k: 0, ok: 0 }; chRun(); zScroll(vCH); });
+  }
 
   /* ════════ v4.2: БИОЛОГИЯ 2.2 «Вода и минеральные вещества клетки» ════════ */
   const vVD = document.getElementById("v-kl-voda");
@@ -5204,7 +5848,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       <span class="chl-pin-img"><img src="img/anat.jpg?v=1" alt="Тело человека в 3D: скелет и органы" decoding="async"><span class="chl-pin-tag">📌 3D-анатомия · биология</span><span class="chl-pin-new">новое</span></span>
       <span class="chl-pin-in"><span><b>Тело человека в 3D</b><small>Органы в разрезе, сердце бьётся, нефрон делает мочу — с ловушками ЕГЭ на каждой детали</small>${anProg ? `<em>${anProg}</em>` : ""}</span><span class="chl-pin-go">Открыть →</span></span>
     </button>`;
-    vList.innerHTML = planCard() + chlPin + anPin + v3 + `<p class="intro">${intro}</p>` + groups.map(g => `
+    vList.innerHTML = hbSkCard() + planCard() + chlPin + anPin + v3 + `<p class="intro">${intro}</p>` + groups.map(g => `
       <div class="group">
         <h2>${g}</h2>
         <div class="mods">${mods.filter(m => m.group === g).map(m => `
@@ -5214,6 +5858,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       </div>`).join("") +
       `<p class="ask-topic"><b>Темы выбираешь ты.</b> Новые модули выходят в моём канале <a href="https://t.me/matveri_md" data-tglink>matvéri</a>, там же голосуем за следующий.</p>`;
     document.getElementById("plan-open").addEventListener("click", planShow);
+    hbSkBind();
     const cp = document.getElementById("chl-pin"); if (cp) cp.addEventListener("click", () => hbOpenChem("pin"));
     const ap = document.getElementById("an-pin"); if (ap) ap.addEventListener("click", () => hbOpenAnat("pin"));
     hbWatchUpsell();
@@ -5232,7 +5877,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   function renderTraps() {
     if (state.subject === "bio") {
       vTraps.innerHTML = `<p class="intro">Ловушки ЕГЭ по биологии — пополняются с каждым новым разделом.</p>
-      ${[["nauka", "Биология как наука", BIO_TRAPS], ["kl-teor", "Клеточная теория", KT_TRAPS], ["kl-voda", "Вода и минеральные вещества", VD_TRAPS], ["kl-belki", "Белки", BK_TRAPS], ["kl-ferm", "Ферменты", FM_TRAPS], ["kl-ugl", "Углеводы и липиды", UL_TRAPS], ["kl-nk", "ДНК, РНК и АТФ", NK_TRAPS], ["kl-org", "Строение клетки", OG_TRAPS], ["kl-del", "Митоз и мейоз", DL_TRAPS]].map(([id, t, list]) => `
+      ${[["nauka", "Биология как наука", BIO_TRAPS], ["kl-teor", "Клеточная теория", KT_TRAPS], ["kl-voda", "Вода и минеральные вещества", VD_TRAPS], ["kl-belki", "Белки", BK_TRAPS], ["kl-ferm", "Ферменты", FM_TRAPS], ["kl-ugl", "Углеводы и липиды", UL_TRAPS], ["kl-nk", "ДНК, РНК и АТФ", NK_TRAPS], ["kl-org", "Строение клетки", OG_TRAPS], ["kl-del", "Митоз и мейоз", DL_TRAPS], ...CH_IDS.map(id => [id, CH[id].t, CH[id].traps])].map(([id, t, list]) => `
       <h3 class="cd-h k-th">${t} <button type="button" class="linkbtn" data-bmod="${id}">потренировать →</button></h3>
       <div class="traps">${list.map(([h, p]) => `<article class="trap-card"><div class="top"><b>${h}</b></div><p>${p}</p></article>`).join("")}</div>`).join("")}`;
       vTraps.querySelectorAll("[data-bmod]").forEach(b => b.addEventListener("click", () => go({ tab: "learn", module: b.dataset.bmod })));
@@ -6878,6 +7523,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   else if (h === "ugl") go({ subject: "bio", module: "kl-ugl" }, { noScroll: true });
   else if (h === "nk") go({ subject: "bio", module: "kl-nk" }, { noScroll: true });
   else if (h === "org") go({ subject: "bio", module: "kl-org" }, { noScroll: true });
+  else if (/^(ch-)?(tkani|reg|krov|obmen|analiz)$/.test(h)) go({ subject: "bio", module: "ch-" + h.replace(/^ch-/, "") }, { noScroll: true });
   else if (h === "plan" || h === "planp") { go({}, { noScroll: true }); planShow(h === "planp" ? "push" : "bot"); }   /* planp — кнопка «Забрать планер» в сообщении бота */
   else if (h === "ovr") go({ subject: "chem", module: "ovr" }, { noScroll: true });
   else if (h === "anat" || String(h || "").startsWith("anat-")) { go({ subject: "bio" }, { noScroll: true }); hbOpenAnat("start", h.split("-")[1]); }
@@ -6885,6 +7531,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   else if (h === "cell3d") { go({ subject: "bio", module: "kl-org" }, { noScroll: true }); hbOpen3D("start"); }
   else if (mh && R[+mh[1]]) { go({ module: "organika" }, { noScroll: true, keepSelection: true }); selectEdge(+mh[1]); }
   else go({}, { noScroll: true });
+  hbSkPaint();
 })();
 </script>
 
@@ -6949,7 +7596,18 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     if (!api || !initData) return;
     try { fetch(api + "/ev?e=" + encodeURIComponent(ev) + (src ? "&s=" + encodeURIComponent(src) : ""), { method: "POST", headers: { "content-type": "text/plain" }, body: initData, keepalive: true }).catch(() => {}); } catch (e) {}
   };
-  (window.__hbEvQ || []).splice(0).forEach((a) => window.hbEv.apply(null, a));   /* планер открыли по ссылке раньше, чем всё загрузилось */
+  (window.__hbEvQ || []).splice(0).forEach((a) => window.hbEv.apply(null, a));
+  /* v4.23: серия дней → бот (раз в день). Вечером бот напомнит, если серия сгорает */
+  window.hbSk = function (n) {
+    if (!api || !initData) return;
+    try {
+      const d = new Date(), k = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+      if (localStorage.getItem("hb.sk.sent") === k) return;
+      fetch(api + "/sk?n=" + (+n || 0), { method: "POST", headers: { "content-type": "text/plain" }, body: initData, keepalive: true })
+        .then((r) => { if (r.ok) localStorage.setItem("hb.sk.sent", k); }).catch(() => {});
+    } catch (e) {}
+  };
+  try { const s = window.hbStreakInfo && window.hbStreakInfo(); if (s && s.today) window.hbSk(s.n); } catch (e) {}   /* планер открыли по ссылке раньше, чем всё загрузилось */
   window.hbMilestone = async function (ev) {
     if (!api || !initData || msBusy) return;
     msBusy = true;
