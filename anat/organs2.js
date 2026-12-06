@@ -288,7 +288,7 @@ export function buildSpinal(G,O){const root=new THREE.Group();root.position.copy
   const SEG=[[cS,1.6],[cI,.45],[cM,1.6]];let run=-1,u=0,hist=[],mt=0,onStage=null,lastSt=0;
   function fire(){run=0;u=0;hist=[];mt=0;lastSt=0;onStage&&onStage(0);}
   function update(dt){rc.scale.setScalar(1+.25*Math.sin(performance.now()/180));
-    if(run>=0){u+=dt/SEG[run][1];if(u>=1){run++;u=0;if(run>=SEG.length){run=-1;mt=1;onStage&&onStage(4);}}
+    if(run>=0){if(performance.now()>=(globalThis.HB_HOLD||0))u+=dt/SEG[run][1];if(u>=1){run++;u=0;if(run>=SEG.length){run=-1;mt=1;onStage&&onStage(4);}}
       if(run>=0){const p=SEG[run][0].getPoint(Math.min(u,1));pulse.position.copy(p);pulse.visible=true;hist.unshift(p.clone());hist.length=Math.min(hist.length,10);const stg=run===0?(u<.42?0:1):run+1;if(stg!==lastSt){lastSt=stg;onStage&&onStage(stg);}}}
     else pulse.visible=false;trail.forEach((t,i)=>{t.visible=pulse.visible&&!!hist[i];if(hist[i])t.position.copy(hist[i]);});
     if(mt>0){mt-=dt*.9;const k=Math.sin(Math.max(0,mt)*Math.PI);mg.mesh.scale.set(1+.25*k,1-.3*k,1+.25*k);}else mg.mesh.scale.set(1,1,1);}

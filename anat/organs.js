@@ -169,7 +169,7 @@ export function buildSpinal(G,O){
   const SEG=[[cS,1.6,1],[cI,.45,2],[cM,1.6,3]];let run=-1,u=0,hist=[],mt=0,onStage=null,lastSt=0;
   function fire(){run=0;u=0;hist=[];mt=0;lastSt=0;onStage&&onStage(0);}
   function update(dt){rcm.scale.setScalar(1+.15*Math.sin(performance.now()/200));
-    if(run>=0){const [c,dur,st]=SEG[run];u+=dt/dur;if(u>=1){run++;u=0;if(run>=SEG.length){run=-1;mt=1;onStage&&onStage(4);}}
+    if(run>=0){const [c,dur,st]=SEG[run];if(performance.now()>=(globalThis.HB_HOLD||0))u+=dt/dur;if(u>=1){run++;u=0;if(run>=SEG.length){run=-1;mt=1;onStage&&onStage(4);}}
       if(run>=0){const [c2,,st2]=SEG[run];const p=c2.getPoint(Math.min(u,1));pulse.position.copy(p);pulse.visible=true;hist.unshift(p.clone());hist.length=Math.min(hist.length,10);
         const stg=run===0?(u<.42?0:1):st2;if(stg!==lastSt){lastSt=stg;onStage&&onStage(stg);}}}
     else pulse.visible=false;
@@ -262,7 +262,7 @@ export function buildLungs(G,O){const root=new THREE.Group();root.position.copy(
   // частицы O2 / CO2
   const N=40,pm=new THREE.InstancedMesh(new THREE.SphereGeometry(.03,8,6),new THREE.MeshBasicMaterial({toneMapped:false}),N);root.add(pm);const P=[];for(let i=0;i<N;i++)P.push({t:rnd(),o:i%2==0});
   const m4=new THREE.Matrix4(),c=new THREE.Color();let ph=0,auto=true,onPhase=null,lastP=-1;
-  function update(dt){if(auto)ph=(ph+dt/5)%1;const b=.5-.5*Math.cos(ph*Math.PI*2);const ins=ph<.5;
+  function update(dt){if(auto)ph=(ph+dt/8)%1;const b=.5-.5*Math.cos(ph*Math.PI*2);const ins=ph<.5;
     R.mesh.scale.set(1+.09*b,1+.07*b,1+.09*b);L.mesh.scale.copy(R.mesh.scale);pl.mesh.scale.copy(R.mesh.scale);D.mesh.position.y=-.2*b;D.mesh.scale.set(1,1-.45*b,1);
     const cur=ins?0:1;if(cur!==lastP){lastP=cur;onPhase&&onPhase(cur);}
     P.forEach((p,i)=>{p.t=(p.t+dt*.35)%1;const a=i*2.4;const from=V(A.x+.25*Math.cos(a),A.y+.25*Math.sin(a),.1),to=V(A.x+.5*Math.cos(a+.3),A.y+.55*Math.sin(a+.3),.1);

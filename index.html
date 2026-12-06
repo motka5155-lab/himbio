@@ -2317,7 +2317,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   function hbOpenAnat(how, scn) {
     if (anOv) return; hbDay();
     anOv = document.createElement("div"); anOv.className = "anat-ov";
-    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>Загружаю тело человека…</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="anat/index.html?embed=1&v=421' + (scn ? "&scn=" + scn : "") + '"></iframe>';
+    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>Загружаю тело человека…</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="anat/index.html?embed=1&v=4251' + (scn ? "&scn=" + scn : "") + '"></iframe>';
     document.body.appendChild(anOv); document.body.style.overflow = "hidden";
     try { if (window.hbPE) window.hbPE("anat", how); } catch (e) {}
   }

@@ -69,7 +69,7 @@ export async function open(opts = {}) {
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.05, 500);
   const controls = new OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.085; controls.enablePan = false;
+  controls.enableDamping = true; controls.dampingFactor = 0.085; controls.enablePan = true; controls.screenSpacePanning = true;   // двумя пальцами (или правой кнопкой) — двигать сцену
   controls.rotateSpeed = 0.75; controls.zoomSpeed = 0.9; controls.autoRotateSpeed = 0.5;
 
   /* ───────── утилиты ───────── */
@@ -1422,10 +1422,11 @@ export async function open(opts = {}) {
   function animKit() {
     const q = [];
     return {
-      run(dur, step, done) { q.push({ t: 0, dur, step, done }); },
+      run(dur, step, done) { q.push({ t: 0, dur, step, done, first: q.length === 0 }); },
       busy: () => q.length > 0,
+      held: () => performance.now() < PART_HOLD,
       clear() { q.length = 0; },
-      tick(dt) { if (!q.length) return false; const a = q[0]; a.t += dt / (REDUCE ? 0.01 : a.dur); const e = ease(Math.min(1, a.t)); a.step(e, a.t); if (a.t >= 1) { q.shift(); if (a.done) a.done(); } return true; },
+      tick(dt, force) { if (!q.length) return false; const a = q[0]; if (!force && !a.go && !a.first && performance.now() < PART_HOLD) return true; a.go = true; a.t += dt / (REDUCE ? 0.01 : a.dur); const e = ease(Math.min(1, a.t)); a.step(e, a.t); if (a.t >= 1) { q.shift(); if (a.done) a.done(); } return true; },
     };
   }
   // кусок мембраны из фосфолипидов (инстансы), с дырками под белки
@@ -1791,7 +1792,7 @@ export async function open(opts = {}) {
     // переход к шагу n: всё до него ставим мгновенно
     function goStep(n) {
       if (n < stage) home();
-      for (let i = stage; i < n; i++) { STEPS[i](); while (K.busy()) K.tick(99); }
+      for (let i = stage; i < n; i++) { STEPS[i](); while (K.busy()) K.tick(99, true); }
       stage = n; STEPS[n](); stage = n + 1;
     }
     s.userData.onChip = (v) => {
@@ -1801,8 +1802,8 @@ export async function open(opts = {}) {
       auto = -1;
       goStep(+v);
     };
-    s.userData.tick = (dt) => { K.tick(dt); if (auto >= 0 && !K.busy()) { auto -= dt; if (auto < 0) { if (stage < STEPS.length) { STEPS[stage](); stage++; auto = 0.9; } } } if (!REDUCE) { prots.forEach((b, i) => { if (b.visible) b.position.y = b.userData.p.y + Math.sin(performance.now() / 500 + i) * 0.05; }); } };
-    s.userData.labels = [{ text: "Головка (капсид) с ДНК", pos: new V3(0.8, 1.7, 0), keep: true }, { text: "Хвостовые нити", pos: new V3(1.2, -0.8, 0.4), keep: true }, { text: "Бактерия-хозяин", pos: new V3(-3.2, -3.6, 0.6), keep: true }];
+    s.userData.tick = (dt) => { K.tick(dt); if (auto >= 0 && !K.busy() && !K.held()) { auto -= dt; if (auto < 0) { if (stage < STEPS.length) { STEPS[stage](); stage++; auto = 0.9; } } } if (!REDUCE) { prots.forEach((b, i) => { if (b.visible) b.position.y = b.userData.p.y + Math.sin(performance.now() / 500 + i) * 0.05; }); } };
+    s.userData.labels = [{ text: "Головка (капсид) с ДНК", pos: new V3(0.8, 1.7, 0), keep: true, show: () => stage < 2 }, { text: "Хвостовые нити", pos: new V3(1.2, -0.8, 0.4), keep: true }, { text: "Бактерия-хозяин", pos: new V3(-3.2, -3.6, 0.6), keep: true, show: () => host.visible }];
     s.userData.onPick = () => false; s.userData.onClear = () => {};
     s.userData.chips = [["all", "▶ Весь цикл"], ["0", "1 Посадка"], ["1", "2 Впрыск ДНК"], ["2", "3 Синтез"], ["3", "4 Сборка"], ["4", "5 Лизис"], ["reset", "Сброс"]];
     s.userData.home = { dir: new V3(0.1, 0.22, 1), target: new V3(0, -0.6, 0), fitW: 9.4, fitH: 8, min: 4, max: 60 };
@@ -2048,7 +2049,7 @@ export async function open(opts = {}) {
       if (!l.w) l.w = l.el.offsetWidth || 90;
       const flip = x + l.w > w - 6;                       // у правого края подпись уходит влево от точки
       const r = flip ? { x0: x - l.w - 4, x1: x + 6, y0: y - 14, y1: y + 14 } : { x0: x - 6, x1: x + l.w + 4, y0: y - 14, y1: y + 14 };
-      let hide = behind || r.x0 < -10 || r.x1 > w + 10 || y < view.top + 12 || y > h - view.bot - 10 || (sel && l.key && l.key !== sel);
+      let hide = behind || r.x0 < -10 || r.x1 > w + 10 || y < view.top + 12 || y > h - view.bot - 10 || (view.right && x > w - view.right - 4 && !flip) || (sel && l.key && l.key !== sel) || (l.show && !l.show());
       if (!hide && placed.some((p) => r.x0 < p.x1 && r.x1 > p.x0 && r.y0 < p.y1 && r.y1 > p.y0)) hide = true;
       if (!hide) placed.push(r);
       l.el.classList.toggle("off", !!hide); l.el.classList.toggle("hi", !!(sel && l.key === sel)); l.el.classList.toggle("flip", flip);
@@ -2067,22 +2068,25 @@ export async function open(opts = {}) {
   const state = { org: null };
 
   // Видимая зона: между верхней панелью и шторкой. Сцена плавно сдвигается в её центр (смещение кадра камеры).
-  const view = { w: 1, h: 1, top: 0, bot: 0, shift: 0, shiftTo: 0, baseFov: 40 };
+  const view = { w: 1, h: 1, top: 0, bot: 0, right: 0, shift: 0, shiftTo: 0, shiftX: 0, shiftXTo: 0, baseFov: 40 };
   function measure() {
     const w = stage.clientWidth, h = stage.clientHeight, wide = w >= 900;
     const topR = $(".top").getBoundingClientRect(), botR = $(".bottom").getBoundingClientRect(), st = stage.getBoundingClientRect();
     view.w = w; view.h = h;
     view.top = wide ? 0 : Math.max(0, topR.bottom - st.top);
     view.bot = wide ? 0 : Math.max(0, st.bottom - botR.top);
+    // на широком экране шторка справа: сцену сдвигаем в свободную левую часть
+    view.right = wide && botR.height > 140 ? Math.max(0, st.right - botR.left + 8) : 0;
     view.shiftTo = Math.max(0, (view.bot - view.top) / 2);
+    view.shiftXTo = view.right / 2;
   }
   // Смещаем кадр вверх, не меняя масштаба: виртуальный кадр выше на 2s, угол обзора растёт ровно настолько же
   function applyOffset() {
-    const s = Math.round(view.shift);
-    if (s > 0) {
-      const fullH = view.h + 2 * s;
+    const s = Math.round(view.shift), sx = Math.round(view.shiftX);
+    if (s > 0 || sx > 0) {
+      const fullH = view.h + 2 * s, fullW = view.w + 2 * sx;
       camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(D2R(view.baseFov / 2)) * fullH / view.h));
-      camera.setViewOffset(view.w, fullH, 0, 2 * s, view.w, view.h);
+      camera.setViewOffset(fullW, fullH, 2 * sx, 2 * s, view.w, view.h);
     } else { camera.fov = view.baseFov; camera.clearViewOffset(); camera.aspect = view.w / view.h; }
     camera.updateProjectionMatrix();
   }
@@ -2090,14 +2094,14 @@ export async function open(opts = {}) {
     const w = stage.clientWidth, h = stage.clientHeight;
     renderer.setSize(w, h, false); camera.aspect = w / h;
     view.baseFov = w / h < 0.75 ? 40 : 34;
-    measure(); view.shift = view.shiftTo; applyOffset();
+    measure(); view.shift = view.shiftTo; view.shiftX = view.shiftXTo; applyOffset();
   }
   const ros = [new ResizeObserver(sizeAll), new ResizeObserver(measure), new ResizeObserver(measure)];
   ros[0].observe(stage); ros[1].observe($(".bottom")); ros[2].observe($(".top"));
   sizeAll();
 
   function halfFovs() {
-    const v = D2R(view.baseFov / 2), hH = Math.atan(Math.tan(v) * (view.w / view.h));
+    const v = D2R(view.baseFov / 2), hH = Math.atan(Math.tan(v) * (Math.max(view.w * 0.4, view.w - view.right) / view.h));
     const visFrac = Math.max(0.35, (view.h - view.top - view.bot) / view.h), vV = Math.atan(Math.tan(v) * visFrac);
     return { h: hH, v: vV };
   }
@@ -2147,7 +2151,7 @@ export async function open(opts = {}) {
 
   /* шторка */
   function sheetIdle() {
-    sheet.innerHTML = `<div class="hint"><span><b>Крути</b> пальцем</span><span><b>Щипок</b> — ближе</span><span><b>Тап</b> по органоиду</span></div>`;
+    sheet.innerHTML = `<div class="hint"><span><b>Крути</b> пальцем</span><span><b>Щипок</b> — ближе</span><span><b>Двумя пальцами</b> — сдвинуть</span><span><b>Тап</b> по органоиду</span></div>`;
   }
   const FOLD = `<button class="fold" type="button" data-act="fold" aria-label="Свернуть карточку" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>`;
   function sheetOrg(k) {
@@ -2165,7 +2169,9 @@ export async function open(opts = {}) {
       <div class="acts"><button class="btn ghost" type="button" data-act="up">← ${ORG[state.org].name.replace("Плазматическая мембрана", "Мембрана")}</button><button class="btn ghost" type="button" data-act="home">К клетке</button></div>`;
     syncAtpChips();
   }
-  function setPart(html) { const p = $("#part"); if (p) p.innerHTML = html; }
+  // текст шага держится на экране, пока его успевают прочитать: анимации ждут перед следующим шагом
+  var PART_HOLD = 0;
+  function setPart(html) { const p = $("#part"); if (p) p.innerHTML = html; const n = String(html || "").replace(/<[^>]+>/g, "").length; PART_HOLD = performance.now() + Math.min(9000, Math.max(2200, 900 + n * 70)); }
   function syncAtpChips() {
     const s = scenes.atp; if (!s || cur !== "atp") return;
     sh.querySelectorAll("#atpGroups button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === s.userData.hiGroup)));
@@ -2213,7 +2219,7 @@ export async function open(opts = {}) {
       cur = key; tween = null; mountLabels(scenes[key]); explore("v:" + key);
       $("#modes").hidden = !isCell(key) || !QZ().length;
       if (then) then();          // сначала шторка, потом камера: кадр считается по её высоте
-      renderCrumbs(); measure(); view.shift = view.shiftTo; applyOffset();
+      renderCrumbs(); measure(); view.shift = view.shiftTo; view.shiftX = view.shiftXTo; applyOffset();
       if (!scenes[key].userData.keepCam) jump(scenes[key]);
       scenes[key].userData.keepCam = false;
       requestAnimationFrame(() => fade.classList.remove("on"));
@@ -2224,7 +2230,7 @@ export async function open(opts = {}) {
     const k = state.org;
     switchScene(cellKey, () => {
       const s = scenes[cellKey]; sheetOrg(k);
-      measure(); view.shift = view.shiftTo; applyOffset(); jump(s); s.userData.keepCam = true;
+      measure(); view.shift = view.shiftTo; view.shiftX = view.shiftXTo; applyOffset(); jump(s); s.userData.keepCam = true;
       const obj = s.userData.pick.find((m) => m.userData.org === k && !m.isInstancedMesh) || s.userData.pick.find((m) => m.userData.org === k);
       selectOrg(k, obj); if (tween) tween.ms = 1;
     });
@@ -2335,7 +2341,7 @@ export async function open(opts = {}) {
       camera.position.lerpVectors(tween.p0, tween.p1, e); controls.target.lerpVectors(tween.q0, tween.q1, e);
       if (k >= 1) tween = null;
     }
-    if (Math.abs(view.shift - view.shiftTo) > 0.5) { view.shift += (view.shiftTo - view.shift) * Math.min(1, dt * 6); applyOffset(); }
+    if (Math.abs(view.shift - view.shiftTo) > 0.5 || Math.abs(view.shiftX - view.shiftXTo) > 0.5) { view.shift += (view.shiftTo - view.shift) * Math.min(1, dt * 6); view.shiftX += (view.shiftXTo - view.shiftX) * Math.min(1, dt * 6); applyOffset(); }
     controls.autoRotate = !REDUCE && !tween && now - lastTouch > 3500 && (!isCell(cur) || !state.org);
     controls.update();
     if (s.userData.tick) s.userData.tick(dt);
