@@ -1391,9 +1391,319 @@ export async function open(opts = {}) {
     return s;
   }
 
+
+  /* ───────── ТЕМЫ v4.24: транспорт через мембрану и осмос (анимации) ─────────
+     Не повторяет статичный «бислой» из «Углеводов и липидов»: здесь мембрана работает — вещества идут через неё.
+     Виды: diff (диффузия, канал, переносчик), pump (Na⁺/K⁺-насос), cyto (фагоцитоз и экзоцитоз), osm (эритроцит в растворах), plasm (плазмолиз). */
+  Object.assign(LOOKS.notebook.c, { ionNa: "#F2B400", ionK: "#8C7BEA", o2: "#E5463B", glc: "#2FA36B", h2o: "#3B7FD0", rbc: "#D6334A", cwall: "#5FA35B", vac: "#8EC5F0", cyto: "#F7E3B0", atpM: "#F08A24", bact: "#7BB661" });
+  Object.assign(LOOKS.scope.c, { ionNa: "#FFD166", ionK: "#B48CFF", o2: "#FF4D6D", glc: "#3DDC97", h2o: "#4DE1FF", rbc: "#FF3D6E", cwall: "#3DDC97", vac: "#4D8DFF", cyto: "#FFC23D", atpM: "#FFB23D", bact: "#3DDC97" });
+  Object.assign(INFO, {
+    diff: { name: "Пассивный транспорт", tag: "Без затрат АТФ", hint: "Нажми «Диффузия», «Канал» или «Переносчик».",
+      text: "Пассивный транспорт идёт по градиенту концентрации — оттуда, где вещества много, туда, где мало, — и не тратит АТФ. Мелкие неполярные молекулы (O₂, CO₂) проходят прямо через липиды — простая диффузия. Ионы идут через белки-каналы, глюкоза — с помощью белков-переносчиков: это облегчённая диффузия.",
+      trap: "Облегчённая диффузия — тоже пассивный транспорт: белок помогает, но энергия не нужна. Против градиента пассивно ничего не идёт." },
+    pump: { name: "Na⁺/K⁺-насос", tag: "Активный транспорт", hint: "Нажми «▶ Цикл насоса» — посмотри один оборот.",
+      text: "Насос — белок мембраны. За один цикл он тратит одну молекулу АТФ, выкачивает из клетки 3 иона Na⁺ и закачивает 2 иона K⁺ — против градиента концентрации. Поэтому снаружи клетки много Na⁺, а внутри — K⁺. На эту разницу опирается нервный импульс.",
+      trap: "3 Na⁺ наружу, 2 K⁺ внутрь — не наоборот. Активный транспорт всегда идёт с затратой энергии АТФ и против градиента." },
+    cyto: { name: "Фагоцитоз и экзоцитоз", tag: "Транспорт в мембранной упаковке", hint: "Нажми «Фагоцитоз» или «Экзоцитоз».",
+      text: "Крупные частицы клетка захватывает целиком: мембрана обволакивает их и отшнуровывается внутрь пузырьком — это эндоцитоз (твёрдые частицы — фагоцитоз, капли жидкости — пиноцитоз). Обратный путь — экзоцитоз: пузырёк сливается с мембраной и выбрасывает содержимое наружу. Так выходят гормоны, ферменты, слизь.",
+      trap: "Фагоцитоз — «клеточное питание» твёрдыми частицами (лейкоциты, амёбы), пиноцитоз — жидкостью. Оба требуют энергии." },
+    osm: { name: "Осмос: эритроцит", tag: "Вода идёт через мембрану", hint: "Поменяй раствор и посмотри, что станет с эритроцитом.",
+      text: "Осмос — движение воды через полупроницаемую мембрану туда, где концентрация растворённых веществ выше. В изотоническом растворе (0,9% NaCl, физраствор) эритроцит не меняется. В гипотоническом (вода) вода входит — клетка набухает и лопается (гемолиз). В гипертоническом вода выходит — клетка сморщивается.",
+      trap: "Вода идёт в сторону более концентрированного раствора — туда, где воды меньше. Поэтому лекарства в вену разводят физраствором, а не водой." },
+    plasm: { name: "Тургор и плазмолиз", tag: "Растительная клетка", hint: "Нажми «Солёный раствор», потом «Чистая вода».",
+      text: "У растительной клетки есть прочная клеточная стенка. В воде вакуоль набирает воду и прижимает цитоплазму к стенке — это тургор, он держит форму листьев и стеблей. В солёном растворе вода уходит из вакуоли, протопласт отходит от стенки — плазмолиз. Вернёшь в воду — деплазмолиз.",
+      trap: "Животная клетка в воде лопается, а растительная — нет: стенка не даёт ей разорваться. При плазмолизе стенка остаётся на месте, сжимается только протопласт." },
+  });
+  Object.assign(TOPICS, {
+    transport: { name: "Транспорт через мембрану", views: { diff: ["Диффузия", "Пассивный транспорт"], pump: ["Na⁺/K⁺-насос", "Na⁺/K⁺-насос"], cyto: ["Фаго- и экзоцитоз", "Фагоцитоз и экзоцитоз"] } },
+    osmos: { name: "Осмос", views: { osm: ["Эритроцит", "Осмос: эритроцит"], plasm: ["Плазмолиз", "Тургор и плазмолиз"] } },
+  });
+  // общий мотор анимаций для этих сцен: очередь шагов с плавностью
+  function animKit() {
+    const q = [];
+    return {
+      run(dur, step, done) { q.push({ t: 0, dur, step, done }); },
+      busy: () => q.length > 0,
+      clear() { q.length = 0; },
+      tick(dt) { if (!q.length) return false; const a = q[0]; a.t += dt / (REDUCE ? 0.01 : a.dur); const e = ease(Math.min(1, a.t)); a.step(e, a.t); if (a.t >= 1) { q.shift(); if (a.done) a.done(); } return true; },
+    };
+  }
+  // кусок мембраны из фосфолипидов (инстансы), с дырками под белки
+  function lipidPatch(s, g, W, D, holes, y0 = 0) {
+    const step = 0.42, xs = [], R2 = rng(5);
+    for (let x = -W / 2; x <= W / 2 + 1e-6; x += step) for (let z = -D / 2; z <= D / 2 + 1e-6; z += step) {
+      const jx = x + (R2() - 0.5) * 0.06, jz = z + (R2() - 0.5) * 0.06;
+      if (holes.some((h) => Math.hypot(jx - h[0], jz - h[1]) < h[2])) continue;
+      xs.push([jx, jz]);
+    }
+    const n = xs.length * 2, headG = new THREE.SphereGeometry(0.19, 12, 8), tailG = new THREE.CylinderGeometry(0.045, 0.045, 0.62, 5);
+    const heads = new THREE.InstancedMesh(headG, null, n), tails = new THREE.InstancedMesh(tailG, null, n * 2);
+    const m = new THREE.Matrix4(); let ih = 0, it = 0;
+    for (const [x, z] of xs) for (const sg of [1, -1]) {
+      m.makeTranslation(x, y0 + sg * 0.92, z); heads.setMatrixAt(ih++, m);
+      for (const dx of [-0.07, 0.07]) { m.makeTranslation(x + dx, y0 + sg * 0.5, z); tails.setMatrixAt(it++, m); }
+    }
+    add(s, g, heads, "head", "mem", { nopick: true }); add(s, g, tails, "tail", "mem", { nopick: true });
+    return { heads, tails };
+  }
+  const ball = (s, g, r, role, org, o) => add(s, g, new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), null), role, org, o || { nopick: true });
+  // молекула O₂ — две слитые красные сферы
+  function o2Mol(s, g) { const m = new THREE.Group(); g.add(m); for (const dx of [-0.13, 0.13]) { const b = ball(s, m, 0.17, "o2", "o2"); b.position.x = dx; } return m; }
+  function glcMol(s, g) { const m = add(s, g, new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.12, 6), null), "glc", "glc", { nopick: true }); return m; }
+
+  function buildDiff() {
+    const s = makeScene(), g = new THREE.Group(), K = animKit(), say = (h) => setPart(h), R = rng(11); s.add(g);
+    const CH = new V3(-3, 0, 0), CR = new V3(3, 0, 0);
+    lipidPatch(s, g, 12, 5.5, [[CH.x, 0, 0.75], [CR.x, 0, 0.95]]);
+    // белок-канал: 6 субъединиц по кругу, в центре пора
+    const chan = new THREE.Group(); chan.position.copy(CH); g.add(chan);
+    for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2, c = add(s, chan, new THREE.Mesh(new THREE.CapsuleGeometry(0.24, 1.7, 6, 12), null), "protein", "chan", { rough: 0.45 }); c.position.set(Math.cos(a) * 0.48, 0, Math.sin(a) * 0.48); }
+    // белок-переносчик: два «лепестка», которые поворачиваются
+    const car = new THREE.Group(); car.position.copy(CR); g.add(car);
+    const lobA = add(s, car, new THREE.Mesh(bumpy(new THREE.SphereGeometry(0.62, 28, 20), 0.06, 2.2, 1), null), "protein2", "car", { rough: 0.45 }), lobB = add(s, car, new THREE.Mesh(bumpy(new THREE.SphereGeometry(0.62, 28, 20), 0.06, 2.2, 4), null), "protein2", "car", { rough: 0.45 });
+    lobA.scale.set(0.8, 1.55, 0.9); lobB.scale.set(0.8, 1.55, 0.9); lobA.position.x = -0.42; lobB.position.x = 0.42;
+    // O₂: много снаружи, мало внутри
+    const oxy = [];
+    for (let i = 0; i < 22; i++) { const m = o2Mol(s, g), out = i < 17; m.position.set((R() - 0.5) * 11, out ? 1.9 + R() * 1.8 : -1.9 - R() * 1.6, (R() - 0.5) * 5); m.userData.v = new V3(R() - 0.5, 0, R() - 0.5).multiplyScalar(0.5); m.userData.side = out ? 1 : -1; oxy.push(m); }
+    // ионы K⁺ у канала, глюкоза у переносчика
+    const ions = []; for (let i = 0; i < 5; i++) { const b = ball(s, g, 0.2, "ionK", "ion"); b.position.set(CH.x + (R() - 0.5) * 2.2, 2.1 + R() * 1.2, (R() - 0.5) * 2); ions.push(b); }
+    const gl = []; for (let i = 0; i < 4; i++) { const m = glcMol(s, g); m.position.set(CR.x + (R() - 0.5) * 2.4, 2.2 + R() * 1.1, (R() - 0.5) * 2); gl.push(m); }
+    let T = 0, nD = 0, nK = 0, nG = 0;
+    const CHIP = {
+      diff: () => {
+        const go = oxy.filter((m) => m.userData.side === 1 && !m.userData.busy).slice(0, 4);
+        go.forEach((m) => { m.userData.busy = 1; });
+        const p0 = go.map((m) => m.position.clone());
+        K.run(2.4, (e) => go.forEach((m, i) => { m.position.y = p0[i].y + (-1.9 - (i % 3) * 0.5 - p0[i].y) * e; }), () => go.forEach((m) => { m.userData.side = -1; m.userData.busy = 0; }));
+        nD += go.length;
+        say(`<b>Простая диффузия.</b> Кислород — мелкий и неполярный, он проходит прямо между липидами туда, где его меньше. Снаружи O₂ много, в клетке мало. Прошло молекул: ${nD}.`);
+      },
+      chan: () => {
+        const b = ions.find((x) => !x.userData.done); if (!b) { say("Все ионы уже прошли. Нажми «Сброс»."); return; }
+        const a = b.position.clone(), top = CH.clone().setY(1.6), bot = CH.clone().setY(-1.6), end = new V3(CH.x + (R() - 0.5) * 2, -2.4 - R(), (R() - 0.5) * 1.5);
+        K.run(0.7, (e) => b.position.lerpVectors(a, top, e)); K.run(1.0, (e) => b.position.lerpVectors(top, bot, e)); K.run(0.6, (e) => b.position.lerpVectors(bot, end, e), () => { b.userData.done = 1; });
+        nK++; say(`<b>Облегчённая диффузия через канал.</b> Ион заряжен — через липиды ему не пройти. Белок-канал открывает пору, и ион идёт по градиенту, без АТФ. Ионов прошло: ${nK}.`);
+      },
+      car: () => {
+        const m = gl.find((x) => !x.userData.done); if (!m) { say("Вся глюкоза уже в клетке. Нажми «Сброс»."); return; }
+        const a = m.position.clone(), top = CR.clone().setY(1.25), mid = CR.clone(), bot = CR.clone().setY(-1.3), end = new V3(CR.x + (R() - 0.5) * 2, -2.5 - R(), (R() - 0.5) * 1.5);
+        K.run(0.8, (e) => m.position.lerpVectors(a, top, e));
+        K.run(0.6, (e) => { m.position.lerpVectors(top, mid, e); lobA.rotation.z = -0.25 * e; lobB.rotation.z = 0.25 * e; });
+        K.run(0.9, (e) => { car.rotation.z = Math.PI * e; m.position.lerpVectors(mid, bot, e); });
+        K.run(0.7, (e) => m.position.lerpVectors(bot, end, e), () => { m.userData.done = 1; car.rotation.z = 0; lobA.rotation.z = lobB.rotation.z = 0; });
+        nG++; say(`<b>Облегчённая диффузия через переносчик.</b> Белок связывает глюкозу, меняет форму и отпускает её с другой стороны — тоже по градиенту и без АТФ. Глюкозы в клетке: ${nG}.`);
+      },
+      reset: () => { K.clear(); nD = nK = nG = 0; oxy.forEach((m, i) => { const out = i < 17; m.userData.side = out ? 1 : -1; m.userData.busy = 0; m.position.y = out ? 1.9 + R() * 1.8 : -1.9 - R() * 1.6; }); ions.forEach((b) => { b.userData.done = 0; b.position.set(CH.x + (R() - 0.5) * 2.2, 2.1 + R() * 1.2, (R() - 0.5) * 2); }); gl.forEach((m) => { m.userData.done = 0; m.position.set(CR.x + (R() - 0.5) * 2.4, 2.2 + R() * 1.1, (R() - 0.5) * 2); }); car.rotation.z = 0; say(INFO.diff.hint); },
+    };
+    s.userData.onChip = (v) => { if (v !== "reset" && K.busy()) return; CHIP[v](); };
+    s.userData.tick = (dt) => {
+      T += dt; K.tick(dt);
+      if (REDUCE) return;
+      for (const m of oxy) { if (m.userData.busy) continue; m.position.addScaledVector(m.userData.v, dt); if (Math.abs(m.position.x) > 5.6) m.userData.v.x *= -1; if (Math.abs(m.position.z) > 2.6) m.userData.v.z *= -1; m.rotation.y += dt * 0.8; }
+      for (const m of gl) m.rotation.y += dt * 0.6;
+    };
+    s.userData.labels = [
+      { text: "Снаружи клетки", pos: new V3(-5.2, 3.6, 0), keep: true }, { text: "Цитоплазма", pos: new V3(-5.2, -3.3, 0), keep: true },
+      { text: "Белок-канал", pos: new V3(CH.x, 1.45, 0.8), keep: true }, { text: "Белок-переносчик", pos: new V3(CR.x, 1.55, 0.9), keep: true },
+      { text: "Липидный бислой", pos: new V3(0.2, 0.95, 2.6), keep: true },
+    ];
+    s.userData.onPick = () => false; s.userData.onClear = () => {};
+    s.userData.chips = [["diff", "Диффузия O₂"], ["chan", "Канал"], ["car", "Переносчик"], ["reset", "Сброс"]];
+    s.userData.home = { dir: new V3(0.05, 0.28, 1), target: new V3(0, 0, 0), fitW: 9.6, fitH: 7.2, min: 4, max: 60 };
+    s.userData.spin = null; s.userData.name = "diff"; s.userData.info = INFO.diff;
+    return s;
+  }
+
+  function buildPump() {
+    const s = makeScene(), g = new THREE.Group(), K = animKit(), say = (h) => setPart(h), R = rng(23); s.add(g);
+    lipidPatch(s, g, 9, 4.6, [[0, 0, 1.15]]);
+    // насос: два «полукорпуса», между ними полость; поворот полости = смена конформации
+    const pump = new THREE.Group(); g.add(pump);
+    const halfL = add(s, pump, new THREE.Mesh(bumpy(new THREE.SphereGeometry(0.9, 32, 24), 0.05, 2.4, 2), null), "protein", "pump", { rough: 0.4 }), halfR = add(s, pump, new THREE.Mesh(bumpy(new THREE.SphereGeometry(0.9, 32, 24), 0.05, 2.4, 7), null), "protein", "pump", { rough: 0.4 });
+    halfL.scale.set(0.72, 1.85, 1.05); halfR.scale.set(0.72, 1.85, 1.05);
+    const setOpen = (k) => { // k = -1 полость открыта в клетку, +1 — наружу
+      halfL.position.set(-0.62, 0, 0); halfR.position.set(0.62, 0, 0);
+      halfL.rotation.z = -0.22 * k; halfR.rotation.z = 0.22 * k;
+    };
+    let conf = -1; setOpen(conf);
+    const P = ball(s, g, 0.2, "atpM", "p", { nopick: true }); P.visible = false;
+    const atp = new THREE.Group(); g.add(atp); for (let i = 0; i < 3; i++) { const b = ball(s, atp, 0.2, "atpM", "atp"); b.position.x = i * 0.36 - 0.36; } atp.visible = false;
+    // фон: много Na⁺ снаружи, много K⁺ внутри
+    const bg = [];
+    for (let i = 0; i < 16; i++) { const b = ball(s, g, 0.17, "ionNa", "na"); b.position.set((R() - 0.5) * 8.4, 2.1 + R() * 1.6, (R() - 0.5) * 4); bg.push(b); }
+    for (let i = 0; i < 16; i++) { const b = ball(s, g, 0.2, "ionK", "k"); b.position.set((R() - 0.5) * 8.4, -2.1 - R() * 1.5, (R() - 0.5) * 4); bg.push(b); }
+    bg.forEach((b) => { b.userData.v = new V3(R() - 0.5, 0, R() - 0.5).multiplyScalar(0.35); b.userData.y0 = b.position.y; });
+    const na = [0, 1, 2].map(() => ball(s, g, 0.19, "ionNa", "na")), k2 = [0, 1].map(() => ball(s, g, 0.22, "ionK", "k"));
+    const NA_IN = [new V3(-2.2, -2.6, 0.6), new V3(-1.6, -3.1, -0.5), new V3(-2.6, -3.3, 0.2)], K_OUT = [new V3(2.0, 2.7, 0.4), new V3(2.6, 3.2, -0.4)];
+    const SITE_IN = [new V3(-0.14, -0.55, 0.25), new V3(0.16, -0.75, -0.2), new V3(0, -0.35, -0.3)], SITE_OUT = [new V3(-0.1, 0.45, 0.2), new V3(0.12, 0.65, -0.2)];
+    const place0 = () => { na.forEach((b, i) => { b.position.copy(NA_IN[i]); b.visible = true; }); k2.forEach((b, i) => { b.position.copy(K_OUT[i]); b.visible = true; }); };
+    place0();
+    let n = 0, T = 0;
+    const cycle = () => {
+      const a0 = na.map((b) => b.position.clone());
+      say("<b>1.</b> Полость насоса открыта внутрь клетки. Садятся <b>3 иона Na⁺</b>.");
+      K.run(1.4, (e) => na.forEach((b, i) => b.position.lerpVectors(a0[i], SITE_IN[i], e)));
+      K.run(1.2, (e) => { atp.visible = true; atp.position.set(0, -3.4 + 2.2 * e, 1.2 - 0.6 * e); }, () => { say("<b>2.</b> Приходит <b>АТФ</b>: отщепляется фосфат и садится на насос. Энергия АТФ меняет форму белка."); });
+      K.run(0.9, (e) => { P.visible = true; P.position.set(0.2 * e, -1.2 + 0.4 * e, 0.85); atp.position.set(-0.6 * e, -1.2 - 1.6 * e, 0.6); atp.scale.setScalar(1 - 0.5 * e); }, () => { atp.visible = false; atp.scale.setScalar(1); });
+      K.run(1.3, (e) => { setOpen(-1 + 2 * e); na.forEach((b, i) => b.position.copy(SITE_IN[i]).lerp(SITE_OUT[i % 2].clone().setZ(SITE_IN[i].z), e)); }, () => say("<b>3.</b> Насос повернулся полостью <b>наружу</b> — Na⁺ уходят из клетки, туда, где их и так много."));
+      const out = [new V3(-1.2, 2.5, 0.7), new V3(-0.6, 3.0, -0.6), new V3(-1.5, 3.3, 0)];
+      K.run(1.2, (e) => na.forEach((b, i) => b.position.lerpVectors(SITE_OUT[i % 2].clone().setZ(SITE_IN[i].z), out[i], e)));
+      K.run(1.3, (e) => k2.forEach((b, i) => b.position.lerpVectors(K_OUT[i], SITE_OUT[i], e)), () => say("<b>4.</b> Садятся <b>2 иона K⁺</b>. Фосфат отрывается — насос возвращает прежнюю форму."));
+      K.run(0.6, (e) => { P.position.set(0.2 + 1.4 * e, -0.8 - 1.8 * e, 0.85); }, () => { P.visible = false; });
+      K.run(1.3, (e) => { setOpen(1 - 2 * e); k2.forEach((b, i) => b.position.copy(SITE_OUT[i]).lerp(SITE_IN[i], e)); });
+      const kin = [new V3(1.4, -2.6, 0.5), new V3(2.0, -3.1, -0.4)];
+      K.run(1.2, (e) => k2.forEach((b, i) => b.position.lerpVectors(SITE_IN[i], kin[i], e)), () => {
+        n++; na.forEach((b) => (b.visible = false)); k2.forEach((b) => (b.visible = false));
+        say(`<b>5.</b> K⁺ внутри. Итог цикла: <b>3 Na⁺ наружу, 2 K⁺ внутрь, 1 АТФ</b>. Циклов: ${n} — выкачано Na⁺: ${3 * n}, закачано K⁺: ${2 * n}.`);
+        setTimeout(() => { if (!K.busy()) place0(); }, 1500);
+      });
+    };
+    s.userData.onChip = (v) => { if (v === "reset") { K.clear(); n = 0; setOpen(-1); P.visible = atp.visible = false; place0(); say(INFO.pump.hint); return; } if (K.busy()) return; place0(); cycle(); };
+    s.userData.tick = (dt) => {
+      T += dt; K.tick(dt);
+      if (REDUCE) return;
+      for (const b of bg) { b.position.addScaledVector(b.userData.v, dt); if (Math.abs(b.position.x) > 4.3) b.userData.v.x *= -1; if (Math.abs(b.position.z) > 2.1) b.userData.v.z *= -1; b.position.y = b.userData.y0 + Math.sin(T + b.position.x) * 0.12; }
+    };
+    s.userData.labels = [
+      { text: "Снаружи: много Na⁺", pos: new V3(-3.9, 3.8, 0), keep: true }, { text: "В клетке: много K⁺", pos: new V3(-3.9, -3.5, 0), keep: true },
+      { text: "Na⁺/K⁺-насос", pos: new V3(0.9, 1.6, 0.6), keep: true },
+    ];
+    s.userData.onPick = () => false; s.userData.onClear = () => {};
+    s.userData.chips = [["go", "▶ Цикл насоса"], ["reset", "Сброс"]];
+    s.userData.home = { dir: new V3(0.1, 0.22, 1), target: new V3(0, 0, 0), fitW: 7.2, fitH: 7.4, min: 3, max: 60 };
+    s.userData.spin = null; s.userData.name = "pump"; s.userData.info = INFO.pump;
+    return s;
+  }
+
+  // мембрана-полотно, которое прогибается: фагоцитоз (внутрь) и экзоцитоз (слияние пузырька)
+  function buildCyto() {
+    const s = makeScene(), g = new THREE.Group(), K = animKit(), say = (h) => setPart(h); s.add(g);
+    const SEG = 90, W = 11, D = 6;
+    const mk = (role, off) => { const geo = new THREE.PlaneGeometry(W, D / 2, SEG, Math.round(SEG * D / W / 2)); geo.rotateX(-Math.PI / 2); geo.translate(0, 0, -D / 4); const m = add(s, g, new THREE.Mesh(geo, null), role, "mem", { nopick: true, side: THREE.DoubleSide, rough: 0.5 }); m.userData.base = Float32Array.from(geo.attributes.position.array); m.userData.off = off; return m; };
+    const outer = mk("head", 0.32), inner = mk("memEdge", -0.32);
+    const dent = { d: 0, r: 1.6, up: 0 };   // d — глубина прогиба вниз, up — выпячивание вверх (слияние)
+    const shape = () => {
+      for (const m of [outer, inner]) {
+        const p = m.geometry.attributes.position, b = m.userData.base;
+        for (let i = 0; i < p.count; i++) { const x = b[i * 3], z = b[i * 3 + 2], r = Math.hypot(x, z), f = Math.exp(-(r * r) / (dent.r * dent.r)); p.setY(i, m.userData.off - dent.d * f + dent.up * f); }
+        p.needsUpdate = true; m.geometry.computeVertexNormals();
+      }
+    };
+    shape();
+    const bac = add(s, g, new THREE.Mesh(new THREE.CapsuleGeometry(0.45, 0.9, 8, 16), null), "bact", "bact", { nopick: true, rough: 0.5 }); bac.rotation.z = Math.PI / 2;
+    const ves = add(s, g, new THREE.Mesh(new THREE.SphereGeometry(1.15, 36, 24), null), "vesicle", "ves", { nopick: true, opacity: 0.42, side: THREE.DoubleSide });
+    const cargo = []; for (let i = 0; i < 7; i++) { const b = ball(s, g, 0.16, "lyso", "cargo"); cargo.push(b); }
+    const lyso = ball(s, g, 0.55, "lyso", "lys");
+    const home = () => { dent.d = 0; dent.up = 0; dent.r = 1.6; shape(); bac.position.set(0, 3.2, 0); bac.visible = false; ves.visible = false; lyso.visible = false; cargo.forEach((b) => (b.visible = false)); };
+    home();
+    const CHIP = {
+      phago: () => {
+        home(); bac.visible = true; say("<b>Фагоцитоз.</b> К клетке подходит бактерия…");
+        K.run(1.4, (e) => bac.position.set(0, 3.2 - 2.0 * e, 0));
+        K.run(1.8, (e) => { dent.d = 2.6 * e; dent.r = 1.6 + 0.2 * e; shape(); bac.position.y = 1.2 - 2.4 * e; }, () => say("Мембрана <b>обволакивает</b> частицу и уходит внутрь клетки…"));
+        K.run(1.2, (e) => { ves.visible = true; ves.position.set(0, -1.3 - 0.9 * e, 0); ves.scale.setScalar(0.4 + 0.6 * e); bac.position.y = -1.2 - 0.95 * e; dent.d = 2.6 * (1 - e); shape(); }, () => say("…и <b>отшнуровывается пузырьком</b> — фагосомой. Мембрана снова ровная."));
+        K.run(1.2, (e) => { lyso.visible = true; lyso.position.set(2.6 - 1.6 * e, -2.4, 0.4 - 0.3 * e); }, () => say("Подходит <b>лизосома</b> с ферментами — она сольётся с фагосомой и переварит бактерию."));
+        K.run(1.2, (e) => { lyso.position.set(1.0 - 0.6 * e, -2.3, 0.1); lyso.scale.setScalar(1 - 0.7 * e); bac.scale.setScalar(1 - 0.75 * e); }, () => say("<b>Переваривание.</b> Так лейкоциты уничтожают бактерий, а амёба питается. Нажми «Экзоцитоз» — обратный путь."));
+      },
+      exo: () => {
+        home(); ves.visible = true; ves.scale.setScalar(0.9); ves.position.set(0, -3.4, 0); bac.scale.setScalar(1); lyso.scale.setScalar(1);
+        const R = rng(3), off = cargo.map(() => new V3((R() - 0.5) * 0.9, (R() - 0.5) * 0.9, (R() - 0.5) * 0.9));
+        cargo.forEach((b, i) => { b.visible = true; b.position.copy(ves.position).add(off[i]); });
+        say("<b>Экзоцитоз.</b> Из аппарата Гольджи идёт секреторный пузырёк с белками…");
+        K.run(1.6, (e) => { ves.position.y = -3.4 + 2.2 * e; cargo.forEach((b, i) => b.position.copy(ves.position).add(off[i])); });
+        K.run(1.3, (e) => { dent.d = -0.0; dent.up = 0; dent.r = 1.4; dent.d = 1.0 * e; shape(); ves.position.y = -1.2 + 0.5 * e; ves.scale.setScalar(0.9 - 0.5 * e); cargo.forEach((b, i) => b.position.copy(ves.position).add(off[i])); }, () => say("Пузырёк <b>сливается с мембраной</b> — его мембрана становится частью клеточной…"));
+        K.run(1.6, (e) => { ves.visible = e < 0.3; dent.d = 1.0 * (1 - e); shape(); cargo.forEach((b, i) => b.position.set(off[i].x * (1 + 3 * e), -0.6 + 3.4 * e + off[i].y, off[i].z * (1 + 2 * e))); }, () => say("…а содержимое <b>выходит наружу</b>. Так клетки выделяют гормоны, ферменты, слизь."));
+      },
+    };
+    s.userData.onChip = (v) => { if (v === "reset") { K.clear(); bac.scale.setScalar(1); lyso.scale.setScalar(1); home(); say(INFO.cyto.hint); return; } if (K.busy()) return; CHIP[v](); };
+    s.userData.tick = (dt) => { K.tick(dt); if (!REDUCE && bac.visible) bac.rotation.x += dt * 0.6; };
+    s.userData.labels = [{ text: "Снаружи клетки", pos: new V3(-4.4, 2.6, 0), keep: true }, { text: "Цитоплазма", pos: new V3(-4.4, -2.6, 0), keep: true }, { text: "Мембрана", pos: new V3(3.6, 0.45, 2.2), keep: true }];
+    s.userData.onPick = () => false; s.userData.onClear = () => {};
+    s.userData.chips = [["phago", "Фагоцитоз"], ["exo", "Экзоцитоз"], ["reset", "Сброс"]];
+    s.userData.home = { dir: new V3(0.25, 0.32, 1), target: new V3(0, -0.6, -0.6), fitW: 7.6, fitH: 7.0, min: 3, max: 60 };
+    s.userData.spin = null; s.userData.name = "cyto"; s.userData.info = INFO.cyto;
+    return s;
+  }
+
+  // эритроцит: профиль двояковогнутого диска → шар (вода) → сморщенный (соль)
+  function buildOsm() {
+    const s = makeScene(), g = new THREE.Group(), K = animKit(), say = (h) => setPart(h), R = rng(31); s.add(g);
+    const geo = new THREE.SphereGeometry(1, 64, 40), base = Float32Array.from(geo.attributes.position.array);
+    const cell = add(s, g, new THREE.Mesh(geo, null), "rbc", "rbc", { rough: 0.38 });
+    const st = { k: 0, kTo: 0, burst: 0 };   // k: -1 сморщен, 0 норма, 1 шар
+    const shapeRBC = () => {
+      const p = geo.attributes.position, k = st.k;
+      for (let i = 0; i < p.count; i++) {
+        const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2], rr = Math.hypot(x, z);
+        // диск: радиус 2.1, толщина с ямкой в центре
+        const thick = 0.22 + 0.55 * Math.pow(rr, 2) * (1 - 0.55 * Math.pow(rr, 6));
+        let X = x * 2.1, Y = Math.sign(y) * thick * Math.sqrt(Math.max(0, 1 - rr * rr)) * 1.6 + y * 0.12, Z = z * 2.1;
+        if (k > 0) { const S = 1.55 + 0.2 * k; X = X * (1 - k) + x * S * k; Y = Y * (1 - k) + y * S * k; Z = Z * (1 - k) + z * S * k; }
+        if (k < 0) { const q = -k, sp = 1 + 0.16 * q * Math.max(0, Math.sin(x * 9) * Math.sin(z * 9) + Math.sin(y * 7 + x * 5)) * 0.8; X *= (1 - 0.32 * q) * sp; Z *= (1 - 0.32 * q) * sp; Y = Y * (1 - 0.15 * q) * sp; }
+        p.setXYZ(i, X, Y, Z);
+      }
+      p.needsUpdate = true; geo.computeVertexNormals();
+    };
+    shapeRBC();
+    // молекулы воды и стрелки потока
+    const wat = []; for (let i = 0; i < 40; i++) { const b = ball(s, g, 0.09, "h2o", "w"); const a = R() * Math.PI * 2, r = 2.8 + R() * 1.6; b.position.set(Math.cos(a) * r, (R() - 0.5) * 2.4, Math.sin(a) * r); b.userData.a = a; b.userData.r = r; wat.push(b); }
+    let flow = 0;   // +1 вода внутрь, -1 наружу
+    const sol = { iso: ["Изотонический раствор (0,9% NaCl)", "<b>Изотонический раствор.</b> Концентрация солей снаружи и внутри одинаковая: сколько воды вошло, столько вышло. Эритроцит — нормальный двояковогнутый диск. Так готовят физраствор для капельниц.", 0, 0],
+      hypo: ["Гипотонический раствор (вода)", "<b>Гипотонический раствор (чистая вода).</b> Внутри клетки солей больше — вода <b>входит</b> в эритроцит. Он набухает, становится шаром и лопается — это <b>гемолиз</b>.", 1, 1],
+      hyper: ["Гипертонический раствор (много соли)", "<b>Гипертонический раствор.</b> Снаружи солей больше — вода <b>выходит</b> из эритроцита. Клетка теряет воду и сморщивается.", -1, -1] };
+    const setSol = (key) => {
+      const [, msg, kTo, fl] = sol[key]; K.clear(); cell.visible = true; cell.scale.setScalar(1); flow = fl;
+      const k0 = st.k; say(msg);
+      K.run(2.2, (e) => { st.k = k0 + (kTo - k0) * e; shapeRBC(); }, () => {
+        if (key === "hypo") K.run(0.5, (e) => cell.scale.setScalar(1 + 0.12 * e), () => K.run(0.35, (e) => cell.scale.setScalar(Math.max(0.001, 1.12 * (1 - e))), () => { cell.visible = false; say("<b>Гемолиз:</b> мембрана не выдержала — эритроцит лопнул, гемоглобин вышел в раствор. Поэтому в кровь нельзя вливать чистую воду."); }));
+      });
+    };
+    s.userData.onChip = (v) => { if (v === "reset") { st.k = 0; shapeRBC(); setSol("iso"); return; } setSol(v); };
+    let T = 0;
+    s.userData.tick = (dt) => {
+      T += dt; K.tick(dt); if (REDUCE) return;
+      for (const b of wat) { b.userData.a += dt * 0.15; let r = b.userData.r - flow * dt * 0.9; if (r < 1.6) r = 4.4; if (r > 4.4) r = 1.9; b.userData.r = r; b.position.x = Math.cos(b.userData.a) * r; b.position.z = Math.sin(b.userData.a) * r; }
+      g.rotation.y += dt * 0.12;
+    };
+    s.userData.labels = [{ text: "Эритроцит", pos: new V3(0, 1.1, 0), keep: true }, { text: "Молекулы воды", pos: new V3(3.3, 1.2, 0), keep: true }];
+    s.userData.onPick = () => false; s.userData.onClear = () => {};
+    s.userData.chips = [["iso", "Изотонический"], ["hypo", "Вода"], ["hyper", "Много соли"], ["reset", "Сброс"]];
+    s.userData.home = { dir: new V3(0, 0.55, 1), target: new V3(0, 0, 0), fitW: 7.4, fitH: 5.6, min: 3, max: 50 };
+    s.userData.spin = null; s.userData.name = "osm"; s.userData.info = INFO.osm;
+    return s;
+  }
+
+  // растительная клетка: стенка на месте, протопласт и вакуоль сжимаются
+  function buildPlasm() {
+    const s = makeScene(), g = new THREE.Group(), K = animKit(), say = (h) => setPart(h); s.add(g);
+    const BW = 4.6, BH = 3.2, BD = 2.6;
+    const wall = add(s, g, new THREE.Mesh(new THREE.BoxGeometry(BW, BH, BD), null), "cwall", "wall", { nopick: true, opacity: 0.16, side: THREE.DoubleSide });
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BW, BH, BD)), new THREE.LineBasicMaterial({ color: 0x3f7f3c })); g.add(edges);
+    const rbox = (w, h, d, r) => { const geo = new THREE.BoxGeometry(w, h, d, 24, 18, 14), p = geo.attributes.position, v = new V3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const c = new V3(Math.max(-w / 2 + r, Math.min(w / 2 - r, v.x)), Math.max(-h / 2 + r, Math.min(h / 2 - r, v.y)), Math.max(-d / 2 + r, Math.min(d / 2 - r, v.z))); v.sub(c).setLength(r).add(c); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); return geo; };
+    const proto = add(s, g, new THREE.Mesh(rbox(BW - 0.12, BH - 0.12, BD - 0.12, 0.35), null), "cyto", "proto", { nopick: true, opacity: 0.85 });
+    const vac = add(s, g, new THREE.Mesh(rbox(BW - 0.9, BH - 0.9, BD - 0.7, 0.6), null), "vac", "vac", { nopick: true, opacity: 0.9 });
+    const nuc = ball(s, g, 0.32, "nucleus", "nuc"); nuc.position.set(-BW / 2 + 0.38, 0.6, 0.4);
+    const st = { k: 0 };   // 0 — тургор, 1 — плазмолиз
+    const place = () => { const k = st.k; proto.scale.set(1 - 0.38 * k, 1 - 0.4 * k, 1 - 0.3 * k); vac.scale.set(1 - 0.55 * k, 1 - 0.55 * k, 1 - 0.45 * k); nuc.position.x = (-BW / 2 + 0.38) * (1 - 0.38 * k); nuc.position.y = 0.6 * (1 - 0.4 * k); };
+    place();
+    const go = (to, msg, done) => { K.clear(); const k0 = st.k; say(msg); K.run(2.4, (e) => { st.k = k0 + (to - k0) * e; place(); }, done); };
+    s.userData.onChip = (v) => {
+      if (v === "salt") go(1, "<b>Солёный (гипертонический) раствор.</b> Вода уходит из вакуоли наружу — вакуоль сжимается, протопласт отходит от клеточной стенки…", () => say("<b>Плазмолиз.</b> Стенка осталась на месте, а протопласт сжался внутри неё. Так вянет растение в засолённой почве."));
+      else if (v === "water") go(0, "<b>Чистая вода (гипотонический раствор).</b> Вода входит в вакуоль, протопласт расправляется…", () => say("<b>Деплазмолиз и тургор.</b> Вакуоль прижимает цитоплазму к стенке изнутри. Стенка не даёт клетке лопнуть — в отличие от эритроцита."));
+      else { K.clear(); st.k = 0; place(); say(INFO.plasm.hint); }
+    };
+    s.userData.tick = (dt) => { K.tick(dt); };
+    s.userData.labels = [{ text: "Клеточная стенка", pos: new V3(BW / 2, BH / 2, BD / 2), keep: true }, { text: "Вакуоль", pos: new V3(0.4, 0.2, 0.9), keep: true }, { text: "Цитоплазма", pos: new V3(0, -BH / 2 + 0.3, BD / 2 - 0.1), keep: true }, { text: "Ядро", pos: nuc.position, keep: true }];
+    s.userData.onPick = () => false; s.userData.onClear = () => {};
+    s.userData.chips = [["salt", "Солёный раствор"], ["water", "Чистая вода"], ["reset", "Сброс"]];
+    s.userData.home = { dir: new V3(0.55, 0.45, 1), target: new V3(0, 0, 0), fitW: 5.4, fitH: 4.4, min: 2.5, max: 40 };
+    s.userData.spin = null; s.userData.name = "plasm"; s.userData.info = INFO.plasm;
+    return s;
+  }
+
   let TOPIC_KEY = (typeof LAB_OPTS !== "undefined" && LAB_OPTS && LAB_OPTS.topic) || location.hash.slice(1) || new URLSearchParams(location.search).get("topic") || "cell";
   if (!TOPICS[TOPIC_KEY]) TOPIC_KEY = "cell";
-  const TOPIC = TOPICS[TOPIC_KEY], FIRST_VIEW = Object.keys(TOPIC.views)[0];
+  const TOPIC = TOPICS[TOPIC_KEY], FIRST_VIEW = (LAB_OPTS && LAB_OPTS.view && TOPICS[TOPIC_KEY].views[LAB_OPTS.view]) ? LAB_OPTS.view : Object.keys(TOPIC.views)[0];
 
   /* данные «на лету»: вода, кластер, лёд, ионы */
   function waterAt(atoms, bonds, groups, O, b, n, tag) {
@@ -1642,6 +1952,7 @@ export async function open(opts = {}) {
   const scenes = {};
   const builders = { cell: buildCell, dna: withInfo(buildDNA, "dna"), atp: withInfo(buildATP, "atp"), bilayer: withInfo(buildBilayer, "bilayer"), lock: buildEnzyme, cork: buildCork, tissue: buildTissue, split: buildSplit, mit: () => buildDivision("mit"), mei: () => buildDivision("mei"), plant: buildPlant, fungus: buildFungus, bact: buildBact, levels: buildLevels, rna: buildRNA };
   for (const k of ["ala", "dipep", "damp", "h2o", "hb", "ice", "salt", "ab", "tg", "pl"]) builders[k] = () => buildMolView(k);
+  Object.assign(builders, { diff: buildDiff, pump: buildPump, cyto: buildCyto, osm: buildOsm, plasm: buildPlasm });
   let cur = FIRST_VIEW, cellKey = FIRST_VIEW, mode = "learn", tween = null, lastTouch = performance.now();
   scenes[cellKey] = builders[cellKey]();
   const state = { org: null };
