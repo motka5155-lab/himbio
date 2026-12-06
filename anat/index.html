@@ -84,6 +84,17 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 #steps .btn{font-size:12px;padding:9px 2px}#steps .btn.on{background:#ffd23f;color:#1a1300}
 .hbar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:6;display:flex;flex-direction:column;gap:8px}
 .hbar .row{margin:0;gap:6px}.hbar .btn{padding:10px 4px;font-size:13px}.hbar .btn.on{background:linear-gradient(180deg,#1d3d66,#13294a);box-shadow:inset 0 0 0 1px rgba(79,214,255,.5)}
+.ecg{padding:10px 12px 10px;border-radius:14px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.hbar.side{left:auto!important;right:16px!important;width:420px!important;transform:none!important}
+.ecg canvas{position:static;inset:auto;display:block;width:100%;height:96px;touch-action:auto}
+.ecg .ph{display:grid;grid-template-columns:1fr 3fr 4fr;gap:4px;margin-top:6px}
+.ecg .ph div{padding:5px 6px;border-radius:8px;font-size:11px;line-height:1.2;text-align:center;border:1px solid var(--line);opacity:.55;transition:opacity .2s,background .2s}
+.ecg .ph div b{display:block;font-size:12px}
+.ecg .ph div.on{opacity:1}
+.ecg .ph .a.on{background:rgba(255,170,60,.28)}.ecg .ph .v.on{background:rgba(255,70,90,.28)}.ecg .ph .d.on{background:rgba(80,160,255,.25)}
+.ecg .er{display:flex;gap:6px;margin-top:6px;align-items:center;font-size:11.5px;color:var(--mut)}
+.ecg .er button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:600 12px/1 inherit}
+.ecg .er button.on{background:#ffd23f;color:#1a1300;border-color:#ffd23f}
 .leg{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .cut{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--mut)}.cut input{flex:1}
 #co{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
@@ -114,9 +125,9 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div id="lbls"></div><svg id="co"></svg><div id="cos"></div>
 <div class="hbar" id="hbar" hidden><div class="cut" id="cutrow" hidden><span>глубина</span><input type="range" id="cutd" min="0" max="100" value="55"><span>✂️</span></div>
 <div class="stepbox" id="stepbox" hidden><div class="sbh" id="sbh"><b id="stt"></b><span class="chev">▾</span></div><p id="stx"></p><div class="trap"><span>⚠️</span><div><b>Ловушка ЕГЭ:</b> <span id="stw"></span></div></div></div>
-<div class="row" id="steps" hidden></div><div class="leg" id="nleg" hidden><span><i style="background:#46b4ff"></i>вода</span><span><i style="background:#ffd23f"></i>глюкоза</span><span><i style="background:#4fe08a"></i>аминокисл.</span><span><i style="background:#c38bff"></i>мочевина</span><span><i style="background:#e0242a"></i>эритроциты</span></div>
+<div class="ecg" id="ecg" hidden><canvas id="ecgc"></canvas><div class="ph"><div class="a" id="pha"><b>0,1 с</b>систола предсердий</div><div class="v" id="phv"><b>0,3 с</b>систола желудочков</div><div class="d" id="phd"><b>0,4 с</b>общая пауза (диастола)</div></div><div class="er"><button id="esl" class="on">По фазам</button><button id="ert">Без остановок</button><span id="etm">цикл 0,8 с · 75 уд/мин</span></div></div><div class="row" id="steps" hidden></div><div class="leg" id="nleg" hidden><span><i style="background:#46b4ff"></i>вода</span><span><i style="background:#ffd23f"></i>глюкоза</span><span><i style="background:#4fe08a"></i>аминокисл.</span><span><i style="background:#c38bff"></i>мочевина</span><span><i style="background:#e0242a"></i>эритроциты</span></div>
 <div class="leg" id="hleg"><span><i style="background:#ff3030"></i>артериальная кровь</span><span><i style="background:#3f7bff"></i>венозная кровь</span></div>
-<div class="row" id="hrow"><button class="btn" id="bcut">✂️ Разрез</button><button class="btn on" id="bflow">🩸 Кровоток</button><button class="btn" id="bcirc">⟳ Оба круга</button><button class="btn on" id="bcol" hidden>🎨 Доли цветом</button><button class="btn hot" id="bneph" hidden>🔬 Как образуется моча →</button><button class="btn hot" id="bfire" hidden>⚡ Запустить рефлекс</button><button class="btn" id="bexp" hidden>🧩 По слоям</button><button class="btn" id="brays" hidden>💡 Лучи</button><button class="btn on" id="bbreath" hidden>🫁 Дыхание</button><button class="btn on" id="blbl" style="flex:0 0 48px">🏷</button></div></div>
+<div class="row" id="hrow"><button class="btn" id="bcut">✂️ Разрез</button><button class="btn on" id="bflow">🩸 Кровоток</button><button class="btn" id="bcirc">⟳ Оба круга</button><button class="btn hot" id="becg" hidden>📈 ЭКГ и цикл</button><button class="btn on" id="bcol" hidden>🎨 Доли цветом</button><button class="btn hot" id="bneph" hidden>🔬 Как образуется моча →</button><button class="btn hot" id="bfire" hidden>⚡ Запустить рефлекс</button><button class="btn" id="bexp" hidden>🧩 По слоям</button><button class="btn" id="brays" hidden>💡 Лучи</button><button class="btn on" id="bbreath" hidden>🫁 Дыхание</button><button class="btn on" id="blbl" style="flex:0 0 48px">🏷</button></div></div>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -388,10 +399,10 @@ const latA={};function latAnchor(k){if(latA[k])return latA[k];const g=G[k],p=g.m
   const v=new THREE.Vector3();let n=0;for(let i=0;i<p.count;i++)if(p.getX(i)>mx*.75){v.x+=p.getX(i);v.y+=p.getY(i);v.z+=p.getZ(i);n++;}return latA[k]=v.divideScalar(n).add(g.home);}
 function labels(){const svg=$('co');if(mode!=='heart'||!$('sheet').hidden&&false){svg.innerHTML='';for(const k in coEl)coEl[k].hidden=true;return;}
   for(const k in coEl)if(!k.startsWith(scn))coEl[k].hidden=true;
-  const W=innerWidth,H=innerHeight,ob=$('orgs').getBoundingClientRect().bottom,top=Math.max(162,(ob||0)+14),bot=H-(($('sheet').hidden)?150+(SC[scn].pad||0)+($('stepbox').hidden?0:150):330);const items=[];
+  const W=$('hbar').classList.contains('side')?$('hbar').getBoundingClientRect().left-8:innerWidth,H=innerHeight,ob=$('orgs').getBoundingClientRect().bottom,top=Math.max(162,(ob||0)+14),bot=H-(($('sheet').hidden)?150+(SC[scn].pad||0)+($('stepbox').hidden?0:150)+($('ecg').hidden?0:150):330);const items=[];
   const lite=LITE[scn]&&(LITE[scn][cut&&LITE[scn][1]?1:0]);for(const [k,t,p,valve,lat] of SC[scn].co){const el=coEl[scn+k];if(valve&&!cut&&sel!==k||!G[k].mesh.visible||k!==sel&&k!==stepK&&(!lblOn||scn==='eye'&&EYE.rays.visible||narrow()&&lite&&!lite.includes(k))){el.hidden=true;continue;}
     const w=(p||G[k].home).clone();const pos=p?w:G[k].anchor?(G[k].anchorW?G[k].mesh.parent:G[k].mesh.parent).localToWorld(G[k].anchor.clone()):lat&&!cut?latAnchor(k):G[k].mesh.localToWorld(new THREE.Vector3());const v=pos.clone().project(cam);
-    const sx=(v.x+1)/2*W,sy=(1-v.y)/2*H;if(v.z>1||sy<top-20||sy>bot+20){el.hidden=true;continue;}items.push({k,el,sx,sy,side:sx<W*.5?0:1});}
+    const sx=(v.x+1)/2*innerWidth,sy=(1-v.y)/2*H;if(v.z>1||sy<top-20||sy>bot+20){el.hidden=true;continue;}items.push({k,el,sx,sy,side:sx<W*.5?0:1});}
   let out='';for(const side of [0,1]){const L=items.filter(i=>i.side===side).sort((a,b)=>a.sy-b.sy);let y=top;
     for(const i of L){i.y=Math.max(i.sy,y);y=i.y+27;}const over=y-27-bot;if(over>0)for(const i of L)i.y=Math.max(top,i.y-over);
     for(const i of L){i.el.hidden=false;i.el.classList.toggle('sel',i.k===sel);const w=i.el.offsetWidth,L=Math.min(W/2-8,Math.max(170,W*.22)+w*.5);const x=side?Math.min(W-8-w,W/2+L-w):Math.max(8,W/2-L);i.el.style.left=x+'px';i.el.style.top=i.y+'px';
@@ -440,7 +451,7 @@ function camFit(t,p,box){const T=V(...t),P=V(...p),dir=P.clone().sub(T).normaliz
   const d=Math.max(box[0]/2/(tv*cam.aspect),box[1]/2/(tv*.6));return [T,T.clone().add(dir.multiplyScalar(d))];}
 const BOX={heart:[.2,.26],brain:[.22,.2],kidney:[1.3,1.6],nephron:[2.1,3.0],spine:[3.4,2.8],eye:[2.4,2.2],skin:[2.6,2.9],lungs:[5.5,3.9],bone:[1.3,3.1],joints:[1.7,2.7],muscle:[4.3,2.0],stomach:[2.6,2.6],gland:[2.6,2.6],villus:[3.3,2.4],neuron:[5.6,2.5]};
 function setScene(k){scn=k;sel=null;$('sheet').hidden=true;cut=false;$('bcut').classList.remove('on');$('cutrow').hidden=true;cutPlane.constant=1;
-  if(k==='heart'&&!parts)buildFlow();beat=k==='heart';const hh=k==='heart';$('bflow').hidden=!hh;$('bcirc').hidden=!hh;$('hleg').hidden=!hh;$('bcol').hidden=k!=='brain';$('bfire').hidden=k!=='spine'&&k!=='neuron';$('bfire').textContent=k==='neuron'?'⚡ Пустить импульс':'⚡ Запустить рефлекс';$('brays').hidden=$('bexp').hidden=k!=='eye';EYE.setExplode(false);$('bexp').classList.remove('on');$('bbreath').hidden=k!=='lungs';EYE.rays.visible=false;$('brays').classList.remove('on');$('bcut').hidden=!!SC[k].nocut;$('bneph').hidden=k!=='kidney';$('steps').hidden=$('nleg').hidden=k!=='nephron';$('stepbox').hidden=true;stepK=null;NEPH.setEmph(0);
+  if(k==='heart'&&!parts)buildFlow();beat=k==='heart';const hh=k==='heart';$('bflow').hidden=!hh;$('bcirc').hidden=!hh;$('becg').hidden=!hh;if(!hh)ecgSet(false);$('hleg').hidden=!hh;$('bcol').hidden=k!=='brain';$('bfire').hidden=k!=='spine'&&k!=='neuron';$('bfire').textContent=k==='neuron'?'⚡ Пустить импульс':'⚡ Запустить рефлекс';$('brays').hidden=$('bexp').hidden=k!=='eye';EYE.setExplode(false);$('bexp').classList.remove('on');$('bbreath').hidden=k!=='lungs';EYE.rays.visible=false;$('brays').classList.remove('on');$('bcut').hidden=!!SC[k].nocut;$('bneph').hidden=k!=='kidney';$('steps').hidden=$('nleg').hidden=k!=='nephron';$('stepbox').hidden=true;stepK=null;NEPH.setEmph(0);
   document.querySelectorAll('#orgs button[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k));$('sub').textContent=SC[k].sub;
   for(const g of Object.values(G))if(!g.mesh.material.isShaderMaterial)g.mesh.material.color.set(baseCol(g));
   if(k==='eye'){cut=true;cutPlane.normal.set(0,0,-1);cutPlane.constant=0;}
@@ -467,15 +478,57 @@ $('bcirc').onclick=()=>{circ=(circ+1)%3;$('bcirc').textContent=['⟳ Малый 
   if(circ===1)fly({mesh:{getWorldPosition:v=>v.set(.01,1.25,0)},size:.5},1.5);else fly({mesh:{getWorldPosition:v=>v.set(.022,1.312,.02)},size:.25},.8);};
 // ---------- loop
 let last=performance.now();
-function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+
+// ---------- ЭКГ и сердечный цикл (ЕГЭ: 0,1 + 0,3 + 0,4 = 0,8 с)
+const ECG={on:false,t:0,sp:.3,stop:true,ph:-1,hold:0,hist:[]};
+const PH=[{t:'Систола предсердий — 0,1 с',x:'Зубец P — возбуждение бежит по предсердиям, и они сокращаются. Кровь через открытые створчатые клапаны дожимается в желудочки. Желудочки в это время расслаблены.',w:'Створчатые клапаны открыты, полулунные закрыты.'},
+ {t:'Систола желудочков — 0,3 с',x:'Комплекс QRS — возбуждаются желудочки. Они сокращаются: створчатые клапаны захлопываются (I тон сердца), открываются полулунные — кровь уходит в аорту и лёгочный ствол. Предсердия уже расслаблены.',w:'Створчатые закрыты, полулунные открыты — кровь не возвращается в предсердия.'},
+ {t:'Общая пауза (диастола) — 0,4 с',x:'Зубец T — желудочки восстанавливаются, потом ровная линия. Всё сердце расслаблено, полулунные клапаны закрылись (II тон). Кровь из вен заполняет предсердия и через открытые створчатые клапаны — желудочки.',w:'За цикл 0,8 с желудочки отдыхают 0,5 с (0,1 + 0,4), предсердия — 0,7 с (0,3 + 0,4).'}];
+const g_=(t,c,w)=>Math.exp(-Math.pow((t-c)/w,2));
+function ecgV(t){t=((t%.8)+.8)%.8;return .14*g_(t,.045,.018)-.1*g_(t,.112,.006)+1*g_(t,.128,.008)-.26*g_(t,.146,.008)+.3*g_(t,.33,.036);}
+function ecgPhase(t){t=t%.8;return t<.1?0:t<.4?1:2;}
+function ecgSet(on){ECG.on=on;$('ecg').hidden=!on;$('becg').classList.toggle('on',on);$('hleg').hidden=on;if(on){ECG.t=0;ECG.ph=-1;ECG.hist=[];sel=null;$('sheet').hidden=true;ecgSize();}else{$('stepbox').hidden=true;}requestAnimationFrame(()=>requestAnimationFrame(ecgView));}
+let FOV0=null;
+function ecgView(){if(FOV0===null)FOV0=cam.fov;const W=innerWidth,H=innerHeight;$('hbar').classList.toggle('side',ECG.on&&W>=900);
+  if(!ECG.on||$('hbar').hidden){cam.fov=FOV0;cam.clearViewOffset();cam.aspect=W/H;cam.updateProjectionMatrix();return;}
+  const hb=$('hbar').getBoundingClientRect();let sx=0,sy=0;if(W>=900)sx=Math.max(0,(W-hb.left)/2);else sy=Math.max(0,(H-hb.top)/2-50);
+  const fH=H+2*sy;cam.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(FOV0/2))*fH/H));cam.setViewOffset(W+2*sx,fH,2*sx,2*sy,W,H);cam.updateProjectionMatrix();}
+function ecgSize(){const c=$('ecgc'),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=Math.max(10,r.width*d);c.height=Math.max(10,r.height*d);}
+function ecgTick(dt){
+  const now=performance.now();
+  if(now>=ECG.hold)ECG.t+=dt*ECG.sp;
+  const t=ECG.t%.8,ph=ecgPhase(ECG.t);
+  if(ph!==ECG.ph){ECG.ph=ph;const s=PH[ph];['pha','phv','phd'].forEach((id,i)=>$(id).classList.toggle('on',i===ph));
+    if(ECG.stop){$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;requestAnimationFrame(ecgView);ECG.hold=now+Math.min(9000,Math.max(2500,700+s.x.length*42));}}
+  ecgDraw();
+  const pa=t<.1?Math.sin(t/.1*Math.PI):0,pv=t>=.1&&t<.4?Math.sin((t-.1)/.3*Math.PI):0;return {pa,pv};}
+function ecgDraw(){const c=$('ecgc'),x=c.getContext('2d'),W=c.width,H=c.height;if(!W)return;const LT=document.documentElement.dataset.theme==='light',d=W/((c.getBoundingClientRect().width)||W);
+  x.clearRect(0,0,W,H);const span=1.6,t0=Math.floor(ECG.t/span)*span,cur=ECG.t-t0,px=tt=>tt/span*W,py=v=>H*.68-v*H*.55;
+  // фазы фоном
+  for(let k=0;k<2;k++)for(const [a,b,col] of [[0,.1,'rgba(255,170,60,.18)'],[.1,.4,'rgba(255,70,90,.14)'],[.4,.8,'rgba(80,160,255,.12)']]){x.fillStyle=col;x.fillRect(px(k*.8+a),0,px(b-a),H);}
+  x.strokeStyle=LT?'rgba(23,33,58,.08)':'rgba(255,255,255,.07)';x.lineWidth=1;for(let i=0;i<=16;i++){x.beginPath();x.moveTo(px(i*.1),0);x.lineTo(px(i*.1),H);x.stroke();}
+  // след: уже прошедшая часть — ярко, впереди — бледный прошлый цикл
+  const draw=(a,b,al)=>{x.beginPath();for(let tt=a;tt<=b;tt+=.002){const X=px(tt),Y=py(ecgV(tt));tt===a?x.moveTo(X,Y):x.lineTo(X,Y);}x.globalAlpha=al;x.strokeStyle=LT?'#C2185B':'#ff5c93';x.lineWidth=2.2*d;x.stroke();x.globalAlpha=1;};
+  draw(0,cur,1);if(cur+.06<span)draw(cur+.06,span,.18);
+  x.fillStyle=LT?'#C2185B':'#ff5c93';x.beginPath();x.arc(px(cur),py(ecgV(cur)),4*d,0,7);x.fill();
+  x.font=`600 ${11*d}px Onest,system-ui,sans-serif`;x.fillStyle=LT?'#17213A':'#dfe8ff';x.textAlign='center';
+  for(let k=0;k<2;k++){x.fillText('P',px(k*.8+.045),py(.14)-6*d);x.textAlign='left';x.fillText('QRS',px(k*.8+.128)+6*d,py(.75));x.textAlign='center';x.fillText('T',px(k*.8+.33),py(.3)-6*d);}
+}
+$('becg').onclick=()=>ecgSet(!ECG.on);
+$('esl').onclick=()=>{ECG.stop=true;ECG.sp=.3;$('esl').classList.add('on');$('ert').classList.remove('on');ECG.ph=-1;};
+$('ert').onclick=()=>{ECG.stop=false;ECG.sp=1;ECG.hold=0;$('ert').classList.add('on');$('esl').classList.remove('on');$('stepbox').hidden=true;};
+addEventListener('resize',()=>{if(ECG.on){ecgSize();}setTimeout(ecgView,50);});
+function loop(now){if(ECG.on&&!beat)ecgSet(false);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(fl){const k=Math.min(1,(now-fl.s)/700),e=1-Math.pow(1-k,3);ctl.target.lerpVectors(fl.t0,fl.t1,e);cam.position.lerpVectors(fl.p0,fl.p1,e);if(k>=1)fl=null;}
   if(shelf){const st=shelf;st.t+=dt*st.dir*(st.dir<0?1.8:1);shelfPose();if(st.dir<0&&st.t<=0){shelfReset();applyVis();}}
+  if(beat&&ECG.on){const k=ecgTick(dt),pa=k.pa,pv=k.pv;
+    G.ventr.mesh.scale.setScalar(1-.08*pv);G.latr.mesh.scale.setScalar(1-.1*pa);G.ratr.mesh.scale.setScalar(1-.1*pa);flow(dt*ECG.sp);} else
   if(beat){const t=now/1000*1.2%1,pv=Math.exp(-Math.pow((t-.35)/.07,2)),pa=Math.exp(-Math.pow((t-.15)/.06,2));
     G.ventr.mesh.scale.setScalar(1-.07*pv);G.latr.mesh.scale.setScalar(1-.08*pa);G.ratr.mesh.scale.setScalar(1-.08*pa);flow(dt);} else if(!shelf){G.ventr.mesh.scale.setScalar(1);G.latr.mesh.scale.setScalar(1);G.ratr.mesh.scale.setScalar(1);}
   if(mode==='quiz'&&G[Q.k]){G[Q.k].mesh.material.emissive.set('#ff6a00');G[Q.k].mesh.material.emissiveIntensity=.35+.35*Math.sin(now/180);}
   flowG.visible=mode==='heart'&&scn==='heart'&&flowOn&&!sel;if(mode==='heart'&&scn==='nephron')NEPH.update(dt);if(mode==='heart'&&scn==='spine')SPN.update(dt);if(mode==='heart'&&scn==='lungs')LNG.update(dt);if(mode==='heart'&&scn==='villus')VIL.update(dt);if(mode==='heart'&&scn==='eye')EYE.update(dt);if(mode==='heart'&&scn==='neuron')NEU.update(dt);ctl.update();if(shelf&&!iso&&!fl)shelfClamp();R.render(S,cam);shelfLabels();labels();requestAnimationFrame(loop);}
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);});
-$('cnt').textContent=`${seen.size} / ${TOTAL} изучено`;chips();setMode(QS.get('scn')?'heart':(QS.get('m')||'atlas'));if(QS.get('scn')&&SC[QS.get('scn')])setScene(QS.get('scn'));
+$('cnt').textContent=`${seen.size} / ${TOTAL} изучено`;chips();setMode(QS.get('scn')?'heart':(QS.get('m')||'atlas'));if(QS.get('scn')&&SC[QS.get('scn')])setScene(QS.get('scn'));if(QS.get('ecg')&&scn==='heart')setTimeout(()=>ecgSet(true),400);
 document.querySelector('.back').onclick=()=>{if(EMB)try{parent.postMessage({hb:'anat-close'},'*');}catch(e){} else history.back();};if(EMB)try{parent.postMessage({hb:'anat-ready'},'*');}catch(e){}
 window.APP={get shelf(){return shelf},setScene,setCut,select,setMode,G,setView,cam,ctl,shelfStart,circ:c=>{circ=c;}};
 requestAnimationFrame(loop);
