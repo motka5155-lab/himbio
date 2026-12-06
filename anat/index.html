@@ -87,7 +87,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .leg{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .cut{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--mut)}.cut input{flex:1}
 #co{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
-.co{position:fixed;z-index:5;transform:translateY(-50%);font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:8px;background:rgba(6,12,24,.82);border:1px solid rgba(255,255,255,.16);white-space:nowrap;color:#e6eeff;pointer-events:auto}
+.co{position:fixed;z-index:4;transform:translateY(-50%);font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:8px;background:rgba(6,12,24,.82);border:1px solid rgba(255,255,255,.16);white-space:nowrap;color:#e6eeff;pointer-events:auto}
 .co i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}
 .co.sel{background:#ffd23f;color:#1a1300;border-color:#ffd23f}
 .lbl{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;padding:3px 7px;border-radius:8px;background:rgba(4,8,16,.72);border:1px solid rgba(255,255,255,.14);white-space:nowrap}
@@ -296,13 +296,15 @@ function explodeOffsets(k){
   $('spct').textContent=Math.round(k*100)+'%';
 }
 
-const SHL={org:[['Головной мозг',BRAIN.filter(k=>!['optic'].includes(k))],['Сердце',['ventr','latr','ratr','mitral','tricusp','aortv','pulmvalve']],['Трахея и бронхи',['trachea','bronchi','larynx','epiglottis']],
+const SHL={org:[['Головной мозг',BRAIN.filter(k=>!['optic'].includes(k))],['Сердце',['ventr','latr','ratr','pulmart','aortv','pulmvalve','mitral','tricusp']],['Трахея и бронхи',['trachea','bronchi','larynx','epiglottis']],
   ['Правое лёгкое',['rlung']],['Пищевод',['esoph']],['Левое лёгкое',['llung']],['Печень',['liver']],['Желудок',['stomach']],['Селезёнка',['spleen']],
   ['Жёлчный пузырь',['gallb']],['Поджелудочная',['pancr']],['Почки',['kidney']],['Тонкая кишка',['smint','duoden']],['Толстая кишка',['colon','rectum','append']],['Мочевой пузырь',['bladder']],
   ['Надпочечники',['adrenal']],['Тимус',['thymus']],['Глаза',['eye']]],
  skel:[['Череп',['frontal','parietal','temporal','occipital','sphenoid','ethmoid','maxilla','mandible','zygomatic','nasal','skull_s','teeth']],['Позвоночник',['cerv','thor','lumb','sacrum','discs']],['Грудная клетка',['ribs','costal','sternum']],
   ['Пояс рук',['clavicle','scapula']],['Кости рук',['humerus','radius','ulna']],['Кисти',['carpal','metacarp','fingers']],['Таз',['hip']],['Кости ног',['femur','patella','tibia','fibula']],['Стопы',['tarsal','metatars','toes']]]};
 let shelf=null,sndOn=true,AC=null;
+// рамка без одиночных выбросов вершин (иначе орган на полке выходит крошечным)
+function robustBox(geo){const p=geo.attributes.position;if(!p||p.count<50)return geo.boundingBox.clone();const n=p.count,st=Math.max(1,Math.floor(n/4000)),ax=[[],[],[]];for(let i=0;i<n;i+=st){ax[0].push(p.getX(i));ax[1].push(p.getY(i));ax[2].push(p.getZ(i));}const q=(a,f)=>a[Math.min(a.length-1,Math.floor(a.length*f))];for(const a of ax)a.sort((x,y)=>x-y);return new THREE.Box3(V(q(ax[0],.01),q(ax[1],.01),q(ax[2],.01)),V(q(ax[0],.99),q(ax[1],.99),q(ax[2],.99)));}
 function blip(i){if(!sndOn)return;try{AC=AC||new AudioContext();const t=AC.currentTime,o=AC.createOscillator(),gn=AC.createGain();o.type='sine';o.frequency.setValueAtTime(420*Math.pow(1.045,i),t);o.frequency.exponentialRampToValueAtTime(180,t+.16);
   gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.35,t+.008);gn.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+.22);}catch(e){}}
 const SHCAM=[V(0,.95,0),V(0,.95,4.6)];
@@ -313,7 +315,7 @@ function shelfStart(kind){if(shelf&&shelf.kind===kind)return;shelfReset();closeS
   const k=2*hh/Hp,toW=(px,py)=>V((px/Wp-.5)*2*hh*cam.aspect,cy+(.5-py/Hp)*2*hh,Z0);const availH=bot-top,C=Math.max(3,Math.min(list.length,Math.floor((Wp-16)/104),Math.round(Math.sqrt(list.length*(Wp-16)/availH)))),Rr=Math.ceil(list.length/C),gw=Math.min(Wp-16,C*Math.max(availH/Rr,110)*1.05),gx=(Wp-gw)/2,cw=gw/C,LBL=36;
   const ch=Math.max((bot-top)/Rr,Math.min(150,cw*1.15));
   $('shl').innerHTML='';
-  const items=list.map(([ru,keys],i)=>{keys=keys.filter(k=>G[k]);const r=i/C|0,c=i%C,box=new THREE.Box3();for(const k of keys)box.union(G[k].mesh.geometry.boundingBox.clone().translate(G[k].home));
+  const items=list.map(([ru,keys],i)=>{keys=keys.filter(k=>G[k]);const r=i/C|0,c=i%C,box=new THREE.Box3();for(const k of keys)box.union(robustBox(G[k].mesh.geometry).translate(G[k].home));
     const ctr=box.getCenter(V(0,0,0)),sz=box.getSize(V(0,0,0)),y0=top+ch*r,a0=toW(gx+cw*c+cw*.1,y0+6),a1=toW(gx+cw*c+cw*.9,y0+ch-LBL),cell=toW(gx+cw*c+cw/2,(y0+6+y0+ch-LBL)/2);
     const s=Math.min((a1.x-a0.x)/sz.x,(a0.y-a1.y)/sz.y);const el=document.createElement('div');el.className='shl';el.textContent=ru;$('shl').appendChild(el);
     return {ru,keys,ctr,s,cell,el,la:toW(gx+cw*c+cw/2,y0+ch-LBL+4),t0:i*.12,land:false};});
@@ -386,12 +388,12 @@ const latA={};function latAnchor(k){if(latA[k])return latA[k];const g=G[k],p=g.m
   const v=new THREE.Vector3();let n=0;for(let i=0;i<p.count;i++)if(p.getX(i)>mx*.75){v.x+=p.getX(i);v.y+=p.getY(i);v.z+=p.getZ(i);n++;}return latA[k]=v.divideScalar(n).add(g.home);}
 function labels(){const svg=$('co');if(mode!=='heart'||!$('sheet').hidden&&false){svg.innerHTML='';for(const k in coEl)coEl[k].hidden=true;return;}
   for(const k in coEl)if(!k.startsWith(scn))coEl[k].hidden=true;
-  const W=innerWidth,H=innerHeight,top=162,bot=H-(($('sheet').hidden)?150+(SC[scn].pad||0)+($('stepbox').hidden?0:150):330);const items=[];
+  const W=innerWidth,H=innerHeight,ob=$('orgs').getBoundingClientRect().bottom,top=Math.max(162,(ob||0)+14),bot=H-(($('sheet').hidden)?150+(SC[scn].pad||0)+($('stepbox').hidden?0:150):330);const items=[];
   const lite=LITE[scn]&&(LITE[scn][cut&&LITE[scn][1]?1:0]);for(const [k,t,p,valve,lat] of SC[scn].co){const el=coEl[scn+k];if(valve&&!cut&&sel!==k||!G[k].mesh.visible||k!==sel&&k!==stepK&&(!lblOn||scn==='eye'&&EYE.rays.visible||narrow()&&lite&&!lite.includes(k))){el.hidden=true;continue;}
     const w=(p||G[k].home).clone();const pos=p?w:G[k].anchor?(G[k].anchorW?G[k].mesh.parent:G[k].mesh.parent).localToWorld(G[k].anchor.clone()):lat&&!cut?latAnchor(k):G[k].mesh.localToWorld(new THREE.Vector3());const v=pos.clone().project(cam);
     const sx=(v.x+1)/2*W,sy=(1-v.y)/2*H;if(v.z>1||sy<top-20||sy>bot+20){el.hidden=true;continue;}items.push({k,el,sx,sy,side:sx<W*.5?0:1});}
   let out='';for(const side of [0,1]){const L=items.filter(i=>i.side===side).sort((a,b)=>a.sy-b.sy);let y=top;
-    for(const i of L){i.y=Math.max(i.sy,y);y=i.y+27;}const over=y-27-bot;if(over>0)for(const i of L)i.y-=over;
+    for(const i of L){i.y=Math.max(i.sy,y);y=i.y+27;}const over=y-27-bot;if(over>0)for(const i of L)i.y=Math.max(top,i.y-over);
     for(const i of L){i.el.hidden=false;i.el.classList.toggle('sel',i.k===sel);const w=i.el.offsetWidth,L=Math.min(W/2-8,Math.max(170,W*.22)+w*.5);const x=side?Math.min(W-8-w,W/2+L-w):Math.max(8,W/2-L);i.el.style.left=x+'px';i.el.style.top=i.y+'px';
       const ex=side?x:x+w,LT=document.documentElement.dataset.theme==='light',c=i.k===sel?(LT?'#e0a800':'#ffd23f'):(i.el.dataset.c||(LT?'#17213A':'#dfe8ff'));
       out+=`<polyline points="${ex},${i.y} ${ex+(side?-10:10)},${i.y} ${i.sx},${i.sy}" fill="none" stroke="${LT?'rgba(255,255,255,.95)':'rgba(0,0,0,.75)'}" stroke-width="3.6"/><polyline points="${ex},${i.y} ${ex+(side?-10:10)},${i.y} ${i.sx},${i.sy}" fill="none" stroke="${c}" stroke-width="1.6"/><circle cx="${i.sx}" cy="${i.sy}" r="4.6" fill="${c}" stroke-width="1.6" stroke="${LT?'#fff':'#000'}" stroke-width=".8"/>`;}}
@@ -469,7 +471,7 @@ function loop(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
   if(fl){const k=Math.min(1,(now-fl.s)/700),e=1-Math.pow(1-k,3);ctl.target.lerpVectors(fl.t0,fl.t1,e);cam.position.lerpVectors(fl.p0,fl.p1,e);if(k>=1)fl=null;}
   if(shelf){const st=shelf;st.t+=dt*st.dir*(st.dir<0?1.8:1);shelfPose();if(st.dir<0&&st.t<=0){shelfReset();applyVis();}}
   if(beat){const t=now/1000*1.2%1,pv=Math.exp(-Math.pow((t-.35)/.07,2)),pa=Math.exp(-Math.pow((t-.15)/.06,2));
-    G.ventr.mesh.scale.setScalar(1-.07*pv);G.latr.mesh.scale.setScalar(1-.08*pa);G.ratr.mesh.scale.setScalar(1-.08*pa);flow(dt);} else {G.ventr.mesh.scale.setScalar(1);G.latr.mesh.scale.setScalar(1);G.ratr.mesh.scale.setScalar(1);}
+    G.ventr.mesh.scale.setScalar(1-.07*pv);G.latr.mesh.scale.setScalar(1-.08*pa);G.ratr.mesh.scale.setScalar(1-.08*pa);flow(dt);} else if(!shelf){G.ventr.mesh.scale.setScalar(1);G.latr.mesh.scale.setScalar(1);G.ratr.mesh.scale.setScalar(1);}
   if(mode==='quiz'&&G[Q.k]){G[Q.k].mesh.material.emissive.set('#ff6a00');G[Q.k].mesh.material.emissiveIntensity=.35+.35*Math.sin(now/180);}
   flowG.visible=mode==='heart'&&scn==='heart'&&flowOn&&!sel;if(mode==='heart'&&scn==='nephron')NEPH.update(dt);if(mode==='heart'&&scn==='spine')SPN.update(dt);if(mode==='heart'&&scn==='lungs')LNG.update(dt);if(mode==='heart'&&scn==='villus')VIL.update(dt);if(mode==='heart'&&scn==='eye')EYE.update(dt);if(mode==='heart'&&scn==='neuron')NEU.update(dt);ctl.update();if(shelf&&!iso&&!fl)shelfClamp();R.render(S,cam);shelfLabels();labels();requestAnimationFrame(loop);}
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);});
