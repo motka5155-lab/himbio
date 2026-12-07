@@ -42,7 +42,7 @@ canvas{position:fixed;inset:0;display:block;touch-action:none}
 .ttl{flex:1}.ttl b{display:block;font-size:17px;letter-spacing:.2px}.ttl span{font-size:12px;color:var(--mut)}
 .pill{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--mut)}
 .tabs{position:fixed;top:calc(env(safe-area-inset-top) + 58px);left:12px;right:12px;display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px);z-index:5}
-.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:8px 2px;border-radius:10px;font:600 13px/1 inherit}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);padding:8px 2px;border-radius:10px;font:600 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .tabs button.on{background:linear-gradient(180deg,#1d3d66,#13294a);color:#fff;box-shadow:inset 0 0 0 1px rgba(79,214,255,.35)}
 .chips{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);display:flex;gap:6px;overflow-x:auto;padding:0 12px;z-index:5;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -62,7 +62,7 @@ canvas{position:fixed;inset:0;display:block;touch-action:none}
 .trap{display:flex;gap:8px;padding:9px 10px;border-radius:12px;background:rgba(255,138,61,.1);border:1px solid rgba(255,138,61,.3);font-size:13.5px}
 .trap b{color:var(--hot)}
 .x{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:none;color:var(--mut);font-size:16px}
-.row{display:flex;gap:8px;margin-top:10px}.btn{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#132643;color:#fff;font:600 14px/1 inherit}
+.row{display:flex;gap:8px;margin-top:10px}.btn{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#132643;color:#fff;font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .btn.hot{background:linear-gradient(180deg,#ff9a4d,#ff6a2a);border:0}
 .slider{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 14px);z-index:6;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px)}
 .shrow{display:flex;gap:6px}.shrow .btn{padding:11px 4px;font-size:13px;white-space:nowrap}.shrow #shSnd{flex:0 0 46px}.slider{padding:8px!important}
@@ -72,13 +72,36 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .q{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:6;padding:14px;border-radius:18px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px)}
 .q .h{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin-bottom:6px}
 .q h4{margin:0 0 10px;font-size:17px}.q h4 em{color:var(--hot);font-style:normal}
+.q .qm h4{margin:0 0 4px;font-size:18px}.q .qm p{margin:0 0 10px;font-size:13px;color:var(--mut)}
+.q .seg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}.q .seg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 10px}
+.q .seg2 button,.q .seg3 button{padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);font:600 13px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.q .seg2 button small{display:block;font-weight:500;font-size:11px;color:var(--mut);margin-top:2px}
+.q .seg2 button.on,.q .seg3 button.on{background:#ffd23f;color:#1a1300;border-color:#ffd23f}.q .seg2 button.on small{color:#5a4a00}
+.q .go{width:100%;padding:13px;border:0;border-radius:14px;background:linear-gradient(180deg,#ff9a4d,#f06d22);color:#fff;font:700 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 6px 18px rgba(240,109,34,.35)}
+.q .rec{display:flex;gap:8px;margin:0 0 10px;font-size:12.5px;color:var(--mut)}.q .rec b{color:var(--txt)}
+.q .hud{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:6px;font-variant-numeric:tabular-nums}.q .hud b{color:var(--txt)}
+.q .fire{color:var(--hot);font-weight:700}.q .pts{font-weight:700;color:var(--txt)}
+.q .bar{height:4px;border-radius:4px;background:var(--line);margin:0 0 8px;overflow:hidden}.q .bar i{display:block;height:100%;background:var(--hot);transition:width .3s}
+.q .typ{display:flex;gap:6px}.q .typ input{flex:1;min-width:0;padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);font:600 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.q .typ button{padding:0 14px;border-radius:12px;border:0;background:#ffd23f;color:#1a1300;font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.q .row2{display:flex;gap:6px;margin-top:6px}.q .row2 button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mut);font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.q .fb{min-height:18px;margin-top:6px;font-size:13px;font-weight:600}.q .fb.ok{color:var(--good)}.q .fb.no{color:var(--bad)}
+.q .pop{position:absolute;right:16px;top:-14px;padding:4px 10px;border-radius:999px;background:var(--hot);color:#fff;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;animation:qpop .9s ease forwards;pointer-events:none}
+@keyframes qpop{0%{transform:translateY(8px);opacity:0}20%{transform:none;opacity:1}100%{transform:translateY(-22px);opacity:0}}
+.q .res{text-align:center}.q .res .big{font:800 40px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;margin:4px 0 2px}.q .res .nr{display:inline-block;margin:4px 0 6px;padding:4px 10px;border-radius:999px;background:#ffd23f;color:#1a1300;font:700 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.q .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.q .stats div{padding:8px 4px;border-radius:12px;border:1px solid var(--line);font-size:11px;color:var(--mut)}.q .stats b{display:block;font-size:16px;color:var(--txt)}
+.q .lb{margin:8px 0;text-align:left;font-size:13px}.q .lb .t{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}.q .lb div.r{display:flex;justify-content:space-between;padding:5px 8px;border-radius:8px}.q .lb div.me{background:rgba(255,210,63,.22);font-weight:700}
+.q .miss{margin:6px 0 8px;font-size:12.5px;color:var(--mut);text-align:left}.q .miss b{color:var(--txt)}
+.q .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px}.q .acts button{padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--txt);font:700 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.q .acts button.p{background:#ffd23f;color:#1a1300;border-color:#ffd23f}
+.q{max-height:calc(100vh - 170px);overflow-y:auto}
+.chips .pre{font-weight:700}.chips .pre.on{background:#ffd23f;color:#1a1300;border-color:#ffd23f}.csep{flex:none;width:1px;align-self:stretch;margin:4px 2px;background:var(--line)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.opts button{padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#0f1e36;color:#fff;font:600 13.5px/1.2 inherit;min-height:48px}
+.opts button{padding:12px 8px;border-radius:12px;border:1px solid var(--line);background:#0f1e36;color:#fff;font:600 13.5px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:48px}
 .opts button.good{background:rgba(62,224,143,.18);border-color:var(--good)}.opts button.bad{background:rgba(255,90,106,.16);border-color:var(--bad)}
 .legend{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .legend .pill{display:flex;align-items:center;gap:6px;color:#dfe8ff}.legend i{width:9px;height:9px;border-radius:50%}
 .orgs{position:fixed;top:calc(env(safe-area-inset-top) + 112px);left:0;right:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:0 12px;scrollbar-width:none}.orgs::-webkit-scrollbar{display:none}
-.orgs button{flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#dfe8ff;font:600 12.5px/1 inherit;backdrop-filter:blur(10px)}
+.orgs button{flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:#dfe8ff;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;backdrop-filter:blur(10px)}
 .orgs button.on{background:#ffd23f;color:#1a1300;border-color:#ffd23f}.orgs button.soon{opacity:.45}
 .stepbox{padding:11px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);font-size:13px}.stepbox b{font-size:15px}.stepbox p{margin:5px 0 8px;color:#dfe8ff}
 #steps .btn{font-size:12px;padding:9px 2px}#steps .btn.on{background:#ffd23f;color:#1a1300}
@@ -93,7 +116,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .ecg .ph div.on{opacity:1}
 .ecg .ph .a.on{background:rgba(255,170,60,.28)}.ecg .ph .v.on{background:rgba(255,70,90,.28)}.ecg .ph .d.on{background:rgba(80,160,255,.25)}
 .ecg .er{display:flex;gap:6px;margin-top:6px;align-items:center;font-size:11.5px;color:var(--mut)}
-.ecg .er button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:600 12px/1 inherit}
+.ecg .er button{flex:1;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 .ecg .er button.on{background:#ffd23f;color:#1a1300;border-color:#ffd23f}
 .leg{display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--mut)}.leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .cut{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--mut)}.cut input{flex:1}
@@ -115,13 +138,13 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div class="load" id="load">Загружаю тело… <span id="lp"></span></div>
 <div class="top"><button class="back">‹</button><div class="ttl"><b>Анатомия 3D</b><span id="sub">тапни на любой орган</span></div><button class="back thm" id="thm" type="button" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема">🌙</button><span class="pill" id="cnt">0 / 92 изучено</span></div>
 <div class="tabs" id="tabs"><button data-m="atlas" class="on">Атлас</button><button data-m="explode">Разбери</button><button data-m="heart">Органы</button><button data-m="quiz">Угадай</button></div>
-<div class="orgs" id="orgs" hidden><button data-s="heart" class="on">❤️ Сердце</button><button data-s="brain">🧠 Мозг</button><button data-s="kidney">🫘 Почка</button><button data-s="nephron">🔬 Нефрон</button><button data-s="lungs">🫁 Лёгкие</button><button data-s="stomach">🍽 Желудок</button><button data-s="gland">🧫 Железа желудка</button><button data-s="villus">🌿 Ворсинки</button><button data-s="eye">👁 Глаз</button><button data-s="spine">⚡ Рефлекс</button><button data-s="neuron">🧬 Нейрон и нерв</button><button data-s="skin">🧴 Кожа</button><button data-s="bone">🦴 Кость</button><button data-s="joints">🦵 Суставы</button><button data-s="muscle">💪 Мышца</button></div>
+<div class="orgs" id="orgs" hidden><button data-s="heart" class="on">❤️ Сердце</button><button data-s="brain">🧠 Мозг</button><button data-s="kidney">🫘 Почка</button><button data-s="nephron">🔬 Нефрон</button><button data-s="lungs">🫁 Лёгкие</button><button data-s="stomach">🍽 Желудок</button><button data-s="gland">🧫 Железа желудка</button><button data-s="villus">🌿 Ворсинки</button><button data-s="eye">👁 Глаз</button><button data-s="spine">⚡ Рефлекс</button><button data-s="neuron">🧬 Нейрон и нерв</button><button data-s="skin">🧴 Кожа</button><button data-s="bone">🦴 Кость</button><button data-s="joints">🦵 Суставы</button><button data-s="muscle">💪 Мышца</button><button data-s="cycle">🫀 Цикл сердца + ЭКГ</button><button data-s="male">♂ Мужская половая</button><button data-s="female">♀ Женская половая</button></div>
 <div class="credit">3D-модели: BodyParts3D, © DBCLS</div>
 <div class="legend" id="legend" hidden></div>
 <div class="chips" id="chips"></div>
 <div class="sheet" id="sheet" hidden><div class="grab" id="sgrab"></div><button class="x" id="sx">✕</button><span class="tag" id="stag"></span><h3 id="sh"></h3><ul id="sf"></ul><div class="trap"><span>⚠️</span><div><b>Ловушка ЕГЭ:</b> <span id="st"></span></div></div><div class="row"><button class="btn hot" id="sinn" hidden>🔍 Строение внутри</button><button class="btn" id="siso">Показать отдельно</button><button class="btn" id="sinfo" hidden>ⓘ Факты</button><button class="btn" id="shide">Скрыть</button></div></div>
 <div class="slider" id="slider" hidden><div class="shrow"><button class="btn hot" id="shOrg">💥 Органы</button><button class="btn" id="shSk">🦴 Скелет</button><button class="btn" id="shBack" disabled>↺ Собрать</button><button class="btn on" id="shSnd">🔊</button></div></div><div id="shl"></div>
-<div class="q" id="q" hidden><div class="h"><span id="qn">Вопрос 1 / 10</span><span id="qs">🔥 0 подряд · ✅ 0</span></div><h4>Что подсвечено <em>оранжевым</em>?</h4><div class="opts" id="qo"></div></div>
+<div class="q" id="q" hidden></div>
 <div id="lbls"></div><svg id="co"></svg><div id="cos"></div>
 <div class="hbar" id="hbar" hidden><div class="cut" id="cutrow" hidden><span>глубина</span><input type="range" id="cutd" min="0" max="100" value="55"><span>✂️</span></div>
 <div class="stepbox" id="stepbox" hidden><div class="sbh" id="sbh"><b id="stt"></b><span class="chev">▾</span></div><p id="stx"></p><div class="trap"><span>⚠️</span><div><b>Ловушка ЕГЭ:</b> <span id="stw"></span></div></div></div>
@@ -133,13 +156,14 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {RoomEnvironment} from './vendor/RoomEnvironment.js';
-import {FACTS,SYS_LABEL} from './facts.js';
+import {FACTS,SYS_LABEL} from './facts.js?v=4261';
 import {buildKidney,buildNephron,STEPS,REFLEX,buildLungs,BREATH} from './organs.js?v=4251';
+import {buildMale,buildFemale,buildCycle,MALE,FEMALE} from './organs3.js?v=4261';
 import {buildSkin,buildBone,buildJoints,buildMuscle,buildStomach,buildGland,buildVillus,buildEye,buildSpinal,buildNeuron} from './organs2.js?v=4251';
 const $=id=>document.getElementById(id);
 const COL={skel:'#e9dfc8',musc:'#b9544b',heart:'#d8463f',nerv:'#e8b2a4',dig:'#dc9a68',resp:'#ee9aa6',uro:'#c0704f',endo:'#f2c14e',sens:'#cfe3ea',skin:'#5fd3ff'};
 const GCOL={vein:'#3c6fd1',cava:'#3c6fd1',pulmart:'#3c6fd1',portal:'#3c6fd1',pulmv:'#e0443a',aorta:'#e0443a',art:'#d23c34',liver:'#8e3a2c',spleen:'#7c3046',kidney:'#9b4636',teeth:'#f4f0e4',discs:'#9fc4cf',costal:'#b8d6d8',larynx:'#b8d6d8',bronchi:'#e9c4c8',rlung:'#f19aa8',llung:'#f19aa8',gallb:'#4f9a5a',pancr:'#e8c07a',smint:'#e6a882',colon:'#c98a63',stomach:'#e39a77',eye:'#f5f7fa',hemi:'#f0b8ab',cbl:'#e39c8f',ventr:'#b8443c',latr:'#b8443c',ratr:'#b8443c',cLV:'#ff3030',cLA:'#ff4a3d',cRV:'#3f7bff',cRA:'#4d86ff',aortv:'#ffe7b0',pulmvalve:'#ffe7b0',mitral:'#ffe0a8',tricusp:'#ffe0a8',semilun:'#ffe0a8',thymus:'#d9b7a0',diaphr:'#a8473f'};
-const SYSN={skin:'Кожа',skel:'Скелет',musc:'Мышцы',heart:'Сердце и сосуды',nerv:'Нервная',dig:'Пищеварение',resp:'Дыхание',uro:'Выделение',endo:'Эндокринная',sens:'Органы чувств'};
+const SYSN={repr:'Половая система',skin:'Кожа',skel:'Скелет',musc:'Мышцы',heart:'Сердце и сосуды',nerv:'Нервная',dig:'Пищеварение',resp:'Дыхание',uro:'Выделение',endo:'Эндокринная',sens:'Органы чувств'};
 // renderer
 const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=THREE.SRGBColorSpace;
@@ -197,7 +221,10 @@ function glow(k){if(glowM){glowM.parent&&glowM.parent.remove(glowM);glowM=null;}
 function baseCol(g){return g.col||GCOL[g.k]||COL[g.sys];}
 const P0=k=>new THREE.Vector3(4+k*6,1,0);
 const KID=buildKidney(G,P0(0)),NEPH=buildNephron(G,P0(1)),SPN=buildSpinal(G,P0(2)),EYE=buildEye(G,P0(3)),SKN=buildSkin(G,P0(4)),LNG=buildLungs(G,P0(5)),BON=buildBone(G,P0(6)),JNT=buildJoints(G,P0(7)),MUS=buildMuscle(G,P0(8)),STM=buildStomach(G,P0(9)),GLD=buildGland(G,P0(10)),VIL=buildVillus(G,P0(11)),NEU=buildNeuron(G,P0(12));
-const PROC={kidney:KID,nephron:NEPH,spine:SPN,eye:EYE,skin:SKN,lungs:LNG,bone:BON,joints:JNT,muscle:MUS,stomach:STM,gland:GLD,villus:VIL,neuron:NEU};for(const k in PROC){PROC[k].root.visible=false;S.add(PROC[k].root);}
+const MAL=buildMale(G,P0(13)),FEM=buildFemale(G,P0(14)),CYC=buildCycle(G,P0(15));
+const stepShow=s=>{$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;globalThis.HB_HOLD=performance.now()+Math.min(9000,Math.max(2500,700+s.x.length*42));};
+MAL.onStage=i=>{if(scn==='male')stepShow(MALE[i]);};FEM.onStage=i=>{if(scn==='female')stepShow(FEMALE[i]);};
+const PROC={kidney:KID,nephron:NEPH,spine:SPN,eye:EYE,skin:SKN,lungs:LNG,bone:BON,joints:JNT,muscle:MUS,stomach:STM,gland:GLD,villus:VIL,neuron:NEU,male:MAL,female:FEM,cycle:CYC};for(const k in PROC){PROC[k].root.visible=false;S.add(PROC[k].root);}
 const off=(o,[t,p])=>[[t[0]+o.x,t[1]+o.y,t[2]+o.z],[p[0]+o.x,p[1]+o.y,p[2]+o.z]];
 const BRAIN=['bfront','bpar','btemp','bocc','prec','postc','insula','limbic','basal','bwhite','hemi','cc','thal','hypoth','midbr','pons','medulla','cbl','pituit','pineal','optic'];
 const BCOL={bfront:'#5aa2ff',prec:'#ff8a3d',postc:'#b98cff',bpar:'#ffd34d',btemp:'#4fd18b',bocc:'#ff6fae',insula:'#3fd6c8',cbl:'#e8a090',pons:'#c9a0ff',medulla:'#a58cff',midbr:'#e0b8ff',thal:'#7fe0ff',hypoth:'#ffb36b',cc:'#f4f4f4',pituit:'#ffd84a',pineal:'#ffe08a',basal:'#9fb6ff',limbic:'#ff9f9f',bwhite:'#efe6da',hemi:'#d8c8c0',optic:'#ffe08a'};
@@ -219,6 +246,9 @@ const SC={kidney:{show:KID.keys,clip:[],cutHide:[],n:[0,0,-1],rng:[1,1],def:0,ca
  heart:{show:HEART,clip:CLIP,cutHide:CAV,n:[0,0,-1],rng:[.06,-.01],def:55,cam:[[.022,1.312,.02],[.16,1.35,.78]],sub:'кровь по двум кругам',
    op:g=>['rlung','llung','trachea','bronchi'].includes(g.k)?.13:WALLS.includes(g.k)?(cut?1:.42):CAV.includes(g.k)?.55:1},
  brain:{show:BRAIN,clip:BRAIN.filter(k=>!['pituit','pineal','optic'].includes(k)),cutHide:[],hideUncut:['bwhite','basal','limbic','hemi'],n:[-1,0,0],rng:[.09,0],def:100,cam:[[0,1.59,-.005],[.8,1.66,.2]],sub:'доли коры и отделы мозга',col:BCOL,op:g=>1}};
+SC.male={show:MAL.keys,clip:[],cutHide:[],n:[0,0,-1],rng:[1,1],def:0,cam:off(MAL.root.position,[[.2,-.08,0],[.9,.35,3.3]]),sub:'мужская половая система в разрезе',op:g=>g.op||1,nocut:1};
+SC.female={show:FEM.keys,clip:[],cutHide:[],n:[0,0,-1],rng:[1,1],def:0,cam:off(FEM.root.position,[[0,.16,0],[.7,.4,3.1]]),sub:'женская половая система, вид спереди',op:g=>g.op||1,nocut:1};
+SC.cycle={show:CYC.keys,clip:[],cutHide:[],n:[0,0,-1],rng:[1,1],def:0,cam:off(CYC.root.position,[[.05,.12,0],[.45,.3,3.9]]),sub:'сердечный цикл в разрезе + ЭКГ',op:g=>g.op||1,nocut:1};
 let TOTAL=Object.keys(FACTS).filter(k=>G[k]).length;
 const SKULL=['frontal','parietal','temporal','occipital','sphenoid','ethmoid','maxilla','mandible','zygomatic','nasal','skull_s','teeth'];
 // ---------- state
@@ -248,6 +278,11 @@ function applyVis(){
 function toast(x){const t=document.createElement('div');t.className='toast';t.textContent=x;document.body.appendChild(t);setTimeout(()=>t.remove(),1600);}
 function chips(){
   const c=$('chips');c.innerHTML='';
+  // v4.26: слои в один тап — оставить только нужную систему (без наложения слоёв друг на друга)
+  const PRE=[['👁 Всё',['skin','skel','heart','nerv','dig','resp','uro','endo','sens']],['🦴 Скелет',['skel']],['💪 Мышцы',['musc']],['🫁 Органы',['dig','resp','uro','endo']],['🩸 Сосуды',['heart']],['⚡ Нервы',['nerv','sens']]];
+  for(const [t,set] of PRE){const b=document.createElement('button');const on=vis.size===set.length&&set.every(x=>vis.has(x));b.className='chip pre'+(on?' on':'');b.textContent=t;
+    b.onclick=()=>{vis=new Set(set);if(set.includes('musc')&&!muscReady)toast('Мышцы загружаются…');chips();applyVis();};c.appendChild(b);}
+  const sep=document.createElement('span');sep.className='csep';c.appendChild(sep);
   for(const s of ['skin','skel','musc','heart','nerv','dig','resp','uro','endo','sens']){
     const b=document.createElement('button');b.className='chip'+(vis.has(s)?' on':'');b.style.setProperty('--c',COL[s]);b.innerHTML=`<i></i>${SYSN[s]}`;
     b.onclick=()=>{vis.has(s)?vis.delete(s):vis.add(s);if(s==='musc'&&!muscReady)toast('Мышцы загружаются…');chips();applyVis();};c.appendChild(b);
@@ -383,6 +418,9 @@ SC.skin.co=[["skhair", "Волос"], ["skpore", "Пора"], ["skepi", "Эпи�
 SC.bone.co=[["bcart", "Суставной хрящ"], ["bspong", "Губчатое вещество"], ["bplate", "Пластинка роста"], ["bcomp", "Компактное вещество"], ["bmar", "Жёлтый костный мозг"], ["bves", "Сосуды"], ["bperi", "Надкостница"], ["bout", "Диафиз"]];
 SC.joints.co=[["jsut", "Шов — неподвижное"], ["jsemi", "Полуподвижное"], ["jdisc", "Хрящевой диск"], ["jsyn", "Сустав — подвижное"], ["jcart", "Суставной хрящ"], ["jcap", "Суставная сумка"]];
 SC.muscle.co=[["mbone", "Кость"], ["mtend", "Сухожилие"], ["mbelly", "Брюшко мышцы"], ["mfasc", "Фасция"], ["mcross", "Пучки (срез)"], ["mbund", "Пучок волокон"], ["mfib", "Мышечное волокно"], ["mmyo", "Миофибриллы"]];
+SC.cycle.co=[["cvc","Полые вены"],["cra","Правое предсердие"],["ctri","Трёхстворчатый клапан"],["cpa","Лёгочный ствол"],["cpvv","Полулунный клапан"],["cao","Аорта"],["caov","Аортальный клапан"],["cla","Левое предсердие"],["cpv","Лёгочные вены"],["cmit","Митральный клапан"],["cvw","Желудочки"]];
+SC.male.co=[["mblad","Мочевой пузырь"],["mves","Семенные пузырьки"],["mpros","Предстательная железа"],["mvas","Семявыносящий проток"],["mpub","Лобковая кость"],["murt","Мочеиспускательный канал"],["mpen","Половой член"],["mepi","Придаток семенника"],["mtest","Семенник"],["mtub","Извитые канальцы"],["mscr","Мошонка"]];
+SC.female.co=[["ftube","Маточная труба"],["ffimb","Воронка с бахромками"],["fovar","Яичник"],["ffoll","Фолликулы"],["fgraf","Граафов пузырёк"],["flig","Связка яичника"],["futer","Матка (миометрий)"],["fendo","Эндометрий"],["fcerv","Шейка матки"],["fvag","Влагалище"]];
 SC.stomach.co=[["geso", "Пищевод"], ["gser", "Серозная оболочка"], ["gmuc", "Слизистая (складки)"], ["glay", "Слои стенки"], ["gmus", "Мышечная оболочка"], ["gpyl", "Привратник"], ["gduo", "12-перстная кишка"]];
 SC.gland.co=[["gsurf", "Поверхностный эпителий"], ["gcmuc", "Добавочные — слизь"], ["gcpar", "Обкладочные — HCl"], ["gcend", "Эндокринные — гастрин"], ["gcchf", "Главные — пепсиноген"], ["glum", "Просвет железы"]];
 SC.villus.co=[["vvil", "Ворсинки"], ["vepi", "Эпителий"], ["vlam", "Соединительная ткань"], ["vart", "Капилляры (артер.)"], ["vven", "Капилляры (венозн.)"], ["vlym", "Лимфатический капилляр"], ["vcry", "Крипта"], ["vbase", "Стенка кишки"]];
@@ -412,24 +450,64 @@ function labels(){const svg=$('co');if(mode!=='heart'||!$('sheet').hidden&&false
 // ---------- тема: светлая / тёмная (◐ вверху), выбор помнится
 $('thm').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=t;$('thm').textContent=t==='light'?'🌙':'☀️';try{localStorage.setItem('hb.anat.theme',t)}catch(e){}};
 $('thm').textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️';
-// ---------- quiz
+// ---------- quiz «Угадай» v4.26: соревнование на время, два режима, рекорд, таблица лидеров недели
 const QP=['frontal','parietal','temporal','occipital','mandible','maxilla','zygomatic','cerv','thor','lumb','sacrum','ribs','sternum','clavicle','scapula','humerus','radius','ulna','carpal','hip','femur','patella','tibia','fibula','tarsal','liver','stomach','smint','colon','pancr','gallb','spleen','kidney','bladder','rlung','llung','trachea','ventr','aorta','hemi','cbl','esoph','duoden','adrenal','diaphr','thymus'];
-let Q={n:0,ok:0,str:0,k:null,lock:false};
-function quizVis(g){const t=G[Q.k];if(!t||g.proc)return false;
+const QSET={all:QP,skel:QP.filter(k=>G[k]&&G[k].sys==='skel'),org:QP.filter(k=>G[k]&&G[k].sys!=='skel')};
+let Q={n:0,ok:0,str:0,k:null,lock:false},QO={mode:'pick',set:'all'};
+try{Object.assign(QO,JSON.parse(localStorage.getItem('hb.aq.opt')||'{}'));}catch(e){}
+const qRec=()=>{try{return JSON.parse(localStorage.getItem('hb.aq.rec')||'{}')||{};}catch(e){return {};}};
+function quizVis(g){const t=G[Q.k];if(g.proc)return false;if(!t)return vis.has(g.sys);
   if(t.sys==='skel')return g.sys==='skel';
-  if(t.sys==='nerv')return g.sys==='nerv'&&g.k!=='nerves'||SKULL.includes(g.k)&&false;
+  if(t.sys==='nerv')return g.sys==='nerv'&&g.k!=='nerves';
   return isOrgSys(g.sys)||g.k==='spleen'||['ventr','latr','ratr','aorta','pulmart','cava','pulmv'].includes(g.k)||g.k==='skin'||(['thor','lumb','sacrum','hip','cerv'].includes(g.k));}
-function nextQ(){Q.lock=false;Q.n++;if(Q.n>10){Q.n=1;Q.ok=0;}
-  let k;do k=QP[Math.random()*QP.length|0];while(k===Q.k);Q.k=k;const t=G[k];
-  const same=QP.filter(x=>x!==k&&G[x].sys===t.sys),other=QP.filter(x=>x!==k&&G[x].sys!==t.sys);
-  const opts=[k,...shuf(same).slice(0,3)];while(opts.length<4)opts.push(shuf(other)[0]);
-  $('qn').textContent=`Вопрос ${Q.n} / 10`;$('qs').textContent=`🔥 ${Q.str} подряд · ✅ ${Q.ok}`;
-  const o=$('qo');o.innerHTML='';for(const x of shuf(opts)){const b=document.createElement('button');b.textContent=G[x].ru;b.onclick=()=>ans(b,x);o.appendChild(b);}
+const nrm=t=>String(t).toLowerCase().replace(/ё/g,'е').replace(/\(.*?\)/g,'').replace(/[^a-zа-я0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length,d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function typedOk(inp,k){const a=nrm(inp),full=nrm(G[k].ru);if(!a)return false;const vars=[full,full.split(' ')[0]];const tol=w=>w.length>=8?2:w.length>=5?1:0;return vars.some(v=>v.length>=3&&lev(a,v)<=tol(v))||(a.length>=5&&full.startsWith(a)&&a.length>=full.length*.6);}
+const qReset=()=>{for(const g of Object.values(G))if(!g.mesh.material.isShaderMaterial&&!g.proc){g.mesh.material.color.set(baseCol(g));g.mesh.material.emissive.set('#000');}applyVis();};
+function qMenu(){Q={n:0,ok:0,str:0,k:null,lock:true};qReset();fly(null);const r=qRec(),rk=QO.mode+':'+QO.set,best=r[rk]||0;
+  $('q').innerHTML=`<div class="qm"><h4>🔥 Угадай орган — на время</h4><p>10 вопросов. Быстрее отвечаешь — больше очков, серия верных умножает бонус.</p>
+  <div class="seg2"><button data-m="pick" class="${QO.mode==='pick'?'on':''}">Выбери из 4<small>очки ×1</small></button><button data-m="type" class="${QO.mode==='type'?'on':''}">Впиши сам<small>очки ×1,5</small></button></div>
+  <div class="seg3"><button data-s="all" class="${QO.set==='all'?'on':''}">Всё тело</button><button data-s="skel" class="${QO.set==='skel'?'on':''}">Скелет</button><button data-s="org" class="${QO.set==='org'?'on':''}">Органы</button></div>
+  <div class="rec">🏆 Твой рекорд: <b>${best||'—'}</b>${EMB?' · топ недели — после игры':''}</div>
+  <button class="go" id="qgo">Старт</button></div>`;
+  $('q').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{QO.mode=b.dataset.m;qSave();qMenu();});
+  $('q').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{QO.set=b.dataset.s;qSave();qMenu();});
+  $('qgo').onclick=qStart;}
+const qSave=()=>{try{localStorage.setItem('hb.aq.opt',JSON.stringify(QO));}catch(e){}};
+function qStart(){Q={n:0,ok:0,str:0,best:0,pts:0,k:null,lock:false,t0:performance.now(),miss:[],used:new Set()};nextQ();}
+function qHud(){const sec=((performance.now()-Q.t0)/1000).toFixed(1).replace('.',',');const h=$('q').querySelector('.hud');if(h)h.innerHTML=`<span>Вопрос <b>${Q.n}</b>/10</span><span>⏱ ${sec} с</span><span class="fire">🔥 ${Q.str}</span><span class="pts">★ ${Q.pts}</span>`;}
+function nextQ(){Q.lock=false;Q.n++;if(Q.n>10)return qEnd();
+  const pool=QSET[QO.set].filter(k=>G[k]&&!Q.used.has(k));let k=pool[Math.random()*pool.length|0];Q.used.add(k);Q.k=k;Q.qt=performance.now();Q.hint=0;const t=G[k];
+  $('q').innerHTML=`<div class="hud"></div><div class="bar"><i style="width:${(Q.n-1)*10}%"></i></div><h4>Что подсвечено <em>оранжевым</em>?</h4><div id="qbody"></div><div class="fb" id="qfb"></div>`;qHud();
+  if(QO.mode==='pick'){const same=QP.filter(x=>x!==k&&G[x]&&G[x].sys===t.sys),other=QP.filter(x=>x!==k&&G[x]&&G[x].sys!==t.sys);
+    const opts=[k,...shuf(same).slice(0,3)];while(opts.length<4)opts.push(shuf(other)[0]);
+    const o=document.createElement('div');o.className='opts';for(const x of shuf(opts)){const b=document.createElement('button');b.textContent=G[x].ru;b.onclick=()=>ans(b,x===k);o.appendChild(b);}$('qbody').appendChild(o);}
+  else{$('qbody').innerHTML=`<div class="typ"><input id="qin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Название органа или кости"><button id="qok">OK</button></div><div class="row2"><button id="qh">💡 Первая буква (−30)</button><button id="qskip">Не знаю</button></div>`;
+    const go=()=>{const v=$('qin').value;if(!v.trim())return;ans(null,typedOk(v,k));};$('qok').onclick=go;$('qin').onkeydown=e=>{if(e.key==='Enter')go();};
+    $('qh').onclick=()=>{if(Q.hint)return;Q.hint=1;$('qin').placeholder=G[k].ru[0]+'… ('+G[k].ru.split(' ')[0].length+' букв)';$('qh').disabled=true;};$('qskip').onclick=()=>ans(null,false);
+    setTimeout(()=>{try{$('qin').focus({preventScroll:true});}catch(e){}},60);}
   for(const g of Object.values(G))if(!g.mesh.material.isShaderMaterial){g.mesh.material.opacity=g.k===k?1:.5;g.mesh.material.depthWrite=g.k===k;g.mesh.material.emissive.set('#000');}
   applyVis();for(const g of Object.values(G))if(!g.mesh.material.isShaderMaterial){g.mesh.material.opacity=g.k===k?1:.5;g.mesh.material.color.set(g.k===k?'#ff8a3d':(GCOL[g.k]||COL[g.sys]));}
   fly(t,THREE.MathUtils.clamp(t.size*4,1.05,2.6));}
-function ans(b,x){if(Q.lock)return;Q.lock=true;const ok=x===Q.k;if(ok){Q.ok++;Q.str++;b.classList.add('good');}else{Q.str=0;b.classList.add('bad');[...$('qo').children].find(e=>e.textContent===G[Q.k].ru).classList.add('good');}
-  $('qs').textContent=`🔥 ${Q.str} подряд · ✅ ${Q.ok}`;setTimeout(nextQ,ok?700:1500);}
+function ans(b,ok){if(Q.lock)return;Q.lock=true;const sec=(performance.now()-Q.qt)/1000,k=Q.k,fb=$('qfb');
+  if(ok){Q.ok++;Q.str++;Q.best=Math.max(Q.best,Q.str);const speed=Math.max(0,Math.round(60-sec*8)),streak=Math.min(50,10*(Q.str-1));let p=Math.round((100+speed+streak)*(QO.mode==='type'?1.5:1))-(Q.hint?30:0);p=Math.max(10,p);Q.pts+=p;
+    if(b)b.classList.add('good');fb.className='fb ok';fb.textContent=QO.mode==='type'?'Верно: '+G[k].ru:'Верно!';const pop=document.createElement('div');pop.className='pop';pop.textContent='+'+p+(Q.str>1?' 🔥'+Q.str:'');$('q').appendChild(pop);
+    if(EMB)try{parent.postMessage({hb:'anat-right',k},'*');}catch(e){}}
+  else{Q.str=0;Q.miss.push(k);if(b){b.classList.add('bad');[...$('q').querySelectorAll('.opts button')].find(e=>e.textContent===G[k].ru).classList.add('good');}fb.className='fb no';fb.textContent='Это: '+G[k].ru;}
+  qHud();setTimeout(nextQ,ok?750:1700);}
+function qEnd(){Q.lock=true;Q.k=null;const tm=(performance.now()-Q.t0)/1000,r=qRec(),rk=QO.mode+':'+QO.set,prev=r[rk]||0,nr=Q.pts>prev;if(nr){r[rk]=Q.pts;try{localStorage.setItem('hb.aq.rec',JSON.stringify(r));}catch(e){}}
+  const miss=[...new Set(Q.miss)].map(k=>G[k].ru);
+  $('q').innerHTML=`<div class="res"><div style="font-size:13px;color:var(--mut)">Твой результат</div><div class="big">★ ${Q.pts}</div>${nr?'<div class="nr">🏆 Новый рекорд!</div>':`<div style="font-size:12.5px;color:var(--mut);margin-bottom:6px">Рекорд: ${prev}</div>`}
+   <div class="stats"><div><b>${Q.ok}/10</b>верно</div><div><b>${tm.toFixed(0)} с</b>время</div><div><b>🔥 ${Q.best}</b>серия</div><div><b>${QO.mode==='type'?'×1,5':'×1'}</b>режим</div></div>
+   <div class="lb" id="qlb">${EMB?'<div class="t">Топ недели</div><div style="color:var(--mut)">Загружаю…</div>':''}</div>
+   ${miss.length?`<div class="miss">Повтори: <b>${miss.join(', ')}</b></div>`:'<div class="miss">Без единой ошибки 💪</div>'}
+   <div class="acts"><button class="p" id="qagain">Ещё раз</button><button id="qmenu">Режимы</button></div></div>`;
+  $('qagain').onclick=qStart;$('qmenu').onclick=qMenu;qReset();fly(null);
+  if(EMB)try{parent.postMessage({hb:'anat-quiz',s:Q.pts},'*');}catch(e){}}
+addEventListener('message',e=>{const d=e.data||{};if(d.hb!=='aq-top')return;const el=$('qlb');if(!el)return;
+  if(!d.ok){el.innerHTML='<div class="t">Топ недели</div><div style="color:var(--mut)">Открой тренажёр в Телеграме — там таблица лидеров.</div>';return;}
+  el.innerHTML='<div class="t">Топ недели · ты на '+d.rank+' месте из '+d.total+'</div>'+d.top.map((x,i)=>`<div class="r${x.me?' me':''}"><span>${['🥇','🥈','🥉','4.','5.'][i]} ${x.n.replace(/[<>&]/g,'')}</span><b>${x.s}</b></div>`).join('')+(d.rank>5?`<div class="r me"><span>${d.rank}. Ты</span><b>${d.best}</b></div>`:'');});
+setInterval(()=>{if(mode==='quiz'&&Q.k&&!Q.lock)qHud();},200);
 const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
 // ---------- modes
 function setMode(m){if(m!=='heart'){hemi.intensity=.6;rim.intensity=2.2;key.intensity=1.6;camL.intensity=.5;}mode=m;sel=null;iso=null;$('sheet').hidden=true;
@@ -437,9 +515,9 @@ function setMode(m){if(m!=='heart'){hemi.intensity=.6;rim.intensity=2.2;key.inte
   $('chips').style.visibility=m==='atlas'?'visible':'hidden';$('slider').hidden=m!=='explode';$('q').hidden=m!=='quiz';$('legend').hidden=true;
   flowG.visible=m==='heart'&&flowOn&&scn==='heart';beat=m==='heart'&&scn==='heart';$('hbar').hidden=m!=='heart';$('orgs').hidden=m!=='heart';shelfReset();
   for(const g of Object.values(G))if(!g.mesh.material.isShaderMaterial)g.mesh.material.color.set(baseCol(g));
-  $('sub').textContent={atlas:'тапни на любой орган',explode:'разложим тело по полочкам',heart:SC[scn].sub,quiz:'10 вопросов · на скорость'}[m];
+  $('sub').textContent={atlas:'тапни на любой орган',explode:'разложим тело по полочкам',heart:SC[scn].sub,quiz:'соревнование на время'}[m];
   if(m==='heart'){setScene(scn);}
-  else if(m==='quiz'){Q={n:0,ok:0,str:0,k:null};nextQ();}
+  else if(m==='quiz'){qMenu();}
   else if(m==='explode'){shelfCam(false);ctl.autoRotate=false;}
   else {setView(BODY,V(.9,1.05,3.4));ctl.autoRotate=m==='atlas';}
   applyVis();}
@@ -449,9 +527,9 @@ const cutZ=()=>{const [a,b]=SC[scn].rng;return a-$('cutd').value/100*(a-b);};
 $('bcut').onclick=()=>setCut(!cut);
 function camFit(t,p,box){const T=V(...t),P=V(...p),dir=P.clone().sub(T).normalize(),tv=Math.tan(THREE.MathUtils.degToRad(cam.fov)/2);
   const d=Math.max(box[0]/2/(tv*cam.aspect),box[1]/2/(tv*.6));return [T,T.clone().add(dir.multiplyScalar(d))];}
-const BOX={heart:[.2,.26],brain:[.22,.2],kidney:[1.3,1.6],nephron:[2.1,3.0],spine:[3.4,2.8],eye:[2.4,2.2],skin:[2.6,2.9],lungs:[5.5,3.9],bone:[1.3,3.1],joints:[1.7,2.7],muscle:[4.3,2.0],stomach:[2.6,2.6],gland:[2.6,2.6],villus:[3.3,2.4],neuron:[5.6,2.5]};
+const BOX={heart:[.2,.26],brain:[.22,.2],kidney:[1.3,1.6],nephron:[2.1,3.0],spine:[3.4,2.8],eye:[2.4,2.2],skin:[2.6,2.9],lungs:[5.5,3.9],bone:[1.3,3.1],joints:[1.7,2.7],muscle:[4.3,2.0],stomach:[2.6,2.6],gland:[2.6,2.6],villus:[3.3,2.4],neuron:[5.6,2.5],male:[1.3,1.35],female:[1.45,1.15],cycle:[1.75,1.85]};
 function setScene(k){scn=k;sel=null;$('sheet').hidden=true;cut=false;$('bcut').classList.remove('on');$('cutrow').hidden=true;cutPlane.constant=1;
-  if(k==='heart'&&!parts)buildFlow();beat=k==='heart';const hh=k==='heart';$('bflow').hidden=!hh;$('bcirc').hidden=!hh;$('becg').hidden=!hh;if(!hh)ecgSet(false);$('hleg').hidden=!hh;$('bcol').hidden=k!=='brain';$('bfire').hidden=k!=='spine'&&k!=='neuron';$('bfire').textContent=k==='neuron'?'⚡ Пустить импульс':'⚡ Запустить рефлекс';$('brays').hidden=$('bexp').hidden=k!=='eye';EYE.setExplode(false);$('bexp').classList.remove('on');$('bbreath').hidden=k!=='lungs';EYE.rays.visible=false;$('brays').classList.remove('on');$('bcut').hidden=!!SC[k].nocut;$('bneph').hidden=k!=='kidney';$('steps').hidden=$('nleg').hidden=k!=='nephron';$('stepbox').hidden=true;stepK=null;NEPH.setEmph(0);
+  if(k==='heart'&&!parts)buildFlow();beat=k==='heart';const hh=k==='heart';$('bflow').hidden=!hh;$('bcirc').hidden=!hh;$('becg').hidden=!(hh||k==='cycle');if(!(hh||k==='cycle'))ecgSet(false);if(k==='cycle'&&!ECG.on)setTimeout(()=>ecgSet(true),300);$('hleg').hidden=!hh;$('bcol').hidden=k!=='brain';$('bfire').hidden=!['spine','neuron','male','female'].includes(k);$('bfire').textContent=k==='neuron'?'⚡ Пустить импульс':k==='male'?'▶ Путь сперматозоида':k==='female'?'▶ Овуляция и оплодотворение':'⚡ Запустить рефлекс';$('brays').hidden=$('bexp').hidden=k!=='eye';EYE.setExplode(false);$('bexp').classList.remove('on');$('bbreath').hidden=k!=='lungs';EYE.rays.visible=false;$('brays').classList.remove('on');$('bcut').hidden=!!SC[k].nocut;$('bneph').hidden=k!=='kidney';$('steps').hidden=$('nleg').hidden=k!=='nephron';$('stepbox').hidden=true;stepK=null;NEPH.setEmph(0);
   document.querySelectorAll('#orgs button[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===k));$('sub').textContent=SC[k].sub;
   for(const g of Object.values(G))if(!g.mesh.material.isShaderMaterial)g.mesh.material.color.set(baseCol(g));
   if(k==='eye'){cut=true;cutPlane.normal.set(0,0,-1);cutPlane.constant=0;}
@@ -464,7 +542,7 @@ LNG.onPhase=i=>{if(mode!=='heart'||scn!=='lungs')return;const s=BREATH[i];$('ste
 $('bbreath').onclick=()=>{const on=LNG.toggle();$('bbreath').classList.toggle('on',on);};
 $('blbl').onclick=()=>{lblOn=!lblOn;$('blbl').classList.toggle('on',lblOn);toast(lblOn?'Подписи включены':'Подписи скрыты — тапни орган, чтобы узнать название');};
 SPN.onStage=i=>{const s=REFLEX[i];globalThis.HB_HOLD=performance.now()+Math.min(8000,Math.max(2200,800+(s.x||'').length*45));stepK=['screc','nsens','nint','nmot','scmus'][i];$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;applyVis();};
-$('bfire').onclick=()=>{sel=null;$('sheet').hidden=true;if(scn==='neuron'){NEU.fire();const s={t:'Проведение импульса',x:'Импульс бежит по аксону скачками — от одного перехвата Ранвье к другому, потому что миелин изолирует волокно. В синапсе медиатор передаёт сигнал на мышцу.',w:'По миелиновым волокнам импульс идёт быстрее, чем по безмиелиновым.'};$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;}else SPN.fire();};
+$('bfire').onclick=()=>{sel=null;$('sheet').hidden=true;if(scn==='male'||scn==='female'){(scn==='male'?MAL:FEM).fire();}else if(scn==='neuron'){NEU.fire();const s={t:'Проведение импульса',x:'Импульс бежит по аксону скачками — от одного перехвата Ранвье к другому, потому что миелин изолирует волокно. В синапсе медиатор передаёт сигнал на мышцу.',w:'По миелиновым волокнам импульс идёт быстрее, чем по безмиелиновым.'};$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;}else SPN.fire();};
 $('bexp').onclick=()=>{const on=!EYE.exploded;EYE.setExplode(on);$('bexp').classList.toggle('on',on);EYE.rays.visible=false;$('brays').classList.remove('on');cut=!on;applyVis();
   const [t,p]=on?camFit(...off(EYE.root.position,[[-.4,0,0],[1.4,1.1,3]]),[6.0,2.4]):camFit(...SC.eye.cam,BOX.eye);fl={t0:ctl.target.clone(),p0:cam.position.clone(),t1:t,p1:p,s:performance.now()};};
 $('brays').onclick=()=>{const on=!EYE.rays.visible;EYE.rays.visible=on;$('brays').classList.toggle('on',on);const [t,p]=on?camFit(...off(EYE.root.position,[[-.75,.15,0],[-.45,.3,3]]),[5.3,2.4]):camFit(...SC.eye.cam,BOX.eye);fl={t0:ctl.target.clone(),p0:cam.position.clone(),t1:t,p1:p,s:performance.now()};};
@@ -489,17 +567,21 @@ function ecgV(t){t=((t%.8)+.8)%.8;return .14*g_(t,.045,.018)-.1*g_(t,.112,.006)+
 function ecgPhase(t){t=t%.8;return t<.1?0:t<.4?1:2;}
 function ecgSet(on){ECG.on=on;$('ecg').hidden=!on;$('becg').classList.toggle('on',on);$('hleg').hidden=on;if(on){ECG.t=0;ECG.ph=-1;ECG.hist=[];sel=null;$('sheet').hidden=true;ecgSize();}else{$('stepbox').hidden=true;}requestAnimationFrame(()=>requestAnimationFrame(ecgView));}
 let FOV0=null;
-function ecgView(){if(FOV0===null)FOV0=cam.fov;const W=innerWidth,H=innerHeight;$('hbar').classList.toggle('side',ECG.on&&W>=900);
-  if(!ECG.on||$('hbar').hidden){cam.fov=FOV0;cam.clearViewOffset();cam.aspect=W/H;cam.updateProjectionMatrix();return;}
-  const hb=$('hbar').getBoundingClientRect();let sx=0,sy=0;if(W>=900)sx=Math.max(0,(W-hb.left)/2);else sy=Math.max(0,(H-hb.top)/2-50);
-  const fH=H+2*sy;cam.fov=THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(FOV0/2))*fH/H));cam.setViewOffset(W+2*sx,fH,2*sx,2*sy,W,H);cam.updateProjectionMatrix();}
+let VOFF='';
+function ecgView(){if(FOV0===null)FOV0=cam.fov;const W=innerWidth,H=innerHeight,want=mode==='heart'&&!$('hbar').hidden&&(ECG.on||!$('stepbox').hidden);$('hbar').classList.toggle('side',want&&W>=900);
+  if(!want){if(VOFF!==''){VOFF='';cam.fov=FOV0;cam.clearViewOffset();cam.aspect=W/H;cam.updateProjectionMatrix();}return;}
+  const hb=$('hbar').getBoundingClientRect();let sx=0,sy=0,zm=1;if(W>=900)sx=Math.max(0,(W-hb.left)/2);else{const ob=$('orgs').hidden?120:$('orgs').getBoundingClientRect().bottom;sy=Math.max(0,H/2-(ob+hb.top)/2);zm=Math.min(1.7,Math.max(1,H*.62/Math.max(60,hb.top-ob)));}
+  const key=[W,H,Math.round(sx),Math.round(sy),zm.toFixed(2)].join();if(key===VOFF)return;VOFF=key;
+  const fH=H+2*sy;cam.fov=Math.min(110,THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(THREE.MathUtils.degToRad(FOV0/2))*fH/H*zm)));cam.setViewOffset(W+2*sx,fH,2*sx,2*sy,W,H);cam.updateProjectionMatrix();}
 function ecgSize(){const c=$('ecgc'),r=c.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);c.width=Math.max(10,r.width*d);c.height=Math.max(10,r.height*d);}
 function ecgTick(dt){
   const now=performance.now();
   if(now>=ECG.hold)ECG.t+=dt*ECG.sp;
   const t=ECG.t%.8,ph=ecgPhase(ECG.t);
-  if(ph!==ECG.ph){ECG.ph=ph;const s=PH[ph];['pha','phv','phd'].forEach((id,i)=>$(id).classList.toggle('on',i===ph));
-    if(ECG.stop){$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;requestAnimationFrame(ecgView);ECG.hold=now+Math.min(9000,Math.max(2500,700+s.x.length*42));}}
+  if(ph!==ECG.ph){ECG.ph=ph;ECG.mid=[.05,.25,.55][ph];const s=PH[ph];['pha','phv','phd'].forEach((id,i)=>$(id).classList.toggle('on',i===ph));
+    if(ECG.stop){$('stepbox').hidden=false;$('stt').textContent=s.t;$('stx').textContent=s.x;$('stw').textContent=s.w;requestAnimationFrame(ecgView);}}
+  // в режиме «По фазам» останавливаемся в середине фазы — на пике сокращения, пока читается текст
+  if(ECG.stop&&ECG.mid!=null&&t>=ECG.mid){const s=PH[ph];ECG.mid=null;ECG.hold=now+Math.min(9000,Math.max(2500,700+s.x.length*42));}
   ecgDraw();
   const pa=t<.1?Math.sin(t/.1*Math.PI):0,pv=t>=.1&&t<.4?Math.sin((t-.1)/.3*Math.PI):0;return {pa,pv};}
 function ecgDraw(){const c=$('ecgc'),x=c.getContext('2d'),W=c.width,H=c.height;if(!W)return;const LT=document.documentElement.dataset.theme==='light',d=W/((c.getBoundingClientRect().width)||W);
@@ -518,7 +600,7 @@ $('becg').onclick=()=>ecgSet(!ECG.on);
 $('esl').onclick=()=>{ECG.stop=true;ECG.sp=.3;$('esl').classList.add('on');$('ert').classList.remove('on');ECG.ph=-1;};
 $('ert').onclick=()=>{ECG.stop=false;ECG.sp=1;ECG.hold=0;$('ert').classList.add('on');$('esl').classList.remove('on');$('stepbox').hidden=true;};
 addEventListener('resize',()=>{if(ECG.on){ecgSize();}setTimeout(ecgView,50);});
-function loop(now){if(ECG.on&&!beat)ecgSet(false);const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+let _vt=0;function loop(now){if(ECG.on&&!beat&&!(mode==='heart'&&scn==='cycle'))ecgSet(false);if(now-_vt>250){_vt=now;ecgView();}const dt=Math.max(0,Math.min(.05,(now-last)/1000));if(mode==='heart'&&scn==='cycle'&&ECG.on){const k=ecgTick(dt);CYC.update(k,ECG.t%.8,dt);}last=now;
   if(fl){const k=Math.min(1,(now-fl.s)/700),e=1-Math.pow(1-k,3);ctl.target.lerpVectors(fl.t0,fl.t1,e);cam.position.lerpVectors(fl.p0,fl.p1,e);if(k>=1)fl=null;}
   if(shelf){const st=shelf;st.t+=dt*st.dir*(st.dir<0?1.8:1);shelfPose();if(st.dir<0&&st.t<=0){shelfReset();applyVis();}}
   if(beat&&ECG.on){const k=ecgTick(dt),pa=k.pa,pv=k.pv;
@@ -526,9 +608,9 @@ function loop(now){if(ECG.on&&!beat)ecgSet(false);const dt=Math.max(0,Math.min(.
   if(beat){const t=now/1000*1.2%1,pv=Math.exp(-Math.pow((t-.35)/.07,2)),pa=Math.exp(-Math.pow((t-.15)/.06,2));
     G.ventr.mesh.scale.setScalar(1-.07*pv);G.latr.mesh.scale.setScalar(1-.08*pa);G.ratr.mesh.scale.setScalar(1-.08*pa);flow(dt);} else if(!shelf){G.ventr.mesh.scale.setScalar(1);G.latr.mesh.scale.setScalar(1);G.ratr.mesh.scale.setScalar(1);}
   if(mode==='quiz'&&G[Q.k]){G[Q.k].mesh.material.emissive.set('#ff6a00');G[Q.k].mesh.material.emissiveIntensity=.35+.35*Math.sin(now/180);}
-  flowG.visible=mode==='heart'&&scn==='heart'&&flowOn&&!sel;if(mode==='heart'&&scn==='nephron')NEPH.update(dt);if(mode==='heart'&&scn==='spine')SPN.update(dt);if(mode==='heart'&&scn==='lungs')LNG.update(dt);if(mode==='heart'&&scn==='villus')VIL.update(dt);if(mode==='heart'&&scn==='eye')EYE.update(dt);if(mode==='heart'&&scn==='neuron')NEU.update(dt);ctl.update();if(shelf&&!iso&&!fl)shelfClamp();R.render(S,cam);shelfLabels();labels();requestAnimationFrame(loop);}
+  flowG.visible=mode==='heart'&&scn==='heart'&&flowOn&&!sel;if(mode==='heart'&&scn==='nephron')NEPH.update(dt);if(mode==='heart'&&scn==='spine')SPN.update(dt);if(mode==='heart'&&scn==='male')MAL.update(dt);if(mode==='heart'&&scn==='female')FEM.update(dt);if(mode==='heart'&&scn==='lungs')LNG.update(dt);if(mode==='heart'&&scn==='villus')VIL.update(dt);if(mode==='heart'&&scn==='eye')EYE.update(dt);if(mode==='heart'&&scn==='neuron')NEU.update(dt);ctl.update();if(shelf&&!iso&&!fl)shelfClamp();R.render(S,cam);shelfLabels();labels();requestAnimationFrame(loop);}
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight);});
-$('cnt').textContent=`${seen.size} / ${TOTAL} изучено`;chips();setMode(QS.get('scn')?'heart':(QS.get('m')||'atlas'));if(QS.get('scn')&&SC[QS.get('scn')])setScene(QS.get('scn'));if(QS.get('ecg')&&scn==='heart')setTimeout(()=>ecgSet(true),400);
+$('cnt').textContent=`${seen.size} / ${TOTAL} изучено`;chips();setMode(QS.get('scn')?'heart':(QS.get('m')||'atlas'));if(QS.get('scn')&&SC[QS.get('scn')])setScene(QS.get('scn'));if(QS.get('ecg')&&(scn==='heart'||scn==='cycle'))setTimeout(()=>ecgSet(true),400);
 document.querySelector('.back').onclick=()=>{if(EMB)try{parent.postMessage({hb:'anat-close'},'*');}catch(e){} else history.back();};if(EMB)try{parent.postMessage({hb:'anat-ready'},'*');}catch(e){}
 window.APP={get shelf(){return shelf},setScene,setCut,select,setMode,G,setView,cam,ctl,shelfStart,circ:c=>{circ=c;}};
 requestAnimationFrame(loop);

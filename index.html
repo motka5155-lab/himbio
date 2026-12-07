@@ -149,6 +149,8 @@ sub, sup { font-size: .72em; line-height: 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .tabs button { cursor: pointer; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font: 600 12.5px/1 var(--font-mono); color: var(--ink-2); }
 .tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 440px) { .tabs { gap: 6px; } .tabs button { padding: 7px 8px; font-size: 11px; } }
+#t-var[aria-pressed="false"] { border-color: var(--accent); color: var(--accent); }
 
 .view { margin-top: 18px; }
 
@@ -835,6 +837,39 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
 
 /* ── v3.0: проверь себя / ловушки ── */
 .k-h { margin: 4px 0 6px; }
+/* v4.26: вкладка «Вариант» */
+.v-top { max-width: 620px; margin: 0 0 12px; }
+.v-prog-b { display: grid; grid-template-columns: 40px 1fr 18px; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--ink); cursor: pointer; font: inherit; }
+.v-prog-b .v-ic { font-size: 24px; text-align: center; } .v-prog-b b { display: block; font-family: var(--font-display); font-size: 15px; } .v-prog-b small { color: var(--ink-2); font-size: 12.5px; } .v-prog-b em { font-style: normal; color: var(--accent); font-weight: 700; }
+.v-pre { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; max-width: 620px; }
+.v-cfg { display: grid; gap: 6px; max-width: 620px; }
+.v-row { display: grid; grid-template-columns: 38px 1fr auto; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.v-ln { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font: 700 14px/1 var(--font-mono); background: var(--surface-2); color: var(--ink); }
+.v-t b { display: block; font-size: 14px; } .v-t small { color: var(--ink-2); font-size: 12px; }
+.v-st { display: inline-flex; align-items: center; gap: 6px; } .v-st b { min-width: 18px; text-align: center; font: 700 15px/1 var(--font-mono); }
+.v-st button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); font: 700 18px/1 var(--font-body); cursor: pointer; }
+.v-note { font-size: 12.5px; color: var(--ink-2); max-width: 620px; margin: 8px 0 0; }
+.v-tm b { font-family: var(--font-mono); }
+.v-g, .v-cell.v-g, td.v-g { background: var(--ok-soft) !important; color: var(--ok) !important; }
+.v-y, .v-cell.v-y, td.v-y { background: #FFF3D6 !important; color: #8A5A00 !important; }
+.v-r, .v-cell.v-r, td.v-r { background: var(--bad-soft) !important; color: var(--bad) !important; }
+.v-none, .v-cell.v-none { background: var(--surface) !important; color: var(--ink-2) !important; }
+.v-na, .v-cell.v-na { background: var(--surface-2) !important; color: var(--edge) !important; opacity: .6; }
+.v-graph { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 0 6px; }
+.v-graph line { stroke: var(--line); stroke-width: 1; } .v-graph text { font: 10px var(--font-mono); fill: var(--ink-2); }
+.v-graph polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .v-graph circle { fill: var(--accent); }
+.v-graph .v-gv { fill: var(--ink); font-weight: 700; }
+.v-empty { color: var(--ink-2); font-size: 13.5px; }
+.v-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 12px; color: var(--ink-2); max-width: 620px; }
+.v-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 4px; border: 1px solid var(--line); margin-right: -6px; }
+.v-map { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 6px; max-width: 620px; }
+.v-cell { display: grid; place-items: center; gap: 2px; padding: 8px 2px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; font: inherit; }
+.v-cell b { font: 700 15px/1 var(--font-mono); } .v-cell small { font-size: 10.5px; } .v-cell:disabled { cursor: default; }
+.v-tw { overflow-x: auto; max-width: 100%; } .v-tab { border-collapse: separate; border-spacing: 3px; font-size: 12.5px; min-width: 100%; }
+.v-tab th { font: 600 11px/1.2 var(--font-mono); color: var(--ink-2); text-align: center; padding: 4px; } .v-tab th:first-child, .v-tab td:first-child { text-align: left; }
+.v-tab td { padding: 6px 7px; border-radius: 8px; background: var(--surface); text-align: center; font-family: var(--font-mono); white-space: nowrap; } .v-tab td:first-child { font-family: var(--font-body); white-space: normal; min-width: 150px; }
+.v-tab td.v-n { color: var(--edge); }
+@media (max-width: 380px) { .v-row { grid-template-columns: 32px 1fr auto; gap: 7px; } .v-ln { width: 30px; height: 30px; } .v-st button { width: 30px; height: 30px; } }
 .k-hero { display: grid; gap: 6px; max-width: 560px; padding: 16px; margin-bottom: 18px; border-radius: 18px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
 .k-hero b { font: 700 18px/1.25 var(--font-body); color: var(--ink); }
 .k-hero span { font-size: 14px; color: var(--ink-2); }
@@ -1552,7 +1587,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <header class="app-head">
     <div class="brand">
       <h1>Химбио без зубрёжки</h1>
-      <span class="ver" id="ver">v4.25</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
+      <span class="ver" id="ver">v4.26</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
     </div>
     <div class="subj" role="group" aria-label="Предмет">
       <button type="button" id="s-chem" aria-pressed="true">Химия</button>
@@ -1562,6 +1597,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       <button type="button" id="t-learn" aria-pressed="true">Изучать</button>
       <button type="button" id="t-quiz" aria-pressed="false">Проверь себя</button>
       <button type="button" id="t-traps" aria-pressed="false">Ловушки ЕГЭ</button>
+      <button type="button" id="t-var" aria-pressed="false">Вариант</button>
     </div>
   </header>
 
@@ -1615,6 +1651,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <section class="view" id="v-izomeriya" hidden></section>
   <section class="view" id="v-check" hidden></section>
   <section class="view" id="v-raschet" hidden></section>
+  <section class="view" id="v-var" hidden></section>
   <section class="view" id="v-ovr" hidden></section>
   <section class="view" id="v-nauka" hidden></section>
   <section class="view" id="v-kl-teor" hidden></section>
@@ -1631,7 +1668,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="foot">
-    <p>Версия 4.25. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
+    <p>Версия 4.26. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
   </footer>
 </div>
 
@@ -1674,8 +1711,8 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       {"group": "2 · Клетка как биологическая система", "id": "kl-bios", "title": "Биосинтез белка", "desc": "Новое: транскрипция, код, трансляция и задачи «сколько нуклеотидов». ДНК, РНК и белок в 3D.", "st": "3D · 15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
       {"group": "2 · Клетка как биологическая система", "id": "kl-del", "title": "Митоз и мейоз", "desc": "Новое: деление клетки в 3D — хромосомы, веретено, кроссинговер. И задания на наборы n и c, как в линии 27.", "st": "3D-лаборатория · 10 заданий", "ready": true, "rel": "2026-11-14"},
       {"group": "2 · Клетка как биологическая система", "id": "kl-vir", "title": "Вирусы", "desc": "Новое 3D в движении: бактериофаг садится на бактерию, впрыскивает ДНК, собирает копии и разрывает клетку.", "st": "новое 3D · 15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
-      {"group": "3 · Организм как биологическая система", "id": "org-razm", "title": "Размножение и гаметогенез", "desc": "Новое: бесполое и половое размножение, сперматогенез и овогенез — где митоз, где мейоз. Мейоз в 3D.", "st": "3D · 15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
-      {"group": "3 · Организм как биологическая система", "id": "org-ontog", "title": "Оплодотворение и онтогенез", "desc": "Новое: дробление, бластула, гаструла, что из какого листка, типы развития насекомых.", "st": "15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
+      {"group": "3 · Организм как биологическая система", "id": "org-razm", "title": "Размножение и гаметогенез", "desc": "Новое 3D: сперматогенез и овогенез по зонам с хромосомами, мужская и женская половые системы в разрезе. Партеногенез, наборы 2n4c → nc.", "st": "новое 3D · 22 задания ЕГЭ", "ready": true, "rel": "2026-12-07"},
+      {"group": "3 · Организм как биологическая система", "id": "org-ontog", "title": "Оплодотворение и онтогенез", "desc": "Новое 3D: путь яйцеклетки — овуляция, оплодотворение в трубе, дробление, имплантация. Бластула, гаструла, зародышевые листки.", "st": "новое 3D · 15 заданий ЕГЭ", "ready": true, "rel": "2026-12-07"},
       {"group": "3 · Организм как биологическая система", "id": "genetika", "title": "Генетика: задачи на скрещивание", "desc": "Новое: законы Менделя, расщепления, дальтонизм и гемофилия, группы крови — задачи с разбором.", "st": "16 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
       {"group": "3 · Организм как биологическая система", "id": "org-izm", "title": "Изменчивость и мутации", "desc": "Новое: модификации, комбинации, мутации — что наследуется. Синдром Дауна и полиплоидия.", "st": "15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
       {"group": "3 · Организм как биологическая система", "id": "org-sel", "title": "Селекция и биотехнология", "desc": "Новое: отбор, гетерозис, полиплоидия, генная и клеточная инженерия.", "st": "15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
@@ -1687,7 +1724,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       {"group": "5 · Организм человека", "id": "anat", "lab": "anat", "title": "Анатомия 3D: тело человека", "desc": "Новое: 15 органов в разрезе. Разбери тело по полочкам, запусти сердце, нефрон и рефлекс — всё, что спрашивают в ЕГЭ.", "st": "3D · 263 структуры", "ready": true, "rel": "2026-11-22"},
       {"group": "5 · Организм человека", "id": "ch-tkani", "title": "Ткани и органы человека", "desc": "Новое: четыре типа тканей, кожа и кости — кожа, кость, мышца и нейрон в 3D. Задания в форматах ЕГЭ.", "st": "4 сцены 3D · 20 заданий ЕГЭ", "ready": true, "rel": "2026-12-05"},
       {"group": "5 · Организм человека", "id": "ch-reg", "title": "Нервная и эндокринная регуляция", "desc": "Новое: рефлекторная дуга, отделы мозга, вегетативная система и гормоны. Мозг и спинной мозг в 3D.", "st": "3 сцены 3D · 21 задание ЕГЭ", "ready": true, "rel": "2026-12-05"},
-      {"group": "5 · Организм человека", "id": "ch-krov", "title": "Кровь и кровообращение", "desc": "Новое: клетки крови, свёртывание, иммунитет, сердце и два круга. Сердце бьётся в 3D.", "st": "сердце в 3D · 23 задания ЕГЭ", "ready": true, "rel": "2026-12-05"},
+      {"group": "5 · Организм человека", "id": "ch-krov", "title": "Кровь и кровообращение", "desc": "Новое: сердце бьётся в такт ЭКГ — фазы 0,1 / 0,3 / 0,4 с и задачи на расчёт. Клетки крови, свёртывание, иммунитет, два круга.", "st": "ЭКГ в 3D · 30 заданий ЕГЭ", "ready": true, "rel": "2026-12-07"},
       {"group": "5 · Организм человека", "id": "ch-obmen", "title": "Дыхание, пищеварение, выделение", "desc": "Новое: путь воздуха, пищи и мочи. Лёгкие, желудок, ворсинка и нефрон в 3D.", "st": "5 сцен 3D · 22 задания ЕГЭ", "ready": true, "rel": "2026-12-05"},
       {"group": "5 · Организм человека", "id": "ch-analiz", "title": "Анализаторы", "desc": "Новое: зрение, слух и равновесие — оболочки глаза, отделы уха, близорукость и дальнозоркость. Глаз в 3D.", "st": "глаз в 3D · 20 заданий ЕГЭ", "ready": true, "rel": "2026-12-05"},
       {"group": "6 · Эволюция живой природы", "id": "ev-uch", "title": "Эволюционное учение", "desc": "Новое: Дарвин и СТЭ, формы отбора, видообразование, ароморфоз и идиоадаптация.", "st": "15 заданий ЕГЭ", "ready": true, "rel": "2026-12-06"},
@@ -2154,13 +2191,14 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   /* ════════ ПРИЛОЖЕНИЕ: ПРЕДМЕТ · ВКЛАДКА · МОДУЛЬ ════════ */
   const state = { subject: "chem", tab: "learn", module: null };
   const vList = document.getElementById("v-list"), vTraps = document.getElementById("v-traps");
-  const btn = { chem: s("s-chem"), bio: s("s-bio"), learn: s("t-learn"), quiz: s("t-quiz"), traps: s("t-traps") };
+  const btn = { chem: s("s-chem"), bio: s("s-bio"), learn: s("t-learn"), quiz: s("t-quiz"), traps: s("t-traps"), var: s("t-var") };
   function s(id) { return document.getElementById(id); }
   btn.chem.addEventListener("click", () => go({ subject: "chem", module: null }));
   btn.bio.addEventListener("click", () => go({ subject: "bio", module: null }));
   btn.learn.addEventListener("click", () => go({ tab: "learn", module: null }));
   btn.quiz.addEventListener("click", () => go({ tab: "quiz", module: null }));
   btn.traps.addEventListener("click", () => go({ tab: "traps", module: null }));
+  btn.var.addEventListener("click", () => { VR.view = "home"; go({ tab: "var", module: null }); });
   document.getElementById("back").addEventListener("click", () => go({ tab: "learn", module: null }));
 
   function scrollToTopOf(el) {
@@ -2172,7 +2210,9 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     const prev = { ...state };
     Object.assign(state, patch);
     ["chem", "bio"].forEach(k => btn[k].setAttribute("aria-pressed", state.subject === k));
-    ["learn", "quiz", "traps"].forEach(k => btn[k].setAttribute("aria-pressed", state.tab === k));
+    ["learn", "quiz", "traps", "var"].forEach(k => btn[k].setAttribute("aria-pressed", state.tab === k));
+    const showV = state.tab === "var";
+    vVar.hidden = !showV; if (!showV) clearInterval(VR.tick);
 
     const chemQuiz = state.subject === "chem" && state.tab === "quiz" && state.module === "mapquiz";
     const showK = state.subject === "chem" && state.tab === "quiz" && state.module !== "mapquiz";
@@ -2221,7 +2261,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     vOG.hidden = !showOG;
     vCH.hidden = !showCH;
     if (!showOG) cancelAnimationFrame(OGL.raf);
-    vList.hidden = showMap || showZ || showC || showL || showG || showE || showH || showI || showK || showR || showOV || showN || showKT || showDL || showVD || showBK || showFM || showUL || showNK || showOG || showCH || state.tab === "traps";
+    vList.hidden = showV || showMap || showZ || showC || showL || showG || showE || showH || showI || showK || showR || showOV || showN || showKT || showDL || showVD || showBK || showFM || showUL || showNK || showOG || showCH || state.tab === "traps";
     vTraps.hidden = state.tab !== "traps";
 
     if (showMap) {
@@ -2249,6 +2289,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       else if (showE) eRender();
       else if (showH) hRender();
       else if (showI) iRender();
+      else if (showV) vRender();
       else if (showK) kRender();
       else if (showR) rRender();
       else if (showOV) ovRender();
@@ -2284,7 +2325,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     ld.innerHTML = '<div class="l3d-load-in"><div class="spin"></div><b>Загружаю 3D-клетку…</b><span>В первый раз — пара секунд</span></div>';
     document.body.appendChild(ld);
     try {
-      const m = await import("./lab3d.js?v=4250");
+      const m = await import("./lab3d.js?v=4260");
       await m.open({ how, topic: topic || "cell", view, onClose: () => { l3dBusy = false; } });
       ld.remove();
     } catch (e) {
@@ -2317,7 +2358,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   function hbOpenAnat(how, scn) {
     if (anOv) return; hbDay();
     anOv = document.createElement("div"); anOv.className = "anat-ov";
-    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>Загружаю тело человека…</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="anat/index.html?embed=1&v=4251' + (scn ? "&scn=" + scn : "") + '"></iframe>';
+    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>Загружаю тело человека…</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="anat/index.html?embed=1&v=4261' + (scn ? "&scn=" + scn : "") + '"></iframe>';
     document.body.appendChild(anOv); document.body.style.overflow = "hidden";
     try { if (window.hbPE) window.hbPE("anat", how); } catch (e) {}
   }
@@ -2327,6 +2368,12 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     if (d.hb === "anat-ready") { const ld = anOv && anOv.querySelector(".l3d-load"); if (ld) ld.remove(); }
     else if (d.hb === "anat-close") hbCloseAnat();
     else if (d.hb === "anat-seen" && d.k) hbExplore("anat:" + d.k, "anat");
+    else if (d.hb === "anat-right") { try { hbRight("anatq", null, "anatq:" + d.k + ":" + Date.now()); } catch (er) {} }
+    else if (d.hb === "anat-quiz") {   /* v4.26: «Угадай» — отправляем очки боту, таблицу лидеров недели возвращаем в анатомию */
+      const fr = anOv && anOv.querySelector("iframe"), back = (m) => { try { fr && fr.contentWindow.postMessage(m, "*"); } catch (er) {} };
+      if (!window.hbAq) { back({ hb: "aq-top", ok: false, reason: "offline" }); return; }
+      window.hbAq(+d.s || 0).then((r) => back(Object.assign({ hb: "aq-top" }, r || { ok: false }))).catch(() => back({ hb: "aq-top", ok: false }));
+    }
   });
   window.hbOpenAnat = hbOpenAnat;
   const l3dCard = (topic, title, sub) => `<button type="button" class="l3d-cta" data-l3d="${topic}"><span class="l3d-cta-art" aria-hidden="true"></span><span class="l3d-cta-txt"><i>Новое</i><b>${title}</b><small>${sub}</small></span><span class="l3d-cta-go">Открыть</span></button>`;
@@ -3675,7 +3722,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     "ch-krov": {
       t: "Кровь и кровообращение", short: "Кровь",
       intro: "Клетки крови, свёртывание, иммунитет, сердце и два круга. Запусти сердце в 3D — потом 10 заданий ЕГЭ.",
-      a3d: [["heart", "Сердце: камеры, клапаны, круги"], ["heart&ecg=1", "ЭКГ и сердечный цикл"]],
+      a3d: [["cycle&ecg=1", "Сердечный цикл в разрезе + ЭКГ"], ["heart", "Сердце: камеры, клапаны, круги"], ["heart&ecg=1", "ЭКГ на 3D-сердце"]],
       rules: [
         ["Эритроциты", "Двояковогнутые, без ядра, с гемоглобином — переносят O₂ и CO₂. Образуются в красном костном мозге, живут около 120 дней."],
         ["Лейкоциты и тромбоциты", "Лейкоциты — с ядром: фагоцитоз (Мечников), антитела (лимфоциты). Тромбоциты — безъядерные пластинки, свёртывание."],
@@ -4388,14 +4435,16 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
 
     "org-razm": {
       t: "Размножение и гаметогенез", short: "Размножение",
-      intro: "Бесполое и половое размножение, сперматогенез и овогенез — где митоз, где мейоз, сколько хромосом. Мейоз в 3D — и 10 заданий ЕГЭ.",
-      a3d: [["lab:del:mei", "Мейоз"], ["lab:del:mit", "Митоз"]],
+      intro: "Бесполое и половое размножение, сперматогенез и овогенез, партеногенез, половые системы человека. Новое 3D: гаметогенез по зонам и путь яйцеклетки от овуляции до имплантации — и 10 заданий ЕГЭ.",
+      a3d: [["lab:gamet:sperm", "Сперматогенез по зонам"], ["lab:gamet:ovo", "Овогенез по зонам"], ["male", "Мужская половая система"], ["female", "Женская: овуляция и оплодотворение"], ["lab:del:mei", "Мейоз"]],
       rules: [
         ["Бесполое", "Один родитель, потомки — копии (на основе митоза): деление надвое, почкование (гидра, дрожжи), спорообразование, вегетативное (части растений), фрагментация."],
         ["Половое", "Слияние гамет — оплодотворение. Потомки генетически разнообразны. Гаметы гаплоидны (n), зигота — диплоидна (2n)."],
         ["Гаметогенез — 3 зоны", "Размножения (митоз, 2n) → роста (2n, накопление веществ) → созревания (мейоз: 2n → n)."],
         ["Сперматогенез", "Из одной клетки после мейоза — 4 одинаковых сперматозоида. Идёт в семенниках постоянно с полового созревания."],
         ["Овогенез", "Из одной клетки — 1 крупная яйцеклетка и 3 направительных (полярных) тельца. Идёт в яичниках."],
+        ["Партеногенез", "Развитие зародыша из неоплодотворённой яйцеклетки — форма полового размножения. Тли, дафнии, пчёлы (трутни гаплоидны, n), некоторые ящерицы."],
+        ["Половые системы", "Мужская: семенники (сперматозоиды и тестостерон) → придаток → семявыносящий проток → семенные пузырьки и простата → мочеиспускательный канал. Женская: яичники (яйцеклетки, эстрогены) → маточные трубы (оплодотворение) → матка (имплантация на ~7-е сутки)."],
         ["Хромосомы человека", "Соматические клетки — 46 (2n), гаметы — 23 (n). Мейоз уменьшает набор вдвое, оплодотворение восстанавливает."],
       ],
       traps: [
@@ -4406,6 +4455,12 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
         ["Гаметы — n, зигота — 2n", "У человека 23 и 46."],
       ],
       one: [
+        ["Как называют развитие зародыша из неоплодотворённой яйцеклетки?", "Партеногенез", "Почкование", "Конъюгация", "Спорообразование", "Так из неоплодотворённых яиц пчёл развиваются трутни (n)."],
+        ["Какой набор хромосом у трутня медоносной пчелы?", "n", "2n", "3n", "4n", "Трутни развиваются партеногенетически из неоплодотворённых яиц."],
+        ["Где у человека происходит оплодотворение?", "В маточной трубе", "В матке", "В яичнике", "Во влагалище", "Зигота затем дробится, двигаясь к матке, и на ~7-е сутки имплантируется."],
+        ["Где у мужчин образуются сперматозоиды?", "В извитых канальцах семенника", "В придатке семенника", "В предстательной железе", "В семенных пузырьках", "В придатке они только дозревают и становятся подвижными."],
+        ["Какой набор хромосом и ДНК у сперматоцита I порядка?", "2n4c", "2n2c", "n2c", "nc", "В зоне роста ДНК удваивается перед мейозом."],
+        ["Какой набор у сперматид?", "nc", "n2c", "2n4c", "2n2c", "После мейоза II — гаплоидный набор однохроматидных хромосом."],
         ["Сколько хромосом в сперматозоиде человека?", "23", "46", "92", "22", "Гаметы гаплоидны."],
         ["Какое деление идёт в зоне созревания гаметогенеза?", "Мейоз", "Митоз", "Амитоз", "Почкование", "Мейоз уменьшает набор хромосом вдвое."],
         ["Сколько яйцеклеток образуется из одной клетки в овогенезе?", "1", "2", "4", "8", "Плюс 3 направительных тельца."],
@@ -4417,6 +4472,13 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
         ["В какой зоне гаметогенеза клетки накапливают питательные вещества?", "Роста", "Размножения", "Созревания", "Формирования", "Особенно в овогенезе — будущий желток."],
       ],
       three: [
+        ["Какие процессы происходят в женском организме?", [
+          ["Овуляция — выход яйцеклетки из яичника", true, "Из зрелого (граафова) пузырька."],
+          ["Оплодотворение в маточной трубе", true, "Да."],
+          ["Имплантация зародыша в эндометрий", true, "На ~7-е сутки."],
+          ["Оплодотворение в матке", false, "В маточной трубе."],
+          ["Образование 4 яйцеклеток из одной клетки", false, "1 яйцеклетка и 3 направительных тельца."],
+          ["Созревание яйцеклеток в матке", false, "В яичниках."]]],
         ["Какие способы размножения относят к бесполым?", [
           ["Почкование", true, "Гидра, дрожжи."],
           ["Спорообразование", true, "Грибы, мхи, папоротники."],
@@ -4447,7 +4509,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     "org-ontog": {
       t: "Оплодотворение и онтогенез", short: "Онтогенез",
       intro: "От зиготы до взрослого: дробление, бластула, гаструла, зародышевые листки — что из чего развивается. Митоз дробления в 3D — и 10 заданий ЕГЭ.",
-      a3d: [["lab:del:mit", "Митоз — так делятся бластомеры"]],
+      a3d: [["female", "Оплодотворение, дробление, имплантация"], ["lab:del:mit", "Митоз — так делятся бластомеры"]],
       rules: [
         ["Онтогенез", "Индивидуальное развитие от зиготы до смерти: эмбриональный период (до рождения/выхода из яйца) и постэмбриональный."],
         ["Дробление", "Зигота делится митозом без роста клеток — бластомеры мельчают. Образуется бластула — шар с полостью (бластоцель)."],
@@ -5224,16 +5286,16 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     CHR.run = null;
     const best = chs[id] && chs[id].best;
     vCH.innerHTML = `
-      <div class="z-head"><button type="button" class="back" data-ch="back">← к модулям</button><h2 class="mod-title">${d.t}</h2></div>
+      <div class="z-head"><button type="button" class="back" data-ch="back">${id === "var-bio" ? "← Вариант" : "← к модулям"}</button><h2 class="mod-title">${d.t}</h2></div>
       <p class="intro">${d.intro}</p>
       <div class="ch-3d">${d.a3d.map(([s, l]) => `<button type="button" class="ch-3d-b" data-ch3="${s}"><span class="ch-3d-i" aria-hidden="true">3D</span><span>${l}</span><em>→</em></button>`).join("")}</div>
       <div class="l-start">${best != null ? `<p class="cd-total">Лучший результат: <b>${best}</b> из 10</p>` : ""}<button type="button" class="btn primary" data-ch="go">Начать: 10 заданий ЕГЭ</button>
         <p class="ch-fmt">Один ответ · три верных · соответствие · последовательность</p></div>
-      <h3 class="cd-h">Шпаргалка</h3>
-      <div class="l-rules">${d.rules.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>
-      <h3 class="cd-h">Ловушки ЕГЭ</h3>
-      <div class="l-rules ch-traps">${d.traps.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>`;
-    vCH.querySelector('[data-ch="back"]').addEventListener("click", () => go({ tab: "learn", module: null }));
+      ${d.rules.length ? `<h3 class="cd-h">Шпаргалка</h3>
+      <div class="l-rules">${d.rules.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>` : ""}
+      ${d.traps.length ? `<h3 class="cd-h">Ловушки ЕГЭ</h3>
+      <div class="l-rules ch-traps">${d.traps.map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("")}</div>` : ""}`;
+    vCH.querySelector('[data-ch="back"]').addEventListener("click", () => go(id === "var-bio" ? { tab: "var", module: null } : { tab: "learn", module: null }));
     vCH.querySelector('[data-ch="go"]').addEventListener("click", () => { CHR.run = { id, qs: chNew(id), k: 0, ok: 0 }; hbGoal("start", { module: id }); chRun(); zScroll(vCH); });
     vCH.querySelectorAll("[data-ch3]").forEach(b => b.addEventListener("click", () => { const v = b.dataset.ch3; if (v.startsWith("lab:")) { const [, tp, vw] = v.split(":"); hbOpen3D("topic", tp, vw); } else hbOpenAnat("topic", v); }));
   }
@@ -7166,7 +7228,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       <span class="chl-pin-img"><img src="img/anat.jpg?v=1" alt="Тело человека в 3D: скелет и органы" decoding="async"><span class="chl-pin-tag">📌 3D-анатомия · биология</span><span class="chl-pin-new">новое</span></span>
       <span class="chl-pin-in"><span><b>Тело человека в 3D</b><small>Органы в разрезе, сердце бьётся, нефрон делает мочу — с ловушками ЕГЭ на каждой детали</small>${anProg ? `<em>${anProg}</em>` : ""}</span><span class="chl-pin-go">Открыть →</span></span>
     </button>`;
-    const mvPin = state.subject !== "bio" ? "" : `<div class="mv-pin"><p><span class="ch-3d-i" aria-hidden="true">3D</span><b>Новое 3D в движении</b><small>клетка за работой</small></p><div class="ch-3d"><button type="button" class="ch-3d-b" data-mv="transport"><span>Транспорт через мембрану</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="osmos"><span>Осмос и плазмолиз</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="virus"><span>Бактериофаг атакует бактерию</span><em>→</em></button></div></div>`;
+    const mvPin = state.subject !== "bio" ? "" : `<div class="mv-pin"><p><span class="ch-3d-i" aria-hidden="true">3D</span><b>Новое 3D в движении</b><small>клетка за работой</small></p><div class="ch-3d"><button type="button" class="ch-3d-b" data-mv="transport"><span>Транспорт через мембрану</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="osmos"><span>Осмос и плазмолиз</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="virus"><span>Бактериофаг атакует бактерию</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="gamet"><span>Сперматогенез и овогенез</span><em>→</em></button></div></div>`;
     vList.innerHTML = hbSkCard() + planCard() + chlPin + anPin + mvPin + v3 + `<p class="intro">${intro}</p>` + groups.map(g => `
       <div class="group">
         <h2>${g}</h2>
@@ -8774,6 +8836,184 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     if (w) w.addEventListener("click", () => { KR.run = null; go({ tab: "learn", module: weak.t }); });
   }
 
+
+  /* ════════ v4.26: вкладка «Вариант» — конструктор варианта, пробник на время и «Мой прогресс» (химия) ════════
+     Задания берём из генераторов модулей (каждый раз новые). Линия ЕГЭ → генератор. История попыток — hb.var.v1. */
+  const vVar = document.getElementById("v-var");
+  const VL = [
+    { n: 11, t: "Изомерия и номенклатура", g: () => kIso(), kind: "k", mod: "izomeriya" },
+    { n: 13, t: "Свойства углеводородов", g: () => kHc(), kind: "k", mod: "uglevodorody" },
+    { n: 20, t: "Электролиз", g: () => kElektroliz(), kind: "k", mod: "elektroliz" },
+    { n: 21, t: "Среда растворов, гидролиз", g: () => kGidroliz(), kind: "k", mod: "gidroliz" },
+    { n: 22, t: "Химическое равновесие", g: () => kLechat(), kind: "k", mod: "lechat" },
+    { n: 26, t: "Растворы: расчёт", g: () => RGEN[26](), kind: "r", mod: "raschet" },
+    { n: 27, t: "Термохимия: расчёт", g: () => RGEN[27](), kind: "r", mod: "raschet" },
+    { n: 28, t: "Расчёт по уравнению", g: () => RGEN[28](), kind: "r", mod: "raschet" },
+  ];
+  const VLn = Object.fromEntries(VL.map((l) => [l.n, l]));
+  const VS_KEY = "hb.var.v1";
+  let VS = { cfg: {}, hist: [] };
+  try { VS = Object.assign(VS, JSON.parse(localStorage.getItem(VS_KEY) || "{}") || {}); } catch (e) {}
+  if (!VS.cfg || !Object.keys(VS.cfg).length) VS.cfg = Object.fromEntries(VL.map((l) => [l.n, 2]));
+  const vSave = () => { try { localStorage.setItem(VS_KEY, JSON.stringify({ cfg: VS.cfg, hist: VS.hist.slice(-60) })); } catch (e) {} };
+  const VR = { run: null, view: "home", tick: 0 };
+  const vFmtT = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  // точность по линии: последние 3 попытки, где линия была
+  function vAcc(n) {
+    let ok = 0, all = 0, c = 0;
+    for (let i = VS.hist.length - 1; i >= 0 && c < 3; i--) { const p = VS.hist[i].per && VS.hist[i].per[n]; if (p) { ok += p[0]; all += p[1]; c++; } }
+    return all ? ok / all : null;
+  }
+  const vCol = (a) => a == null ? "none" : a >= 0.8 ? "g" : a >= 0.5 ? "y" : "r";
+  function vWeak() { return VL.filter((l) => { const a = vAcc(l.n); return a == null || a < 0.7; }).map((l) => l.n); }
+  function vStart(cfg, title) {
+    const qs = [];
+    for (const l of VL) for (let i = 0; i < (cfg[l.n] || 0); i++) { const q = l.g(); qs.push({ line: l.n, kind: l.kind, q }); }
+    if (!qs.length) return;
+    VR.run = { qs, k: 0, ok: 0, t0: Date.now(), title: title || "Мой вариант", per: {} };
+    vRender(); zScroll(vVar);
+  }
+  function vRender() {
+    clearInterval(VR.tick);
+    if (state.subject === "bio") return vBio();
+    if (VR.run) return VR.run.k >= VR.run.qs.length ? vEnd() : vRun();
+    if (VR.view === "prog") return vProg();
+    const total = VL.reduce((s, l) => s + (VS.cfg[l.n] || 0), 0), last = VS.hist[VS.hist.length - 1];
+    vVar.innerHTML = `
+      <h2 class="mod-title k-h">Вариант ЕГЭ</h2>
+      <p class="intro">Собери свой вариант: сколько заданий из какой линии. Секундомер идёт вверх — в конце увидишь результат по линиям, а в «Моём прогрессе» — как он меняется от варианта к варианту.</p>
+      <div class="v-top">
+        <button type="button" class="v-prog-b" data-v="prog"><span class="v-ic">📈</span><span><b>Мой прогресс</b><small>${VS.hist.length ? `вариантов: ${VS.hist.length} · последний ${Math.round(100 * last.ok / last.n)}%` : "график, карта линий и ошибки"}</small></span><em>→</em></button>
+      </div>
+      <div class="v-pre">
+        <button type="button" class="h-chip" data-vp="full">Пробник · по 2</button>
+        <button type="button" class="h-chip" data-vp="fast">Быстрый · по 1</button>
+        <button type="button" class="h-chip" data-vp="weak">Мои слабые линии</button>
+        <button type="button" class="h-chip" data-vp="zero">Очистить</button>
+      </div>
+      <div class="v-cfg">${VL.map((l) => { const a = vAcc(l.n); return `<div class="v-row"><span class="v-ln v-${vCol(a)}">${l.n}</span><span class="v-t"><b>${l.t}</b><small>${a == null ? "ещё не решал" : Math.round(a * 100) + "% верно"}</small></span>
+        <span class="v-st"><button type="button" data-vm="${l.n}" aria-label="меньше">−</button><b>${VS.cfg[l.n] || 0}</b><button type="button" data-vpl="${l.n}" aria-label="больше">+</button></span></div>`; }).join("")}</div>
+      <div class="l-start"><button type="button" class="btn primary" data-v="go"${total ? "" : " disabled"}>Начать: ${total} ${plTasks(total)} ⏱</button>
+        <p class="v-note">Сейчас в конструкторе ${VL.length} линий первой части и расчёты 26–28 — задания в них каждый раз новые. Остальные линии добавляем по мере разметки заданий.</p></div>`;
+    vVar.querySelector('[data-v="prog"]').addEventListener("click", () => { VR.view = "prog"; vRender(); zScroll(vVar); });
+    vVar.querySelectorAll("[data-vm]").forEach((b) => b.addEventListener("click", () => { const n = b.dataset.vm; VS.cfg[n] = Math.max(0, (VS.cfg[n] || 0) - 1); vSave(); vRender(); }));
+    vVar.querySelectorAll("[data-vpl]").forEach((b) => b.addEventListener("click", () => { const n = b.dataset.vpl; VS.cfg[n] = Math.min(6, (VS.cfg[n] || 0) + 1); vSave(); vRender(); }));
+    vVar.querySelectorAll("[data-vp]").forEach((b) => b.addEventListener("click", () => {
+      const p = b.dataset.vp, w = vWeak();
+      VS.cfg = Object.fromEntries(VL.map((l) => [l.n, p === "full" ? 2 : p === "fast" ? 1 : p === "weak" ? (w.includes(l.n) ? 3 : 0) : 0]));
+      if (p === "weak" && !w.length) VS.cfg = Object.fromEntries(VL.map((l) => [l.n, 1]));
+      vSave(); vRender();
+    }));
+    vVar.querySelector('[data-v="go"]').addEventListener("click", () => vStart(VS.cfg, "Мой вариант"));
+  }
+  /* биология: сборный вариант из банков тем (форматы ЕГЭ: один ответ, три верных, соответствие, последовательность) */
+  const VB = [["Клетка", ["kl-endo", "kl-mem", "kl-osm", "kl-sekr", "kl-energ", "kl-foto", "kl-bios", "kl-vir"]], ["Организм", ["org-razm", "org-ontog", "genetika", "org-izm", "org-sel"]],
+    ["Многообразие", ["mn-bakt", "mn-grib", "mn-rast", "cikly", "mn-zhiv"]], ["Человек", ["ch-tkani", "ch-reg", "ch-krov", "ch-obmen", "ch-analiz"]], ["Эволюция", ["ev-uch", "ev-chel"]], ["Экосистемы", ["eko-sist", "eko-bio"]]];
+  let VBsel; try { VBsel = new Set(JSON.parse(localStorage.getItem("hb.varb.v1") || "null") || VB.map((x) => x[0])); } catch (e) { VBsel = new Set(VB.map((x) => x[0])); }
+  function vBio() {
+    const CHx = window.HB_CH || {}, ids = VB.filter(([n]) => VBsel.has(n)).flatMap(([, l]) => l).filter((id) => CHx[id]);
+    const nTasks = ids.reduce((a, id) => { const d = CHx[id]; return a + d.one.length + d.three.length + d.match.length + d.seq.length; }, 0);
+    vVar.innerHTML = `<h2 class="mod-title k-h">Вариант по биологии</h2>
+      <p class="intro">Сборный вариант из выбранных разделов: 10 заданий в форматах ЕГЭ — один ответ, «три верных из шести», соответствие и последовательность. Каждый раз новые.</p>
+      <div class="v-pre">${VB.map(([n]) => `<button type="button" class="h-chip${VBsel.has(n) ? " on" : ""}" data-vb="${n}">${n}</button>`).join("")}</div>
+      <div class="l-start"><button type="button" class="btn primary" data-v="bgo"${ids.length ? "" : " disabled"}>Собрать вариант: 10 заданий</button>
+        <p class="v-note">В банке выбранных разделов — ${nTasks} заданий из ${ids.length} тем. Вариант по линиям 1–28 с «Моим прогрессом» сейчас есть по химии — переключись на «Химию».</p></div>`;
+    vVar.querySelectorAll("[data-vb]").forEach((b) => b.addEventListener("click", () => { const n = b.dataset.vb; VBsel.has(n) ? VBsel.delete(n) : VBsel.add(n); try { localStorage.setItem("hb.varb.v1", JSON.stringify([...VBsel])); } catch (e) {} vBio(); }));
+    vVar.querySelector('[data-v="bgo"]').addEventListener("click", () => {
+      const m = { t: "Сборный вариант по биологии", short: "Вариант", intro: "Задания из разделов: " + [...VBsel].join(", ") + ". Ошибся — смотри разбор, а слабую тему открой во вкладке «Изучать».", a3d: [], rules: [], traps: [], one: [], three: [], match: [], seq: [] };
+      for (const id of ids) { const d = CHx[id]; ["one", "three", "match", "seq"].forEach((k) => m[k].push(...d[k])); }
+      CHx["var-bio"] = m; go({ subject: "bio", tab: "learn", module: "var-bio" });
+    });
+  }
+  function plTasks(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "задание" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "задания" : "заданий"; }
+  function vRun() {
+    const r = VR.run, it = r.qs[r.k], q = it.q, L = VLn[it.line];
+    const head = `<div class="z-head"><button type="button" class="back" data-v="quit">← Вариант</button></div>
+      <div class="cd-top"><span class="num">Задание ${r.k + 1} из ${r.qs.length} · линия ${it.line}</span><span class="score v-tm">⏱ <b id="v-tm">${vFmtT((Date.now() - r.t0) / 1000)}</b></span></div>
+      ${cBar(r.k, r.qs.length)}<span class="k-topic">${L.t}</span>`;
+    if (it.kind === "k") {
+      const done = it.pick != null, good = done && q.opts[it.pick].ok, right = done ? q.opts.find((o) => o.ok).h : "";
+      vVar.innerHTML = head + `${q.card(done)}<p class="l-ask">${q.ask}</p>
+        <div class="z-opts s-opts${q.nums ? " i-nums" : ""}${q.wide ? " h-opts" : ""}">${q.opts.map((o, j) => `<button type="button" class="z-opt${done ? (o.ok ? " good" : j === it.pick ? " bad" : " fade") : ""}" data-vo="${j}"${done ? " disabled" : ""}><span class="ft"><b>${o.h}</b></span></button>`).join("")}</div>
+        ${done ? `<div class="z-ex"><p class="fb ${good ? "good" : "wrong"}">${good ? "Верно!" : q.wide ? "Неверно." : `Неверно. Правильно: ${right.replace(/<small>.*<\/small>/, "").trim()}.`} ${q.ex}</p><div class="actions"><button type="button" class="btn primary" data-v="next">${r.k + 1 < r.qs.length ? "Дальше" : "Итог"}</button></div></div>` : ""}`;
+      vVar.querySelectorAll("[data-vo]").forEach((b) => b.addEventListener("click", () => {
+        if (it.pick != null) return; it.pick = +b.dataset.vo; vMark(it, q.opts[it.pick].ok); vRun(); zScroll(vVar.querySelector(".z-ex"), 160);
+      }));
+    } else {
+      const T = q, done = T.done, good = done && T.good;
+      vVar.innerHTML = head + `<div class="l-card rc-card">${T.eq ? `<p class="rc-eq">${chem(T.eq)}</p>` : ""}<p class="rc-q">${T.q}</p>
+          ${T.n === 26 ? rBeakers(T.vis, done) : T.n === 27 ? rHeat(T.vis, done) : ""}<p class="rc-prec">Ответ запишите ${PREC[T.p]}${T.unit === "%" ? " (в процентах)" : ""}.</p></div>
+        ${done ? "" : `<div class="rc-in"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Ответ" id="v-ans" aria-label="Ответ"><span>${T.unit}</span><button type="button" class="btn primary" data-v="chk">Проверить</button></div>`}
+        ${done ? `<div class="z-ex"><p class="fb ${good ? "good" : "wrong"}">${good ? "Верно!" : `Неверно${T.user != null ? ` (у тебя ${String(T.user).replace(".", ",")})` : ""}. Правильный ответ: <b>${rFmt(T.ans, T.p)}</b> ${T.unit}.`}</p>
+          <div class="rc-steps">${T.steps.map((s, i) => `<p><i>${i + 1}</i><span>${s}</span></p>`).join("")}</div>
+          <div class="actions"><button type="button" class="btn primary" data-v="next">${r.k + 1 < r.qs.length ? "Дальше" : "Итог"}</button></div></div>` : ""}`;
+      if (!done) {
+        const inp = vVar.querySelector("#v-ans");
+        const check = () => {
+          const v = parseFloat(String(inp.value).replace(",", ".").replace(/[^\d.\-]/g, ""));
+          if (!isFinite(v)) { inp.classList.add("shake"); setTimeout(() => inp.classList.remove("shake"), 400); return; }
+          T.done = true; T.user = v; T.good = Math.round(v * 10 ** T.p + 1e-9) === Math.round(T.ans * 10 ** T.p + 1e-9);
+          vMark(it, T.good); vRun(); zScroll(vVar.querySelector(".z-ex"), 160);
+        };
+        vVar.querySelector('[data-v="chk"]').addEventListener("click", check);
+        inp.addEventListener("keydown", (e) => { if (e.key === "Enter") check(); });
+      }
+    }
+    vVar.querySelector('[data-v="quit"]').addEventListener("click", () => { if (r.k > 0 || r.qs.some((x) => x.pick != null || x.q.done)) { if (!confirmQuit()) return; } VR.run = null; vRender(); zScroll(vVar); });
+    const nx = vVar.querySelector('[data-v="next"]');
+    if (nx) nx.addEventListener("click", () => { r.k++; vRender(); zScroll(vVar); });
+    VR.tick = setInterval(() => { const el = document.getElementById("v-tm"); if (!el || !VR.run) return clearInterval(VR.tick); el.textContent = vFmtT((Date.now() - VR.run.t0) / 1000); }, 1000);
+  }
+  function confirmQuit() { const b = vVar.querySelector('[data-v="quit"]'); if (b.dataset.sure) return true; b.dataset.sure = "1"; b.textContent = "← Точно выйти? Тапни ещё раз"; return false; }
+  function vMark(it, ok) {
+    const r = VR.run, p = r.per[it.line] || (r.per[it.line] = [0, 0]); p[1]++;
+    if (ok) { r.ok++; p[0]++; try { hbRight("var", null, "var:" + it.line + ":" + Date.now()); } catch (e) {} }
+    haptic(ok ? "success" : "error");
+  }
+  function vEnd() {
+    const r = VR.run, n = r.qs.length, pct = Math.round(100 * r.ok / n);
+    if (!r.saved) { r.saved = true; r.t = Math.round((Date.now() - r.t0) / 1000); VS.hist.push({ d: Date.now(), n, ok: r.ok, t: r.t, per: r.per }); vSave(); }
+    const lines = Object.keys(r.per).map(Number).sort((a, b) => a - b), weak = lines.filter((l) => r.per[l][0] < r.per[l][1]).sort((a, b) => r.per[a][0] / r.per[a][1] - r.per[b][0] / r.per[b][1])[0];
+    const prev = VS.hist.length > 1 ? VS.hist[VS.hist.length - 2] : null, d = prev ? pct - Math.round(100 * prev.ok / prev.n) : null;
+    vVar.innerHTML = `
+      <div class="z-head"><button type="button" class="back" data-v="home">← Вариант</button></div>
+      <div class="z-res"><span class="num">Итог варианта № ${VS.hist.length}</span><p class="final">${r.ok} из ${n} · ${pct}%</p>
+        <p>⏱ ${vFmtT(r.t)} · в среднем ${Math.round(r.t / n)} с на задание${d != null ? ` · ${d >= 0 ? "▲ +" + d : "▼ " + d}% к прошлому варианту` : ""}</p>
+        <div class="k-per">${lines.map((l) => { const [ok, all] = r.per[l]; return `<div class="k-pr${l === weak ? " weak" : ""}"><span>Линия ${l} · ${VLn[l].t}</span><b>${ok}/${all}</b>${cBar(ok, all)}</div>`; }).join("")}</div>
+        ${weak ? `<p class="k-weak">Слабая линия — <b>${weak}: ${VLn[weak].t}</b>. Там шпаргалка и задания только по ней.</p>` : `<p class="k-weak">Ни одной ошибки — линии под контролем 🔥</p>`}
+        <div class="actions"><button type="button" class="btn primary" data-v="prog">📈 Мой прогресс</button>${weak ? `<button type="button" class="btn" data-v="weak">Потренировать линию ${weak}</button>` : ""}<button type="button" class="btn" data-v="again">Ещё вариант</button></div></div>`;
+    vVar.querySelector('[data-v="home"]').addEventListener("click", () => { VR.run = null; VR.view = "home"; vRender(); zScroll(vVar); });
+    vVar.querySelector('[data-v="prog"]').addEventListener("click", () => { VR.run = null; VR.view = "prog"; vRender(); zScroll(vVar); });
+    vVar.querySelector('[data-v="again"]').addEventListener("click", () => { VR.run = null; vStart(VS.cfg); });
+    const w = vVar.querySelector('[data-v="weak"]');
+    if (w) w.addEventListener("click", () => { VR.run = null; go({ tab: "learn", module: VLn[weak].mod }); });
+  }
+  function vProg() {
+    const H = VS.hist.slice(-12), W = 320, Ht = 140, pad = 26;
+    const pts = H.map((h, i) => [pad + (H.length < 2 ? (W - 2 * pad) / 2 : i * (W - 2 * pad) / (H.length - 1)), Ht - 18 - (Ht - 40) * (h.ok / h.n)]);
+    const graph = H.length ? `<svg class="v-graph" viewBox="0 0 ${W} ${Ht}" role="img" aria-label="Процент верных по вариантам">
+        ${[0, 50, 100].map((p) => { const y = Ht - 18 - (Ht - 40) * p / 100; return `<line x1="${pad}" x2="${W - 8}" y1="${y}" y2="${y}"/><text x="${pad - 6}" y="${y + 3}" text-anchor="end">${p}</text>`; }).join("")}
+        ${pts.length > 1 ? `<polyline points="${pts.map((p) => p.join(",")).join(" ")}"/>` : ""}
+        ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="4"/><text class="v-gl" x="${p[0]}" y="${Ht - 3}" text-anchor="middle">В${VS.hist.length - H.length + i + 1}</text><text class="v-gv" x="${p[0]}" y="${p[1] - 8}" text-anchor="middle">${Math.round(100 * H[i].ok / H[i].n)}</text>`).join("")}
+      </svg>` : `<p class="v-empty">Реши первый вариант — здесь появится график.</p>`;
+    const map = Array.from({ length: 34 }, (_, i) => { const n = i + 1, L = VLn[n], a = L ? vAcc(n) : null;
+      return `<button type="button" class="v-cell v-${L ? vCol(a) : "na"}" ${L ? `data-vl="${n}"` : "disabled"} title="${L ? L.t : "скоро"}"><b>${n}</b>${L ? `<small>${a == null ? "—" : Math.round(a * 100) + "%"}</small>` : ""}</button>`; }).join("");
+    const T = VS.hist.slice(-6), off = VS.hist.length - T.length;
+    const table = T.length ? `<div class="v-tw"><table class="v-tab"><thead><tr><th>Линия</th>${T.map((_, i) => `<th>В${off + i + 1}</th>`).join("")}</tr></thead><tbody>
+        ${VL.map((l) => `<tr><td><b>${l.n}</b> ${l.t}</td>${T.map((h) => { const p = h.per && h.per[l.n]; if (!p) return `<td class="v-n">·</td>`; const c = p[0] === p[1] ? "g" : p[0] ? "y" : "r"; return `<td class="v-${c}">${p[0]}/${p[1]}</td>`; }).join("")}</tr>`).join("")}
+      </tbody></table></div>` : "";
+    vVar.innerHTML = `
+      <div class="z-head"><button type="button" class="back" data-v="home">← Вариант</button><h2 class="mod-title">Мой прогресс</h2></div>
+      <h3 class="cd-h">Баллы по вариантам, % верных</h3>${graph}
+      <h3 class="cd-h">Карта линий 1–34</h3>
+      <p class="v-legend"><i class="v-g"></i>уверенно ≥ 80% <i class="v-y"></i>бывают ошибки <i class="v-r"></i>проседает <i class="v-none"></i>не решал <i class="v-na"></i>скоро</p>
+      <div class="v-map">${map}</div>
+      <p class="v-note">Тапни линию — получишь мини-вариант из 5 заданий только по ней.</p>
+      ${table ? `<h3 class="cd-h">Где ошибался в каждом варианте</h3>${table}` : ""}`;
+    vVar.querySelector('[data-v="home"]').addEventListener("click", () => { VR.view = "home"; vRender(); zScroll(vVar); });
+    vVar.querySelectorAll("[data-vl]").forEach((b) => b.addEventListener("click", () => vStart({ [b.dataset.vl]: 5 }, "Линия " + b.dataset.vl)));
+  }
+
   /* ── Ловушки ЕГЭ из новых разделов ── */
   const TRAPS = {
     lechat: [
@@ -8834,6 +9074,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   else if (h === "uglevodor" || h === "uglevodorody") go({ module: "uglevodorody" }, { noScroll: true });
   else if (h === "izomeriya") go({ module: "izomeriya" }, { noScroll: true });
   else if (h === "raschet") go({ module: "raschet" }, { noScroll: true });
+  else if (h === "variant" || h === "progress") { VR.view = h === "progress" ? "prog" : "home"; go({ subject: "chem", tab: "var", module: null }, { noScroll: true }); }
   else if (h === "nauka") go({ subject: "bio", module: "nauka" }, { noScroll: true });
   else if (h === "klteor") go({ subject: "bio", module: "kl-teor" }, { noScroll: true });
   else if (h === "del") go({ subject: "bio", module: "kl-del" }, { noScroll: true });
@@ -8930,6 +9171,11 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     } catch (e) {}
   };
   try { const s = window.hbStreakInfo && window.hbStreakInfo(); if (s && s.today) window.hbSk(s.n); } catch (e) {}   /* планер открыли по ссылке раньше, чем всё загрузилось */
+  window.hbAq = async function (score) {
+    if (!api || !initData) return { ok: false, reason: "offline" };
+    const r = await fetch(api + "/aq?s=" + (+score || 0), { method: "POST", headers: { "content-type": "text/plain" }, body: initData });
+    return r.ok ? r.json() : { ok: false };
+  };
   window.hbMilestone = async function (ev) {
     if (!api || !initData || msBusy) return;
     msBusy = true;

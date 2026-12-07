@@ -1806,8 +1806,133 @@ export async function open(opts = {}) {
     s.userData.labels = [{ text: "Головка (капсид) с ДНК", pos: new V3(0.8, 1.7, 0), keep: true, show: () => stage < 2 }, { text: "Хвостовые нити", pos: new V3(1.2, -0.8, 0.4), keep: true }, { text: "Бактерия-хозяин", pos: new V3(-3.2, -3.6, 0.6), keep: true, show: () => host.visible }];
     s.userData.onPick = () => false; s.userData.onClear = () => {};
     s.userData.chips = [["all", "▶ Весь цикл"], ["0", "1 Посадка"], ["1", "2 Впрыск ДНК"], ["2", "3 Синтез"], ["3", "4 Сборка"], ["4", "5 Лизис"], ["reset", "Сброс"]];
-    s.userData.home = { dir: new V3(0.1, 0.22, 1), target: new V3(0, -0.6, 0), fitW: 9.4, fitH: 8, min: 4, max: 60 };
+    s.userData.home = { dir: new V3(0.1, 0.22, 1), target: new V3(0, -0.6, 0), fitW: innerWidth < 700 ? 7 : 9.4, fitH: 8, min: 2, max: 60 };
     s.userData.spin = null; s.userData.name = "phage"; s.userData.info = INFO.phage;
+    return s;
+  }
+
+
+  /* ───────── ТЕМА v4.26: гаметогенез — сперматогенез и овогенез (объёмные клетки, хромосомы, сперматозоид и яйцеклетка) ───────── */
+  Object.assign(LOOKS.notebook.c, { gSp: "#A9C8F5", gOv: "#F6C3D2", gNuc: "#B9A6FF", gChA: "#2F6FE0", gChB: "#E0367A", gTail: "#3E4A66", gMid: "#E58B3A", gAcro: "#7FD1B9", gYolk: "#F7D58A", gZona: "#FFFFFF", gCor: "#F2C98A", gPol: "#C9BFD6" });
+  Object.assign(LOOKS.scope.c, { gSp: "#4DA6FF", gOv: "#FF7AB6", gNuc: "#B48CFF", gChA: "#4DE1FF", gChB: "#FF4D9A", gTail: "#DDE6FF", gMid: "#FFB23D", gAcro: "#3DDC97", gYolk: "#FFD166", gZona: "#E6F0FF", gCor: "#FFC23D", gPol: "#8A8FB5" });
+  Object.assign(INFO, {
+    sperm: { name: "Сперматогенез", tag: "Семенники · с полового созревания", hint: "Нажми «▶ Все зоны» или проходи зоны по одной. Следи за хромосомами в ядре.",
+      text: "Сперматогенез идёт в извитых семенных канальцах. Зона размножения: сперматогонии (2n2c) делятся митозом. Зона роста: сперматоцит I порядка удваивает ДНК (2n4c). Зона созревания: мейоз I даёт 2 сперматоцита II порядка (n2c), мейоз II — 4 сперматиды (nc). Зона формирования: сперматиды превращаются в 4 подвижных сперматозоида.",
+      trap: "Из одной клетки — 4 одинаковых сперматозоида. Мейоз — только в зоне созревания; у человека n = 23 (на схеме показаны 2 пары хромосом)." },
+    ovo: { name: "Овогенез", tag: "Яичники · закладка до рождения", hint: "Нажми «▶ Все зоны» или проходи зоны по одной. Следи за хромосомами в ядре.",
+      text: "Овогенез идёт в яичниках. Оогонии размножаются митозом ещё до рождения. В зоне роста ооцит I порядка (2n4c) сильно растёт и запасает желток. Мейоз I неравный: крупный ооцит II порядка (n2c) и маленькое направительное тельце. Мейоз II (завершается после проникновения сперматозоида): яйцеклетка (nc) и ещё одно тельце.",
+      trap: "Из одной клетки — 1 яйцеклетка и 3 направительных (полярных) тельца, которые погибают. Зоны формирования в овогенезе нет." },
+  });
+  Object.assign(TOPICS, { gamet: { name: "Гаметогенез", views: { sperm: ["Сперматогенез", "Сперматогенез"], ovo: ["Овогенез", "Овогенез"] } } });
+
+  function buildGam(kind) {
+    const s = makeScene(), g = new THREE.Group(), K = animKit(), say = (h) => setPart(h); s.add(g);
+    const OV = kind === "ovo", role = OV ? "gOv" : "gSp", VERT = innerWidth < 700;   // на телефоне зоны идут сверху вниз
+    if (VERT) g.rotation.z = -Math.PI / 2;
+    const cells = [], NT = 26;
+    const chromG = new THREE.CapsuleGeometry(0.045, 0.2, 4, 8), chromS = new THREE.CapsuleGeometry(0.045, 0.11, 4, 8);
+    function mkCell() {
+      const c = new THREE.Group(); g.add(c);
+      const body = add(s, c, new THREE.Mesh(bumpy(new THREE.SphereGeometry(0.72, 48, 32), 0.018, 5, 3), null), role, "c", { nopick: true, opacity: 0.42, rough: 0.35, side: THREE.DoubleSide });
+      const nuc = add(s, c, new THREE.Mesh(new THREE.SphereGeometry(0.33, 32, 22), null), "gNuc", "n", { nopick: true, opacity: 0.3, side: THREE.DoubleSide });
+      // 2 пары хромосом: A — от отца (синие), B — от матери (розовые); у каждой две хроматиды (вторая видна после удвоения ДНК)
+      const chs = [];
+      [["gChA", chromG, -0.1, 0.08], ["gChB", chromG, 0.1, 0.06], ["gChA", chromS, -0.08, -0.13], ["gChB", chromS, 0.11, -0.12]].forEach(([r, geo, x, y], i) => {
+        const ch = new THREE.Group(); ch.position.set(x, y, 0.02 * (i % 2 ? 1 : -1)); ch.rotation.z = (i % 2 ? -0.5 : 0.4); c.add(ch);
+        const a = add(s, ch, new THREE.Mesh(geo, null), r, "ch", { nopick: true, rough: 0.3 }), b = add(s, ch, new THREE.Mesh(geo, null), r, "ch", { nopick: true, rough: 0.3 });
+        chs.push({ ch, a, b });
+      });
+      // сперматозоид: акросома, головка (ядро), средняя часть с митохондриями, жгутик из бусин
+      const sp = new THREE.Group(); sp.visible = false; c.add(sp);
+      const head = add(s, sp, new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 22), null), "gNuc", "h", { nopick: true, rough: 0.3 }); head.scale.set(1.25, 0.82, 0.55);
+      const acro = add(s, sp, new THREE.Mesh(new THREE.SphereGeometry(0.31, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), null), "gAcro", "a", { nopick: true, opacity: 0.85 }); acro.rotation.z = -Math.PI / 2; acro.scale.set(0.84, 1.28, 0.58); acro.position.x = 0.04;
+      const mid = add(s, sp, new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.085, 0.42, 14), null), "gMid", "m", { nopick: true, rough: 0.5 }); mid.rotation.z = Math.PI / 2; mid.position.x = -0.55;
+      for (let k = 0; k < 6; k++) { const r = add(s, sp, new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.018, 6, 16), null), "gMid", "m", { nopick: true }); r.rotation.y = Math.PI / 2; r.position.x = -0.38 - k * 0.065; }
+      const beads = []; for (let k = 0; k < NT; k++) { const b = add(s, sp, new THREE.Mesh(new THREE.SphereGeometry(0.045 * (1 - k / NT * 0.65), 10, 8), null), "gTail", "t", { nopick: true }); beads.push(b); }
+      const yolk = []; for (let i = 0; i < 26; i++) { const y = add(s, c, new THREE.Mesh(new THREE.SphereGeometry(0.05 + (i % 3) * 0.015, 10, 8), null), "gYolk", "y", { nopick: true, opacity: 0.9 }); const a = i * 2.4, r = 0.42 + (i % 4) * 0.06; y.position.set(Math.cos(a) * r, Math.sin(a * 1.7) * r * 0.75, Math.sin(a) * r * 0.6); y.visible = false; yolk.push(y); }
+      const o = { c, body, nuc, chs, sp, head, beads, yolk }; cells.push(o); return o;
+    }
+    for (let i = 0; i < 4; i++) mkCell();
+    // оболочки яйцеклетки: блестящая оболочка и лучистый венец
+    const zona = add(s, cells[0].c, new THREE.Mesh(new THREE.SphereGeometry(0.86, 40, 28), null), "gZona", "z", { nopick: true, opacity: 0.22, side: THREE.DoubleSide });
+    const corona = []; { const R3 = rng(9); for (let i = 0; i < 46; i++) { const m = add(s, cells[0].c, new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), null), "gCor", "k", { nopick: true, rough: 0.6 }); const u = R3() * 2 - 1, a = R3() * Math.PI * 2, r = 0.93 + R3() * 0.06; m.position.set(Math.sqrt(1 - u * u) * Math.cos(a) * r, u * r, Math.sqrt(1 - u * u) * Math.sin(a) * r); m.userData.p = m.position.clone(); corona.push(m); } }
+    const showEggShell = (v) => { zona.visible = v; corona.forEach((m) => (m.visible = v)); };
+    // наборы хромосом: какие хромосомы видны и удвоены ли они
+    const SET = { "2n2c": [[0, 1, 2, 3], false], "2n4c": [[0, 1, 2, 3], true], "n2c-a": [[0, 3], true], "n2c-b": [[1, 2], true], "nc-a": [[0, 3], false], "nc-b": [[1, 2], false], none: [[], false] };
+    function chrom(o, key) { const [vis, dbl] = SET[key]; o.chs.forEach((c, i) => { c.ch.visible = vis.includes(i); c.b.visible = dbl; c.a.rotation.z = dbl ? 0.32 : 0; c.b.rotation.z = -0.32; c.a.position.x = dbl ? -0.012 : 0; c.b.position.x = 0.012; }); o.ckey = key; }
+    const X = VERT ? [-3.8, -1.9, 0, 1.9, 3.8] : [-4.6, -2.3, 0, 2.3, 4.6];
+    const ST = OV ? [
+      ["Оогонии · 2n2c", "<b>Зона размножения.</b> Оогонии (2n2c) делятся митозом — это происходит ещё <b>до рождения</b> девочки. В ядре — 2 пары однохроматидных хромосом (на схеме вместо 23 пар)."],
+      ["Ооцит I порядка · 2n4c", "<b>Зона роста.</b> ДНК удвоилась — хромосомы стали двухроматидными (2n4c). Ооцит сильно растёт и запасает <b>желток</b> — питание для будущего зародыша."],
+      ["Ооцит II · n2c  +  тельце", "<b>Мейоз I — неравный.</b> Расходятся гомологичные хромосомы: в ооците II порядка по одной из каждой пары (n2c). Почти вся цитоплазма — ему, а в маленькое направительное тельце — только хромосомы."],
+      ["Яйцеклетка · nc  +  3 тельца", "<b>Мейоз II.</b> Расходятся хроматиды: <b>яйцеклетка</b> с набором nc и второе тельце; первое тельце тоже делится. Мейоз II завершается после проникновения сперматозоида."],
+      ["Яйцеклетка", "<b>Итог:</b> 1 крупная <b>яйцеклетка</b> — с запасом желтка, блестящей оболочкой и лучистым венцом из фолликулярных клеток — и <b>3 направительных тельца</b>, которые погибают."],
+    ] : [
+      ["Сперматогонии · 2n2c", "<b>Зона размножения.</b> Сперматогонии (2n2c) делятся <b>митозом</b>. В ядре — 2 пары однохроматидных хромосом: синие от отца, розовые от матери (на схеме вместо 23 пар)."],
+      ["Сперматоцит I · 2n4c", "<b>Зона роста.</b> Клетка растёт, ДНК удваивается — каждая хромосома теперь из двух хроматид: сперматоцит I порядка 2n4c."],
+      ["Сперматоциты II · n2c", "<b>Мейоз I.</b> Расходятся <b>гомологичные</b> хромосомы — в каждую клетку по одной из пары: 2 сперматоцита II порядка, n2c."],
+      ["Сперматиды · nc", "<b>Мейоз II.</b> Расходятся <b>хроматиды</b>: 4 сперматиды с набором nc."],
+      ["4 сперматозоида", "<b>Зона формирования.</b> Сперматида становится сперматозоидом: <b>акросома</b> с ферментами (растворяет оболочки яйцеклетки), <b>головка</b> с ядром, <b>средняя часть</b> с митохондриями (АТФ для движения), <b>жгутик</b>."],
+    ];
+    let stage = 0, auto = -1, swim = 0;
+    const show = (n, set) => cells.forEach((o, i) => { o.c.visible = i < n; if (set) set(o, i); });
+    function base(o) { o.c.scale.setScalar(1); o.c.rotation.set(0, 0, 0); o.body.visible = true; o.body.scale.setScalar(1); o.nuc.visible = true; o.nuc.scale.setScalar(1); o.sp.visible = false; o.yolk.forEach((y) => (y.visible = false)); o.chs.forEach((c) => (c.ch.scale.setScalar(1))); }
+    function home() {
+      K.clear(); stage = 0; auto = -1; swim = 0; showEggShell(false);
+      show(1, (o) => { base(o); chrom(o, "2n2c"); o.c.position.set(X[0], 0, 0); });
+    }
+    const SP = VERT ? 1.05 : 1.25, pos4 = (x) => [new V3(x, SP * 1.5, 0), new V3(x, SP * 0.5, 0), new V3(x, -SP * 0.5, 0), new V3(x, -SP * 1.5, 0)];
+    const STEPS = [
+      () => { say(ST[0][1]); show(4, (o) => { base(o); chrom(o, "2n2c"); o.c.position.set(X[0], 0, 0); o.c.scale.setScalar(0.8); });
+        const to = pos4(X[0]); K.run(1.6, (e) => cells.forEach((o, i) => o.c.position.lerpVectors(new V3(X[0], 0, 0), to[i], e))); },
+      () => { say(ST[1][1]); const c0 = cells[0];
+        K.run(1.4, (e) => { cells.forEach((o, i) => { if (i) o.c.scale.setScalar(0.8 * (1 - e) + 0.001); }); c0.c.position.lerpVectors(new V3(X[0], SP * 1.5, 0), new V3(X[1], 0, 0), e); }, () => chrom(c0, "2n4c"));
+        K.run(1.6, (e) => { const k = OV ? 1 + 1.3 * e : 1 + 0.3 * e; c0.c.scale.setScalar(0.8 * k); if (OV) c0.yolk.forEach((y, j) => (y.visible = e > j / 26)); }, () => show(1)); },
+      () => { say(ST[2][1]); const c0 = cells[0], big = c0.c.scale.x, p0 = c0.c.position.clone();
+        show(2, (o, i) => { if (i === 1) { base(o); o.c.position.copy(p0); o.c.scale.setScalar(0.3); chrom(o, "n2c-b"); } });
+        chrom(c0, "n2c-a");
+        if (OV) K.run(1.8, (e) => { c0.c.position.lerpVectors(p0, new V3(X[2], -0.3, 0), e); c0.c.scale.setScalar(big * (1 - 0.08 * e)); cells[1].c.position.lerpVectors(p0, new V3(X[2] + 0.5, 2.1, 0), e); cells[1].c.scale.setScalar(0.36); cells[1].yolk.forEach((y) => (y.visible = false)); });
+        else K.run(1.8, (e) => { const s0 = big * (1 - 0.2 * e); [0, 1].forEach((i) => { cells[i].c.scale.setScalar(i ? 0.3 + (s0 - 0.3) * Math.min(1, e * 2) : s0); cells[i].c.position.lerpVectors(p0, new V3(X[2], i ? -1.05 : 1.05, 0), e); }); }); },
+      () => { say(ST[3][1]);
+        if (OV) { const egg0 = cells[0].c.position.clone(), pb0 = cells[1].c.position.clone(), egS = cells[0].c.scale.x;
+          show(4, (o, i) => { if (i >= 2) { base(o); o.c.scale.setScalar(0.001); chrom(o, i === 2 ? "nc-a" : "nc-b"); } });
+          chrom(cells[0], "nc-a"); chrom(cells[1], "nc-b");
+          K.run(1.8, (e) => { cells[0].c.position.lerpVectors(egg0, new V3(X[3], -0.4, 0), e); cells[0].c.scale.setScalar(egS * (1 - 0.05 * e));
+            cells[2].c.position.lerpVectors(egg0, new V3(X[3] + 0.6, 2.0, 0), e); cells[2].c.scale.setScalar(0.32 * Math.min(1, e * 2));
+            cells[1].c.position.lerpVectors(pb0, new V3(X[3] + 1.5, 2.5, 0), e); cells[3].c.position.lerpVectors(pb0, new V3(X[3] + 1.5, 1.5, 0), e); cells[3].c.scale.setScalar(0.32 * Math.min(1, e * 2)); cells[1].c.scale.setScalar(0.34 - 0.02 * e); }); }
+        else { const p0 = cells[0].c.position.clone(), p1 = cells[1].c.position.clone(), sc = cells[0].c.scale.x;
+          show(4, (o, i) => { if (i >= 2) { base(o); o.c.position.copy(i === 2 ? p0 : p1); o.c.scale.setScalar(0.3); } });
+          chrom(cells[0], "nc-a"); chrom(cells[2], "nc-a"); chrom(cells[1], "nc-b"); chrom(cells[3], "nc-b");
+          const to = pos4(X[3]);
+          K.run(1.8, (e) => { const s1 = sc * (1 - 0.15 * e); [[0, p0], [2, p0], [1, p1], [3, p1]].forEach(([i, p], j) => { cells[i].c.position.lerpVectors(p, to[j], e); cells[i].c.scale.setScalar(i >= 2 ? 0.3 + (s1 - 0.3) * Math.min(1, e * 2) : s1); }); }); } },
+      () => { say(ST[4][1]);
+        if (OV) { showEggShell(true); zona.scale.setScalar(0.001); corona.forEach((m) => m.scale.setScalar(0.001));
+          const e0 = cells[0].c.position.clone(), pbs = [1, 2, 3].map((i) => cells[i].c.position.clone());
+          K.run(2.2, (e) => { cells[0].c.position.lerpVectors(e0, new V3(X[4] - 0.6, 0, 0), e); zona.scale.setScalar(Math.max(0.001, e)); corona.forEach((m, j) => m.scale.setScalar(Math.max(0.001, Math.min(1, e * 1.6 - j / 140)))); [1, 2, 3].forEach((i, j) => { cells[i].c.scale.setScalar(0.3 - 0.06 * e); cells[i].c.position.copy(pbs[j]).add(new V3(1.2 * e, 0, 0)); }); }); }
+        else { const from = cells.map((o) => o.c.position.clone()), to = pos4(X[4]), sc0 = cells[0].c.scale.x;
+          cells.forEach((o) => { o.sp.visible = true; o.sp.scale.setScalar(0.001); });
+          K.run(2.4, (e) => cells.forEach((o, i) => { o.c.position.lerpVectors(from[i], to[i], e); o.c.scale.setScalar(sc0 + (1 - sc0) * e); o.body.scale.setScalar(Math.max(0.001, 1 - e)); o.nuc.scale.setScalar(Math.max(0.001, 1 - e)); o.chs.forEach((c) => c.ch.scale.setScalar(Math.max(0.001, 1 - e))); o.sp.scale.setScalar(Math.max(0.001, e)); }),
+            () => { cells.forEach((o) => { o.body.visible = false; o.nuc.visible = false; o.chs.forEach((c) => (c.ch.visible = false)); }); swim = 1; }); } },
+    ];
+    function goStep(n) { if (n < stage) home(); for (let i = stage; i < n; i++) { STEPS[i](); while (K.busy()) K.tick(99, true); } stage = n; STEPS[n](); stage = n + 1; }
+    home();
+    s.userData.onChip = (v) => {
+      if (v === "reset") { home(); say(INFO[kind].hint); return; }
+      if (K.busy()) return;
+      if (v === "all") { home(); auto = 0.2; return; }
+      auto = -1; goStep(+v);
+    };
+    const tailPos = (o, i, t) => { const w = REDUCE ? 0 : 1; o.beads.forEach((b, k) => { const amp = 0.012 + k * 0.0045; b.position.set(-0.78 - k * 0.075, Math.sin(t * 9 - k * 0.55 + i) * amp * w, Math.cos(t * 9 - k * 0.55 + i) * amp * 0.4 * w); }); };
+    s.userData.tick = (dt) => { K.tick(dt); if (auto >= 0 && !K.busy() && !K.held()) { auto -= dt; if (auto < 0 && stage < STEPS.length) { STEPS[stage](); stage++; auto = 0.9; } }
+      const t = performance.now() / 1000;
+      if (!OV) cells.forEach((o, i) => { if (o.sp.visible) tailPos(o, i, t); });
+      if (!REDUCE) cells.forEach((o, i) => { o.c.rotation.y = o.c.visible && !(swim && !OV) ? Math.sin(t * 0.6 + i) * 0.25 : 0; });
+      if (OV && zona.visible && !REDUCE) corona.forEach((m, j) => m.position.copy(m.userData.p).multiplyScalar(1 + Math.sin(t * 2 + j) * 0.02)); };
+    s.userData.labels = ST.map(([tx], i) => ({ text: tx, pos: VERT ? new V3(1.9, -X[i] + 0.2, 0) : new V3(X[i] - 0.4, i % 2 ? -3.55 : -2.75, 0), keep: true, show: () => stage > i }));
+    s.userData.onPick = () => false; s.userData.onClear = () => {};
+    s.userData.chips = [["all", "▶ Все зоны"], ["0", "1 Размножение"], ["1", "2 Рост"], ["2", "3 Мейоз I"], ["3", "4 Мейоз II"], ["4", OV ? "5 Яйцеклетка" : "5 Формирование"], ["reset", "Сброс"]];
+    s.userData.home = VERT ? { dir: new V3(0.18, 0.12, 1), target: new V3(0.9, 0, 0), fitW: 6.2, fitH: 9.4, min: 2, max: 60 } : { dir: new V3(0.2, 0.18, 1), target: new V3(0, -0.5, 0), fitW: 10.6, fitH: 7.4, min: 2, max: 60 };
+    s.userData.spin = null; s.userData.name = kind; s.userData.info = INFO[kind];
     return s;
   }
 
@@ -2062,7 +2187,7 @@ export async function open(opts = {}) {
   const scenes = {};
   const builders = { cell: buildCell, dna: withInfo(buildDNA, "dna"), atp: withInfo(buildATP, "atp"), bilayer: withInfo(buildBilayer, "bilayer"), lock: buildEnzyme, cork: buildCork, tissue: buildTissue, split: buildSplit, mit: () => buildDivision("mit"), mei: () => buildDivision("mei"), plant: buildPlant, fungus: buildFungus, bact: buildBact, levels: buildLevels, rna: buildRNA };
   for (const k of ["ala", "dipep", "damp", "h2o", "hb", "ice", "salt", "ab", "tg", "pl"]) builders[k] = () => buildMolView(k);
-  Object.assign(builders, { diff: buildDiff, pump: buildPump, cyto: buildCyto, osm: buildOsm, plasm: buildPlasm, phage: buildPhage });
+  Object.assign(builders, { diff: buildDiff, pump: buildPump, cyto: buildCyto, osm: buildOsm, plasm: buildPlasm, phage: buildPhage, sperm: () => buildGam("sperm"), ovo: () => buildGam("ovo") });
   let cur = FIRST_VIEW, cellKey = FIRST_VIEW, mode = "learn", tween = null, lastTouch = performance.now();
   scenes[cellKey] = builders[cellKey]();
   const state = { org: null };
