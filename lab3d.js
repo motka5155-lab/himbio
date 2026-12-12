@@ -1419,6 +1419,20 @@ export async function open(opts = {}) {
     osmos: { name: "Осмос", views: { osm: ["Эритроцит", "Осмос: эритроцит"], plasm: ["Плазмолиз", "Тургор и плазмолиз"] } },
   });
   // общий мотор анимаций для этих сцен: очередь шагов с плавностью
+  // новогодний снег на фоне каждой сцены
+  function nySnow(s, dt) {
+    if (/^(osm|diff|pump|cyto|plasm)/.test(s.userData.name || '')) return;
+    let P = s.userData.nyP;
+    if (!P) { const h = s.userData.home || {}, W = Math.max(8, (h.fitW || 10) * 1.6), H = Math.max(6, (h.fitH || 7) * 1.4), N = 150, a = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { a[i * 3] = (Math.random() - 0.5) * W; a[i * 3 + 1] = (Math.random() - 0.5) * H; a[i * 3 + 2] = (Math.random() - 0.5) * W; }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(a, 3));
+      P = new THREE.Points(geo, new THREE.PointsMaterial({ color: LOOK === "scope" ? 0xE8F3FA : 0xA9C8E6, size: 2.6, sizeAttenuation: false, transparent: true, opacity: 0.8, depthWrite: false }));
+      P.userData = { W, H, t: 0 }; P.raycast = () => {}; P.renderOrder = -1; s.add(P); s.userData.nyP = P; }
+    P.material.color.set(LOOK === "scope" ? 0xE8F3FA : 0xA9C8E6);
+    const a = P.geometry.attributes.position.array, { W, H } = P.userData; P.userData.t += dt;
+    for (let i = 0; i < a.length; i += 3) { a[i + 1] -= dt * (0.25 + (i % 7) * 0.05); a[i] += Math.sin(P.userData.t + i) * dt * 0.05; if (a[i + 1] < -H / 2) a[i + 1] = H / 2; }
+    P.geometry.attributes.position.needsUpdate = true;
+  }
   function animKit() {
     const q = [];
     return {
@@ -1559,7 +1573,7 @@ export async function open(opts = {}) {
         setTimeout(() => { if (!K.busy()) place0(); }, 1500);
       });
     };
-    s.userData.onChip = (v) => { if (v === "reset") { K.clear(); n = 0; setOpen(-1); P.visible = atp.visible = false; place0(); say(INFO.pump.hint); return; } if (K.busy()) return; place0(); cycle(); };
+    s.userData.onChip = (v) => { if (v === "reset") { K.clear(); n = 0; setOpen(-1); P.visible = atp.visible = false; place0(); say(INFO.pump.hint); return; } while (K.busy()) K.tick(99, true); PART_HOLD = 0; place0(); cycle(); };
     s.userData.tick = (dt) => {
       T += dt; K.tick(dt);
       if (REDUCE) return;
@@ -1616,7 +1630,7 @@ export async function open(opts = {}) {
         K.run(1.6, (e) => { ves.visible = e < 0.3; dent.d = 1.0 * (1 - e); shape(); cargo.forEach((b, i) => b.position.set(off[i].x * (1 + 3 * e), -0.6 + 3.4 * e + off[i].y, off[i].z * (1 + 2 * e))); }, () => say("…а содержимое <b>выходит наружу</b>. Так клетки выделяют гормоны, ферменты, слизь."));
       },
     };
-    s.userData.onChip = (v) => { if (v === "reset") { K.clear(); bac.scale.setScalar(1); lyso.scale.setScalar(1); home(); say(INFO.cyto.hint); return; } if (K.busy()) return; CHIP[v](); };
+    s.userData.onChip = (v) => { if (v === "reset") { K.clear(); bac.scale.setScalar(1); lyso.scale.setScalar(1); home(); say(INFO.cyto.hint); return; } while (K.busy()) K.tick(99, true); PART_HOLD = 0; CHIP[v](); };
     s.userData.tick = (dt) => { K.tick(dt); if (!REDUCE && bac.visible) bac.rotation.x += dt * 0.6; };
     s.userData.labels = [{ text: "Снаружи клетки", pos: new V3(-4.4, 2.6, 0), keep: true }, { text: "Цитоплазма", pos: new V3(-4.4, -2.6, 0), keep: true }, { text: "Мембрана", pos: new V3(3.6, 0.45, 2.2), keep: true }];
     s.userData.onPick = () => false; s.userData.onClear = () => {};
@@ -1652,17 +1666,37 @@ export async function open(opts = {}) {
     const sol = { iso: ["Изотонический раствор (0,9% NaCl)", "<b>Изотонический раствор.</b> Концентрация солей снаружи и внутри одинаковая: сколько воды вошло, столько вышло. Эритроцит — нормальный двояковогнутый диск. Так готовят физраствор для капельниц.", 0, 0],
       hypo: ["Гипотонический раствор (вода)", "<b>Гипотонический раствор (чистая вода).</b> Внутри клетки солей больше — вода <b>входит</b> в эритроцит. Он набухает, становится шаром и лопается — это <b>гемолиз</b>.", 1, 1],
       hyper: ["Гипертонический раствор (много соли)", "<b>Гипертонический раствор.</b> Снаружи солей больше — вода <b>выходит</b> из эритроцита. Клетка теряет воду и сморщивается.", -1, -1] };
+    // гемолиз: обрывки мембраны разлетаются, гемоглобин выходит в раствор
+    const frags = [], hbs = []; let BT = 0, bursting = 0;
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) {
+      const ph = (i + 0.5) * Math.PI * 2 / 9, th = (j + 0.5) * Math.PI / 6;
+      const f = add(s, g, new THREE.Mesh(new THREE.SphereGeometry(1.72, 6, 4, i * Math.PI * 2 / 9, Math.PI * 2 / 9 * (0.8 + R() * 0.15), j * Math.PI / 6, Math.PI / 6 * (0.8 + R() * 0.15)), null), "rbc", "frag", { nopick: true, opacity: 0.95, side: THREE.DoubleSide });
+      f.userData.dir = new V3(-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th)); f.userData.v = new V3(); f.userData.w = new V3(); f.visible = false; frags.push(f);
+    }
+    for (let i = 0; i < 130; i++) { const h = ball(s, g, 0.045 + R() * 0.03, "rbc", "hb"); const d = new V3(R() - 0.5, R() - 0.5, R() - 0.5).normalize(); h.userData.p0 = d.clone().multiplyScalar(R() * 1.5); h.userData.v = new V3(); h.userData.ph = R() * 6.3; h.visible = false; hbs.push(h); }
+    const burst = () => {
+      cell.visible = false; BT = 0; bursting = 1;
+      frags.forEach((f) => { f.visible = true; f.position.set(0, 0, 0); f.rotation.set(0, 0, 0); f.scale.setScalar(1.16); f.userData.v.copy(f.userData.dir).multiplyScalar(2.4 + R() * 2.6); f.userData.w.set((R() - 0.5) * 5, (R() - 0.5) * 5, (R() - 0.5) * 5); });
+      hbs.forEach((h) => { h.visible = true; h.position.copy(h.userData.p0); h.userData.v.copy(h.userData.p0).normalize().multiplyScalar(1.2 + R() * 3.4); });
+      flow = 0;
+      say("<b>Гемолиз.</b> Мембрана не выдержала и разорвалась: обрывки разлетаются, гемоглобин (красные частицы) выходит в раствор. От эритроцита остаётся пустая «тень». Поэтому в кровь нельзя вливать чистую воду.");
+    };
+    const unburst = () => { bursting = 0; frags.forEach((f) => (f.visible = false)); hbs.forEach((h) => (h.visible = false)); if (cell.material) { cell.material.opacity = 1; } };
     const setSol = (key) => {
-      const [, msg, kTo, fl] = sol[key]; K.clear(); cell.visible = true; cell.scale.setScalar(1); flow = fl;
+      const [, msg, kTo, fl] = sol[key]; K.clear(); unburst(); cell.visible = true; cell.scale.setScalar(1); flow = fl;
       const k0 = st.k; say(msg);
       K.run(2.2, (e) => { st.k = k0 + (kTo - k0) * e; shapeRBC(); }, () => {
-        if (key === "hypo") K.run(0.5, (e) => cell.scale.setScalar(1 + 0.12 * e), () => K.run(0.35, (e) => cell.scale.setScalar(Math.max(0.001, 1.12 * (1 - e))), () => { cell.visible = false; say("<b>Гемолиз:</b> мембрана не выдержала — эритроцит лопнул, гемоглобин вышел в раствор. Поэтому в кровь нельзя вливать чистую воду."); }));
+        if (key === "hypo") K.run(1.4, (e) => { cell.scale.setScalar(1 + 0.16 * e + Math.sin(e * 46) * 0.03 * e * e); if (cell.material) { cell.material.transparent = true; cell.material.opacity = 1 - 0.4 * e; } }, () => burst());
       });
     };
     s.userData.onChip = (v) => { if (v === "reset") { st.k = 0; shapeRBC(); setSol("iso"); return; } setSol(v); };
     let T = 0;
     s.userData.tick = (dt) => {
-      T += dt; K.tick(dt); if (REDUCE) return;
+      T += dt; K.tick(dt);
+      if (bursting) { BT += dt; const df = Math.exp(-dt * 1.6), dh = Math.exp(-dt * 2.2);
+        frags.forEach((f) => { f.position.addScaledVector(f.userData.v, dt); f.userData.v.multiplyScalar(df); f.rotation.x += f.userData.w.x * dt; f.rotation.y += f.userData.w.y * dt; f.rotation.z += f.userData.w.z * dt; f.userData.w.multiplyScalar(df); if (f.material) { f.material.transparent = true; f.material.opacity = Math.max(0.28, 0.95 - BT * 0.3); } });
+        hbs.forEach((h) => { h.position.addScaledVector(h.userData.v, dt); h.userData.v.multiplyScalar(dh); h.position.y += Math.sin(T * 1.7 + h.userData.ph) * dt * 0.08; h.position.x += Math.cos(T * 1.3 + h.userData.ph) * dt * 0.08; }); }
+      if (REDUCE) return;
       for (const b of wat) { b.userData.a += dt * 0.15; let r = b.userData.r - flow * dt * 0.9; if (r < 1.6) r = 4.4; if (r > 4.4) r = 1.9; b.userData.r = r; b.position.x = Math.cos(b.userData.a) * r; b.position.z = Math.sin(b.userData.a) * r; }
       g.rotation.y += dt * 0.12;
     };
@@ -1797,7 +1831,7 @@ export async function open(opts = {}) {
     }
     s.userData.onChip = (v) => {
       if (v === "reset") { home(); say(INFO.phage.hint); return; }
-      if (K.busy()) return;
+      while (K.busy()) K.tick(99, true); PART_HOLD = 0;
       if (v === "all") { home(); auto = 0.2; return; }
       auto = -1;
       goStep(+v);
@@ -1918,7 +1952,7 @@ export async function open(opts = {}) {
     home();
     s.userData.onChip = (v) => {
       if (v === "reset") { home(); say(INFO[kind].hint); return; }
-      if (K.busy()) return;
+      while (K.busy()) K.tick(99, true); PART_HOLD = 0;
       if (v === "all") { home(); auto = 0.2; return; }
       auto = -1; goStep(+v);
     };
@@ -2296,7 +2330,7 @@ export async function open(opts = {}) {
   }
   // текст шага держится на экране, пока его успевают прочитать: анимации ждут перед следующим шагом
   var PART_HOLD = 0;
-  function setPart(html) { const p = $("#part"); if (p) p.innerHTML = html; const n = String(html || "").replace(/<[^>]+>/g, "").length; PART_HOLD = performance.now() + Math.min(9000, Math.max(2200, 900 + n * 70)); }
+  function setPart(html) { const p = $("#part"); if (p) p.innerHTML = html; const n = String(html || "").replace(/<[^>]+>/g, "").length; PART_HOLD = performance.now() + Math.min(4200, Math.max(1400, 500 + n * 38)); }
   function syncAtpChips() {
     const s = scenes.atp; if (!s || cur !== "atp") return;
     sh.querySelectorAll("#atpGroups button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.g === s.userData.hiGroup)));
@@ -2470,6 +2504,7 @@ export async function open(opts = {}) {
     controls.autoRotate = !REDUCE && !tween && now - lastTouch > 3500 && (!isCell(cur) || !state.org);
     controls.update();
     if (s.userData.tick) s.userData.tick(dt);
+    nySnow(s, dt);
     renderer.render(s, camera);
     updateLabels(s);
     if (alive) raf = requestAnimationFrame(frame);

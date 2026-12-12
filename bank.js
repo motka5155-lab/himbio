@@ -65,6 +65,10 @@
       const n = JSON.parse(localStorage.getItem("hb.bank.n") || "{}") || {};
       Object.keys(DATA).forEach((k) => { n[k] = Object.values(DATA[k].lines).reduce((c, l) => c + solved(l), 0); });
       localStorage.setItem("hb.bank.n", JSON.stringify(n));
+      /* v5.0: по номерам — решено / всего / ошибок, для главной и «Прогресса» */
+      const L = JSON.parse(localStorage.getItem("hb.bank.l") || "{}") || {};
+      Object.keys(DATA).forEach((k) => { const o = {}; Object.keys(DATA[k].lines).forEach((ln) => { const list = DATA[k].lines[ln]; o[ln] = [solved(list), list.length, list.filter((t) => prog[t.i] === 0 || prog[t.i] === 4).length]; }); L[k] = o; });
+      localStorage.setItem("hb.bank.l", JSON.stringify(L));
     } catch (e) {}
   };
   const DATA = {}, LOAD = {};
@@ -137,7 +141,7 @@
   function answer(t, v) {
     const r = check(t, v), out = ov.querySelector("#bk-out");
     if (r === null) { out.innerHTML = '<div class="bk-res no"><b>Впиши ответ</b>Цифрами без пробелов и запятых, как в бланке ЕГЭ.</div>'; return; }
-    if (prog[t.i] !== 1) { prog[t.i] = r ? 1 : 0; save(); }
+    if (prog[t.i] !== 1) { prog[t.i] = r ? 1 : 0; save(); if (r) { try { window.hbRight && window.hbRight("bank", null, "bank:" + t.i); } catch (e) {} } }
     out.innerHTML = r
       ? `<div class="bk-res ok"><b>✓ Верно</b>${t.e ? esc(t.e) : ""}</div>`
       : `<div class="bk-res no"><b>✗ Неверно</b>Правильный ответ: <code>${esc(t.a.replace(".", ","))}</code>${t.e ? `<br>${esc(t.e)}` : ""}</div>`;
@@ -161,13 +165,13 @@
     if (a === "close") return close();
     if (a === "home") { S.line = null; return render(); }
     if (b.dataset.sj) { S.subj = b.dataset.sj; S.line = null; hap("sel"); return render(); }
-    if (b.dataset.ln) { const l = +b.dataset.ln, list = DATA[S.subj].lines[l]; S.line = l; const f = list.findIndex((t) => prog[t.i] == null); S.idx = f < 0 ? 0 : f; return render(); }
+    if (b.dataset.ln) { const l = +b.dataset.ln, list = DATA[S.subj].lines[l]; S.line = l; try { localStorage.setItem("hb.bank.last", JSON.stringify({ s: S.subj, l })); } catch (e) {} const f = list.findIndex((t) => prog[t.i] == null); S.idx = f < 0 ? 0 : f; return render(); }
     if (b.dataset.ix) { S.idx = +b.dataset.ix; return render(); }
     const list = S.line != null && DATA[S.subj].lines[S.line];
     if (a === "prev") { S.idx = Math.max(0, S.idx - 1); return render(); }
     if (a === "next") { if (S.idx < list.length - 1) { S.idx++; return render(); } S.line = null; return render(); }
     if (a === "sol") return showSol(list[S.idx]);
-    if (b.dataset.self) { const t = list[S.idx]; prog[t.i] = +b.dataset.self; save(); hap(prog[t.i] === 3 ? "success" : "warning"); return task(); }
+    if (b.dataset.self) { const t = list[S.idx], was = prog[t.i]; prog[t.i] = +b.dataset.self; save(); if (prog[t.i] === 3 && was !== 3) { try { window.hbRight && window.hbRight("bank", null, "bank:" + t.i); } catch (e) {} } hap(prog[t.i] === 3 ? "success" : "warning"); return task(); }
   }
   function onSubmit(e) {
     if (!e.target.matches('[data-bk="form"]')) return;
@@ -178,6 +182,7 @@
   let tgBack = null;
   function open(subj, line) {
     if (ov) return;
+    try { if (line) localStorage.setItem("hb.bank.last", JSON.stringify({ s: subj === "bio" ? "bio" : "chem", l: +line })); } catch (e) {}
     S = { subj: subj === "bio" ? "bio" : "chem", line: line || null, idx: 0 };
     ov = document.createElement("div"); ov.className = "bk-ov"; ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", "Банк ФИПИ");
     ov.addEventListener("click", onClick); ov.addEventListener("submit", onSubmit);

@@ -206,10 +206,10 @@ export async function open(opts = {}) {
   /* ───────── стили ───────── */
   // «Лаборатория» — дневной свет; «Ночь» — тот же кабинет в полутьме, растворы и стекло светятся
   const LOOKS = {
-    lab: { exposure: 1.0, hemi: ["#ffffff", "#9aa3b2", 0.85], key: 1.9, glassEdge: "#8A97B8", glow: 0 },
+    lab: { exposure: 0.86, hemi: ["#ffffff", "#7d8aa6", 0.6], key: 1.45, glassEdge: "#3B4A6E", glow: 0 },
     night: { exposure: 1.05, hemi: ["#7fa6ff", "#05080f", 0.35], key: 0.45, glassEdge: "#4DE1FF", glow: 1 },
   };
-  let LOOK = "night";
+  let LOOK = document.documentElement.dataset.theme === "light" ? "lab" : "night";
   try { const q = localStorage.getItem("hb.chl.look2"); if (LOOKS[q]) LOOK = q; } catch (e) {}
   if (opts.look && LOOKS[opts.look]) LOOK = opts.look;
 
@@ -232,13 +232,37 @@ export async function open(opts = {}) {
     g.globalAlpha = 1;
   }); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 1); return t; };
   const TEX = {
-    lab: { wall: tileTex("#EEF1F4", "#C9D0D9", "#FAFBFC"), top: topTex("#2C313A", ["#3B424E", "#22262D", "#4A5260"]) },
+    lab: { wall: tileTex("#A9BED4", "#8DA3BC", "#BCCDDF"), top: topTex("#2C313A", ["#3B424E", "#22262D", "#4A5260"]) },
     night: { wall: tileTex("#121A2C", "#070B14", "#1A2540"), top: topTex("#0B111D", ["#16203A", "#05080F", "#1D2A4A"]) },
   };
   const wallMat = new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0 });
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(44, 18), wallMat); wall.position.set(0, 8.4, -5.6); wall.receiveShadow = true; scene.add(wall);
   const benchMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.05 });
   const bench = new THREE.Mesh(new THREE.BoxGeometry(44, 0.7, 11.4), benchMat); bench.position.set(0, -0.35, 0.1); bench.receiveShadow = true; scene.add(bench);
+  /* ───────── новогоднее: ёлка, подарки, снеговик, гирлянда ───────── */
+  const NY = new THREE.Group(); scene.add(NY); const nyBulbs = [];
+  { const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: 0.5 }, o));
+    const tree = new THREE.Group(); tree.position.set(-3.1, 0, -4.9); NY.add(tree);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.3, 10), M(0x6B4226)); trunk.position.y = 0.15; tree.add(trunk);
+    [[0.75, 0.8, 0.65], [0.58, 0.7, 1.1], [0.4, 0.6, 1.5]].forEach(([r, h, y]) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 18), M(0x1F8A4C, { roughness: 0.7 })); c.position.y = y; c.castShadow = true; tree.add(c); });
+    const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.13), M(0xFFC93C, { emissive: 0xFFB000, emissiveIntensity: 0.8 })); star.position.y = 1.9; tree.add(star);
+    const bc = [0xC2185B, 0xFFC93C, 0x2F80C9, 0xE8F3FA];
+    for (let i = 0; i < 14; i++) { const a = i * 2.4, y = 0.45 + (i / 14) * 1.25, r = 0.7 - (i / 14) * 0.55; const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), M(bc[i % 4], { emissive: bc[i % 4], emissiveIntensity: 0.4, metalness: 0.3 })); b.position.set(Math.cos(a) * r, y, Math.sin(a) * r); tree.add(b); nyBulbs.push(b); }
+    const gift = (x, z, w, h, c, rc, ry) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; NY.add(g); const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), M(c)); b.position.y = h / 2; b.castShadow = true; g.add(b);
+      const r1 = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, h + 0.02, 0.07), M(rc)); r1.position.y = h / 2; g.add(r1); const r2 = r1.clone(); r2.rotation.y = Math.PI / 2; g.add(r2);
+      const bow = new THREE.Mesh(new THREE.TorusKnotGeometry(0.07, 0.025, 40, 6), M(rc)); bow.position.y = h + 0.05; g.add(bow); };
+    gift(4.3, -4.2, 0.6, 0.45, 0xC2185B, 0xFFC93C, 0.3); gift(4.95, -3.9, 0.42, 0.35, 0x2F80C9, 0xE8F3FA, -0.4); gift(4.55, -3.6, 0.32, 0.28, 0x1F9D64, 0xC2185B, 0.8);
+    const sm = new THREE.Group(); sm.position.set(3.4, 0, -4.6); sm.rotation.y = -0.4; NY.add(sm); const W = M(0xFFFFFF, { roughness: 0.8 });
+    [[0.32, 0.3], [0.24, 0.78], [0.18, 1.15]].forEach(([r, y]) => { const b = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 14), W); b.position.y = y; b.castShadow = true; sm.add(b); });
+    const nose = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.18, 10), M(0xF08A24)); nose.rotation.x = Math.PI / 2; nose.position.set(0, 1.15, 0.24); sm.add(nose);
+    const hat = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.3, 14), M(0xC2185B)); hat.position.y = 1.43; sm.add(hat); const pom = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), W); pom.position.y = 1.6; sm.add(pom);
+    [-0.06, 0.06].forEach((x) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 6), M(0x17213A)); e.position.set(x, 1.2, 0.17); sm.add(e); });
+    const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.2, 0.05, 8, 20), M(0xC2185B)); scarf.rotation.x = Math.PI / 2; scarf.position.y = 0.97; sm.add(scarf);
+    const pts = []; for (let i = 0; i <= 40; i++) { const x = -7 + i * 0.35; pts.push(new THREE.Vector3(x, 6.3 - 0.45 * Math.abs(Math.sin(i * Math.PI / 8)), -5.45)); }
+    NY.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, 0.025, 6), M(0x3B4A6E)));
+    pts.forEach((p, i) => { if (i % 2) return; const c = bc[(i / 2) % 4]; const b = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), M(c, { emissive: c, emissiveIntensity: 0.9 })); b.position.copy(p).add(new THREE.Vector3(0, -0.1, 0.04)); NY.add(b); nyBulbs.push(b); });
+    let nyT = 0; const nyIv = setInterval(() => { if (!renderer.domElement.isConnected && nyT > 3) { clearInterval(nyIv); return; } nyT++; nyBulbs.forEach((b, i) => { b.material.emissiveIntensity = (i + nyT) % 3 === 0 ? 0.15 : 0.95; }); }, 600);
+  }
   const edgeMat = new THREE.MeshStandardMaterial({ color: 0x1A1E25, roughness: 0.6 });
   const edge = new THREE.Mesh(new THREE.BoxGeometry(44, 0.12, 0.12), edgeMat); edge.position.set(0, 0.0, 5.8); scene.add(edge);
   // полка с посудой на стене — по бокам, чтобы не мешать пробиркам
@@ -445,11 +469,11 @@ export async function open(opts = {}) {
     const L = LOOKS[l]; renderer.toneMappingExposure = L.exposure;
     hemi.color.set(L.hemi[0]); hemi.groundColor.set(L.hemi[1]); hemi.intensity = L.hemi[2]; key.intensity = L.key; rimL.intensity = l === "night" ? 1.4 : 0.6;
     wallMat.map = TEX[l].wall; wallMat.needsUpdate = true; benchMat.map = TEX[l].top; benchMat.needsUpdate = true;
-    rackMat.color.set(l === "night" ? 0x1B2744 : 0xE9E4D8); ringMat.color.set(l === "night" ? 0x2A3A60 : 0xB9B3A6); shelfMat.color.set(l === "night" ? 0x2A3654 : 0xB9C1CC);
-    rims.forEach((r) => { r.material.uniforms.uC.value.set(L.glassEdge); r.material.uniforms.uA.value = l === "night" ? 1.25 : 0.7; r.material.blending = l === "night" ? THREE.AdditiveBlending : THREE.NormalBlending; r.material.needsUpdate = true; });
+    rackMat.color.set(l === "night" ? 0x1B2744 : 0x4A5878); ringMat.color.set(l === "night" ? 0x2A3A60 : 0x33405E); shelfMat.color.set(l === "night" ? 0x2A3654 : 0x7D8AA6); wallMat.roughness = l === "night" ? 0.35 : 0.9;
+    rims.forEach((r) => { r.material.uniforms.uC.value.set(L.glassEdge); r.material.uniforms.uA.value = l === "night" ? 1.25 : 1.0; r.material.blending = l === "night" ? THREE.AdditiveBlending : THREE.NormalBlending; r.material.needsUpdate = true; });
     glassMat.opacity = l === "night" ? 0.12 : 0.3;
     allTubes.forEach((t) => { t.liqMat.emissiveIntensity = l === "night" ? 0.55 : 0; t.pMat.emissiveIntensity = l === "night" ? 0.35 : 0; });
-    if (bloom) { bloom.strength = l === "night" ? 0.32 : 0.12; bloom.threshold = l === "night" ? 0.86 : 0.95; bloom.radius = 0.35; }
+    if (bloom) { bloom.strength = l === "night" ? 0.32 : 0.04; bloom.threshold = l === "night" ? 0.86 : 0.95; bloom.radius = 0.35; }
     tubes.forEach(drawTag);
     $("#lookBtn").textContent = l === "night" ? "☀" : "☾";
   }

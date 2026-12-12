@@ -28,8 +28,10 @@ if (window.HB_YM) {
       if (bg && /^#[0-9a-f]{6}$/i.test(bg)) {
         var n = parseInt(bg.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
         document.documentElement.dataset.theme = (0.2126 * r + 0.7152 * g + 0.0722 * b) < 128 ? "dark" : "light";
+        window.HB_TG_THEME = document.documentElement.dataset.theme;
       }
     }
+    try { var tp2 = localStorage.getItem("hb.theme"); if (tp2 === "dark" || tp2 === "light") document.documentElement.dataset.theme = tp2; } catch (e) {}
     var sp = hp.get("tgWebAppStartParam") || new URLSearchParams(location.search).get("start");   /* ?start=cards — от кнопки бота */
     if (sp && /^[a-z0-9-]{1,16}$/.test(sp)) window.HB_START = sp;
   } catch (e) {}
@@ -73,6 +75,7 @@ if (window.HB_YM) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./v5.css?v=5000">
 <style>
 /* Layout: шапка приложения (предмет + вкладки) → список модулей / модуль «лист в клетку» с карточкой / ловушки. Стиль «Тетрадь». */
 :root {
@@ -1565,38 +1568,23 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="plan-lb-nav"><button type="button" id="plan-lb-prev">← Назад</button><button type="button" id="plan-lb-next">Дальше →</button></div>
 </div>
 <div class="splash" id="splash" aria-hidden="true">
-  <div class="sp-box">
-    <svg class="sp-chain" viewBox="0 0 300 76" role="img" aria-label="Этанол превращается в этаналь">
-      <defs>
-        <marker id="sp-ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" style="fill: var(--accent)"></path>
-        </marker>
-      </defs>
-      <g class="sp-node sp-a">
-        <rect x="4" y="14" width="96" height="50" rx="11"></rect>
-        <text class="f" x="52" y="38" text-anchor="middle">C<tspan dy="3.4" font-size="10">2</tspan><tspan dy="-3.4">H</tspan><tspan dy="3.4" font-size="10">5</tspan><tspan dy="-3.4">OH</tspan></text>
-        <text class="n" x="52" y="54" text-anchor="middle">этанол</text>
-      </g>
-      <text class="sp-cond" x="150" y="31" text-anchor="middle">CuO, t</text>
-      <g class="sp-grow"><line class="sp-line" x1="108" y1="39" x2="190" y2="39"></line></g>
-      <circle class="sp-dot" cx="114" cy="39" r="3.6"></circle>
-      <g class="sp-node sp-b">
-        <rect x="200" y="14" width="96" height="50" rx="11"></rect>
-        <text class="f" x="248" y="38" text-anchor="middle">CH<tspan dy="3.4" font-size="10">3</tspan><tspan dy="-3.4">–CHO</tspan></text>
-        <text class="n" x="248" y="54" text-anchor="middle">этаналь</text>
-      </g>
-    </svg>
-    <p class="sp-kicker">тренажёр от Матвея</p>
-    <h1 class="sp-title">Химбио без зубрёжки</h1>
-    <div class="sp-bar"><i></i></div>
-  </div>
+  <div class="sp5"><svg class="atom" viewBox="-100 -100 200 200" aria-hidden="true">
+      <defs><radialGradient id="nuc" cx="40%" cy="35%"><stop offset="0" stop-color="#ff8fb4"/><stop offset=".6" stop-color="#C2185B"/><stop offset="1" stop-color="#7a0f3a"/></radialGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#C2185B" stop-opacity=".35"/><stop offset="1" stop-color="#C2185B" stop-opacity="0"/></radialGradient>
+      <radialGradient id="el" cx="35%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#5aa9e6"/><stop offset="1" stop-color="#2f6fbf"/></radialGradient></defs>
+      <circle r="60" fill="url(#glow)" class="pulse"/>
+      <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/><g transform="rotate(0)"><ellipse rx="86" ry="30" fill="none" stroke="#2f6fbf" stroke-opacity=".45" stroke-width="2"/><circle r="8" fill="url(#el)"><animateMotion dur="1.6s" repeatCount="indefinite" path="M86 0 A86 30 0 1 1 -86 0 A86 30 0 1 1 86 0"/></circle></g></g>
+      <g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/><g transform="rotate(60)"><ellipse rx="86" ry="30" fill="none" stroke="#2f6fbf" stroke-opacity=".45" stroke-width="2"/><circle r="8" fill="url(#el)"><animateMotion dur="2.1s" repeatCount="indefinite" path="M-86 0 A86 30 0 1 1 86 0 A86 30 0 1 1 -86 0"/></circle></g></g>
+      <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/><g transform="rotate(-60)"><ellipse rx="86" ry="30" fill="none" stroke="#2f6fbf" stroke-opacity=".45" stroke-width="2"/><circle r="8" fill="url(#el)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M0 30 A86 30 0 1 1 0 -30 A86 30 0 1 1 0 30"/></circle></g></g>
+      <g class="nucl"><circle cx="-8" cy="-6" r="11" fill="url(#nuc)"/><circle cx="9" cy="-4" r="11" fill="#8a9bb5"/><circle cx="0" cy="9" r="11" fill="url(#nuc)"/><circle cx="-10" cy="10" r="10" fill="#8a9bb5"/><circle cx="10" cy="11" r="10" fill="url(#nuc)"/><circle cx="1" cy="-14" r="10" fill="#8a9bb5"/></g>
+    </svg><div class="sp5-logo">Химбио<br><span>без зубрёжки</span></div><div class="sp5-pg"><i></i></div></div>
 </div>
 
 <div class="wrap">
   <header class="app-head">
     <div class="brand">
       <h1>Химбио без зубрёжки</h1>
-      <span class="ver" id="ver">v4.28.1</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
+      <span class="ver" id="ver">v5.0</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
     </div>
     <div class="subj" role="group" aria-label="Предмет">
       <button type="button" id="s-chem" aria-pressed="true">Химия</button>
@@ -1677,7 +1665,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="foot">
-    <p>Версия 4.28.1. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
+    <p>Версия 5.0. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
   </footer>
 </div>
 
@@ -2218,6 +2206,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     if (window.scrollY > top) window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
+  window.hbGo = (p, o) => go(p, o || {}); window.hbState = state;
   function go(patch, opts = {}) {
     const prev = { ...state };
     Object.assign(state, patch);
@@ -2337,7 +2326,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     ld.innerHTML = '<div class="l3d-load-in"><div class="spin"></div><b>Загружаю 3D-клетку…</b><span>В первый раз — пара секунд</span></div>';
     document.body.appendChild(ld);
     try {
-      const m = await import("./lab3d.js?v=4260");
+      const m = await import("./lab3d.js?v=5000");
       await m.open({ how, topic: topic || "cell", view, onClose: () => { l3dBusy = false; } });
       ld.remove();
     } catch (e) {
@@ -2355,7 +2344,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     ld.innerHTML = '<div class="l3d-load-in"><div class="spin"></div><b>Расставляю пробирки…</b><span>В первый раз — пара секунд</span></div>';
     document.body.appendChild(ld);
     try {
-      const m = await import("./chemlab.js?v=4220");
+      const m = await import("./chemlab.js?v=5000");
       await m.open({ mode, ovr, toBalance: (k) => { if (window.hbOvrStart) window.hbOvrStart(k); }, onClose: () => { chlBusy = false; } });
       ld.remove(); hbGoalOnce("chemlab_open", { how });
     } catch (e) {
@@ -2370,7 +2359,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   function hbOpenAnat(how, scn) {
     if (anOv) return; hbDay();
     anOv = document.createElement("div"); anOv.className = "anat-ov";
-    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>Загружаю тело человека…</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="anat/index.html?embed=1&v=4261' + (scn ? "&scn=" + scn : "") + '"></iframe>';
+    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>Загружаю тело человека…</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="anat/index.html?embed=1&v=4261' + (scn ? (scn.charAt(0) === "&" ? scn : "&scn=" + scn) : "") + '"></iframe>';
     document.body.appendChild(anOv); document.body.style.overflow = "hidden";
     try { if (window.hbPE) window.hbPE("anat", how); } catch (e) {}
   }
@@ -2555,7 +2544,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       hbSkPaint(); toast(`Цель дня: ${n} верных ответов`);
     });
   }
-  window.hbStreakInfo = hbStreak;
+  window.hbStreakInfo = hbStreak; window.hbRight = (t, q, id) => hbRight(t, q, id);
   function hbRight(tag, q, id) {
     hbDay(); hbCountRight();
     try {
@@ -9434,11 +9423,11 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       }
     } catch (e) {}
     const paint = () => {
-      document.documentElement.dataset.theme = w.colorScheme === "dark" ? "dark" : "light";
+      window.HB_TG_THEME = w.colorScheme === "dark" ? "dark" : "light"; if (!/^(dark|light)$/.test(localStorage.getItem("hb.theme") || "")) document.documentElement.dataset.theme = window.HB_TG_THEME;
       const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
       try { w.setHeaderColor(bg); w.setBackgroundColor(bg); } catch (e) {}
     };
-    paint();
+    window.hbPaint = paint; paint();
     try {
       w.onEvent("themeChanged", paint);
       w.onEvent("activated", () => { if (state === "need") check(false); });
@@ -9496,5 +9485,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   }
 })();
 </script>
+<script src="./shorts.js?v=5000"></script>
+<script src="./v5.js?v=5000"></script>
 </body>
 </html>
