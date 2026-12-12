@@ -1530,6 +1530,15 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
 .ch-mr.no .ch-mb button.on:not(.right) { border-color: var(--bad); background: var(--bad); color: #fff; }
 @media (max-width: 360px) { .ch-mr { grid-template-columns: 1fr; } .ch-mb { justify-content: flex-end; } }
 .nk-tab { table-layout: fixed; } .nk-tab th, .nk-tab td { overflow-wrap: anywhere; }
+/* v4.28: Банк ФИПИ — закреп */
+.bk-pin { position: relative; display: block; width: 100%; text-align: left; margin: 0 0 12px; padding: 14px 44px 14px 14px; border-radius: 18px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.bk-pin:active { transform: scale(.99); }
+.bk-pin:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bk-pin-tag { display: inline-block; margin: 0 0 6px; padding: 3px 8px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font: 700 11px/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .05em; }
+.bk-pin b { display: block; font: 700 17px/1.2 var(--font-display); }
+.bk-pin small { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.bk-pin em { display: block; margin-top: 6px; font-style: normal; font-size: 12.5px; font-weight: 600; color: var(--ok); }
+.bk-pin-go { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--accent); }
 </style>
 </head>
 <body class="locked">
@@ -1587,7 +1596,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <header class="app-head">
     <div class="brand">
       <h1>Химбио без зубрёжки</h1>
-      <span class="ver" id="ver">v4.27</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
+      <span class="ver" id="ver">v4.28</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
     </div>
     <div class="subj" role="group" aria-label="Предмет">
       <button type="button" id="s-chem" aria-pressed="true">Химия</button>
@@ -1668,7 +1677,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="foot">
-    <p>Версия 4.27. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
+    <p>Версия 4.28. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
   </footer>
 </div>
 
@@ -2379,6 +2388,19 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     }
   });
   window.hbOpenAnat = hbOpenAnat;
+  /* v4.28: Банк ФИПИ грузится по требованию (bank.js + bank/*.json) */
+  let bkP = null;
+  function hbOpenBank(subj, how, line) {
+    hbDay();
+    try { if (window.hbPE) window.hbPE("bank", how); } catch (e) {}
+    const run = () => { try { window.HB_BANK.open(subj, line); } catch (e) {} };
+    if (window.HB_BANK) return run();
+    bkP = bkP || new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "./bank.js?v=4280"; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); });
+    bkP.then(run, () => { bkP = null; toast("Не получилось открыть банк заданий. Проверь интернет."); });
+  }
+  window.hbOpenBank = hbOpenBank;
+  window.hbBankClosed = () => { if (typeof renderList === "function" && !state.module) renderList(); };
+
   const l3dCard = (topic, title, sub) => `<button type="button" class="l3d-cta" data-l3d="${topic}"><span class="l3d-cta-art" aria-hidden="true"></span><span class="l3d-cta-txt"><i>Новое</i><b>${title}</b><small>${sub}</small></span><span class="l3d-cta-go">Открыть</span></button>`;
   document.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest("[data-l3d]"); if (b) hbOpen3D("module", b.dataset.l3d); });
   /* v4.14: настоящие скриншоты планера — галерея в окне, по тапу во весь экран с увеличением */
@@ -7407,8 +7429,12 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
       <span class="chl-pin-img"><img src="img/anat.jpg?v=1" alt="Тело человека в 3D: скелет и органы" decoding="async"><span class="chl-pin-tag">📌 3D-анатомия · биология</span><span class="chl-pin-new">новое</span></span>
       <span class="chl-pin-in"><span><b>Тело человека в 3D</b><small>Органы в разрезе, сердце бьётся, нефрон делает мочу — с ловушками ЕГЭ на каждой детали</small>${anProg ? `<em>${anProg}</em>` : ""}</span><span class="chl-pin-go">Открыть →</span></span>
     </button>`;
+    /* v4.28: Банк ФИПИ — реальные задания по номерам ЕГЭ */
+    let bkProg = "";
+    try { const n = (JSON.parse(localStorage.getItem("hb.bank.n") || "{}") || {})[state.subject] || 0; if (n) bkProg = `решено ${n} — продолжить`; } catch (e) {}
+    const bkPin = `<button type="button" class="bk-pin" id="bk-pin"><span class="bk-pin-tag">Банк ФИПИ · новое</span><b>${state.subject === "chem" ? "482 задания ФИПИ по химии" : "404 задания ФИПИ по биологии"}</b><small>По номерам ЕГЭ, как в бланке: вписываешь ответ — сразу видишь, верно ли. Вторая часть — с эталонными решениями.</small>${bkProg ? `<em>${bkProg}</em>` : ""}<span class="bk-pin-go" aria-hidden="true">→</span></button>`;
     const mvPin = state.subject !== "bio" ? "" : `<div class="mv-pin"><p><span class="ch-3d-i" aria-hidden="true">3D</span><b>Новое 3D в движении</b><small>клетка за работой</small></p><div class="ch-3d"><button type="button" class="ch-3d-b" data-mv="transport"><span>Транспорт через мембрану</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="osmos"><span>Осмос и плазмолиз</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="virus"><span>Бактериофаг атакует бактерию</span><em>→</em></button><button type="button" class="ch-3d-b" data-mv="gamet"><span>Сперматогенез и овогенез</span><em>→</em></button></div></div>`;
-    vList.innerHTML = hbSkCard() + planCard() + chlPin + anPin + mvPin + v3 + `<p class="intro">${intro}</p>` + groups.map(g => `
+    vList.innerHTML = hbSkCard() + planCard() + bkPin + chlPin + anPin + mvPin + v3 + `<p class="intro">${intro}</p>` + groups.map(g => `
       <div class="group">
         <h2>${g}</h2>
         <div class="mods">${mods.filter(m => m.group === g).map(m => `
@@ -7421,6 +7447,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     hbSkBind();
     const cp = document.getElementById("chl-pin"); if (cp) cp.addEventListener("click", () => hbOpenChem("pin"));
     const ap = document.getElementById("an-pin"); if (ap) ap.addEventListener("click", () => hbOpenAnat("pin"));
+    const bkp = document.getElementById("bk-pin"); if (bkp) bkp.addEventListener("click", () => hbOpenBank(state.subject, "pin"));
     vList.querySelectorAll("[data-mv]").forEach(b => b.addEventListener("click", () => hbOpen3D("pin", b.dataset.mv)));
     hbWatchUpsell();
     const v3b = document.getElementById("v3-mix");
@@ -9268,6 +9295,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   else if (/^(kl-)?(endo|mem|osm|sekr)$/.test(h)) go({ subject: "bio", module: "kl-" + h.replace(/^kl-/, "") }, { noScroll: true });
   else if (/^(kl-energ|kl-foto|kl-bios|kl-vir|org-razm|org-ontog|genetika|org-izm|org-sel|mn-bakt|mn-grib|mn-rast|cikly|mn-zhiv|ev-uch|ev-chel|eko-sist|eko-bio)$/.test(h)) go({ subject: "bio", module: h }, { noScroll: true });
   else if (h === "plan" || h === "planp") { go({}, { noScroll: true }); planShow(h === "planp" ? "push" : "bot"); }   /* planp — кнопка «Забрать планер» в сообщении бота */
+  else if (h === "bank" || h === "bank-bio" || h === "bank-chem") { go({ subject: h === "bank-bio" ? "bio" : "chem" }, { noScroll: true }); hbOpenBank(h === "bank-bio" ? "bio" : "chem", "start"); }
   else if (h === "ovr") go({ subject: "chem", module: "ovr" }, { noScroll: true });
   else if (h === "atom" || h === "svyaz" || h === "kislorod") go({ subject: "chem", module: h }, { noScroll: true });
   else if (h === "anat" || String(h || "").startsWith("anat-")) { go({ subject: "bio" }, { noScroll: true }); hbOpenAnat("start", h.split("-")[1]); }
