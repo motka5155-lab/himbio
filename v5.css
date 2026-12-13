@@ -363,3 +363,6 @@ html.v5-thx,html.v5-thx *,html.v5-thx *::before,html.v5-thx *::after{transition:
 #v5 #shop{padding-bottom:calc(170px + var(--tg-bottom,0px))}
 #v5 #shop:not(.on) .sh-bar{display:none}
 #v5 #shMan svg{max-height:min(34vh,260px);width:auto;max-width:100%}
+/* 5.1.1: старые разделы внутри 5.x — без второй шапки, второй серии и второго банка (это есть в новом меню) */
+body.v5-legacy .app-head .brand,body.v5-legacy #sk-card,body.v5-legacy #bk-pin{display:none!important}
+body.v5-legacy .app-head{padding-top:calc(14px + var(--tg-top,0px))}
