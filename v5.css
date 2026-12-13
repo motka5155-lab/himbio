@@ -403,3 +403,5 @@ body.v5-legacy .app-head{padding-top:calc(14px + var(--tg-top,0px))}
 @keyframes v5print{0%{opacity:.9}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){#v5 #v5walk .wk-in{animation:none}}
 #v5 #home{padding-bottom:calc(190px + var(--tg-bottom,0px))}
+/* 5.1.4: «Вариант» по центру на широком экране */
+@media (min-width:760px){#v-var{max-width:680px;margin-left:auto!important;margin-right:auto!important}}
