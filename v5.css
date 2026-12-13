@@ -366,3 +366,23 @@ html.v5-thx,html.v5-thx *,html.v5-thx *::before,html.v5-thx *::after{transition:
 /* 5.1.1: старые разделы внутри 5.x — без второй шапки, второй серии и второго банка (это есть в новом меню) */
 body.v5-legacy .app-head .brand,body.v5-legacy #sk-card,body.v5-legacy #bk-pin{display:none!important}
 body.v5-legacy .app-head{padding-top:calc(14px + var(--tg-top,0px))}
+/* 5.1.2: огоньки, примерка с искрами, мандариновый дождь, снеговик гуляет */
+#v5 .garland{height:30px;overflow:visible}
+#v5 .garland .bulb{transform-box:fill-box;transform-origin:50% 0}
+#v5 .garland .glow{opacity:.35;animation:v5tw 2.4s ease-in-out infinite}
+@keyframes v5tw{0%,100%{opacity:.12}50%{opacity:.55}}
+#v5 .it-pop{transform-box:fill-box;transform-origin:50% 50%;animation:v5pop .65s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes v5pop{0%{transform:scale(0) rotate(-15deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+#v5 .spk{animation:v5spk 1s ease-out both}
+@keyframes v5spk{0%{opacity:0}15%{opacity:1}70%{opacity:1}100%{opacity:0}}
+#v5 .spk .ray{transform-box:view-box;transform-origin:0 0;animation:v5ray 1s ease-out both}
+@keyframes v5ray{0%{transform:scale(.3)}100%{transform:scale(1.35)}}
+.v5-rain{position:fixed;inset:0;z-index:3600;pointer-events:none;overflow:hidden}
+.v5-rain i{position:absolute;top:-60px;font-style:normal;animation-name:v5fall;animation-timing-function:cubic-bezier(.35,.1,.6,1);animation-fill-mode:both;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+@keyframes v5fall{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translateY(calc(100vh + 120px)) rotate(var(--r));opacity:1}}
+#v5 .sh-home{animation:v5walk 3.2s ease-in-out infinite}
+@keyframes v5walk{0%,100%{transform:translateX(-7px) rotate(-3deg)}12%{transform:translateX(-4px) translateY(-4px) rotate(0)}25%{transform:translateX(-1px) rotate(3deg)}37%{transform:translateX(2px) translateY(-4px) rotate(0)}50%{transform:translateX(7px) rotate(-3deg)}62%{transform:translateX(4px) translateY(-4px) rotate(0)}75%{transform:translateX(1px) rotate(3deg)}87%{transform:translateX(-2px) translateY(-4px) rotate(0)}}
+#v5 .sh-home.hop svg{animation:v5hop .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes v5hop{0%{transform:scale(.6) translateY(10px)}60%{transform:scale(1.12) translateY(-6px)}100%{transform:none}}
+#v5 #shMan svg{overflow:visible}
+@media (prefers-reduced-motion:reduce){#v5 .sh-home{animation:none}}
