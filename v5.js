@@ -124,11 +124,12 @@
     </div>
     <div class="card"><b>Все разделы</b><p class="k" style="margin:4px 0 12px">Темы, схемы, тренировки, ловушки и вариант — полным списком, как раньше.</p><button class="btn ghost" type="button" data-legacy="learn">Открыть все разделы</button></div>
     <div class="card"><b>Канал Матвея</b><p class="k" style="margin:4px 0 12px">Разборы, новые темы тренажёра и подготовка к ЕГЭ.</p><button class="btn ghost" type="button" data-chan>Открыть канал в Telegram</button></div>
-    <p class="ver5">Химбио без зубрёжки · версия 5.1.2</p>
+    <p class="ver5">Химбио без зубрёжки · версия 5.1.3</p>
   </section>
   <div class="shade" id="v5shade"></div>
   <div class="sheet" id="v5sheet" role="dialog" aria-label="Серия"></div>
   ${P.player}
+  <div id="v5prints" aria-hidden="true"></div><button type="button" id="v5walk" data-go="shop" aria-label="Снеговик — гардероб"><span class="wk-in"></span><span class="wk-sh"></span></button>
   <div class="toast" id="v5toast" role="status"></div>
   ${P.nav}`;
   root.querySelector(".nav").removeAttribute("id");
@@ -157,14 +158,14 @@
   function show(id, ev, isBack) {
     const navHi = () => { document.body.classList.toggle("v5-onb", ONB.includes(id)); $$(".nav button").forEach((b) => b.classList.toggle("on", b.dataset.go === id || (id === "hub" && b.dataset.go === "d3"))); };
     if (legacy) leaveLegacy();
-    if (id === cur) { prep(id); navHi(); return; }
+    if (id === cur) { prep(id); navHi(); root.dataset.scr = id; walkKick(); return; }
     if (busy) return;
     const from = cur ? $("#" + cur) : null, to = $("#" + id);
     if (NAV_ON.includes(id) && !isBack) hist = [];
     if (!isBack && cur && !ONB.includes(cur) && !NAV_ON.includes(id)) hist.push(cur);
     prep(id);
     navHi();
-    to.classList.add("on"); cur = id;
+    to.classList.add("on"); cur = id; root.dataset.scr = id; walkKick();
     if (!from || RM) { if (from) from.classList.remove("on"); return; }
     busy = true;
     const D = 520, dir = isBack ? -1 : 1;
@@ -201,9 +202,8 @@
       <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 10px"><span class="big">${Math.min(n, 999)}</span><span class="k">из ${g} верных ответов</span></div>
       <div class="bar" style="margin-right:70px"><i data-w="${Math.min(100, Math.round(n / g * 100))}%"></i></div>
       <button class="btn" style="margin-top:14px" type="button" data-cont>${cont}</button>`;
-    { const gc = $("#v5goal"); if (!snowMan) { snowMan = document.createElement("button"); snowMan.type = "button"; snowMan.className = "sh-home"; snowMan.setAttribute("aria-label", "Гардероб снеговика"); snowMan.dataset.go = "shop"; }
-      snowMan.innerHTML = manSvg(SH5.eq); gc.appendChild(snowMan);
-      if (homePop) { homePop = false; snowMan.classList.remove("hop"); void snowMan.offsetWidth; snowMan.classList.add("hop"); } }
+    { const wk = $("#v5walk"); wk.querySelector(".wk-in").innerHTML = manSvg(SH5.eq);
+      if (homePop) { homePop = false; wk.classList.remove("hop"); void wk.offsetWidth; wk.classList.add("hop"); } }
     rQuests($("#v5quests"));
     const c = bankSum("chem"), b = bankSum("bio");
     $("#v5bankc").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Банк ФИПИ</b><span class="tag">${c.n + b.n} заданий</span></div>
@@ -637,6 +637,31 @@
   { let n = 0, tm = 0; root.addEventListener("click", (e) => { if (!e.target.closest(".ver5")) return; n = Date.now() - tm < 900 ? n + 1 : 1; tm = Date.now();
       if (n >= 5) { n = 0; FILM = !FILM; try { localStorage.setItem("hb.v5.film.on", FILM ? "1" : "0"); } catch (er) {} loadShop(); shSave(); hap("success");
         toast(FILM ? "🎬 Режим съёмки: все вещи открыты, 🍊 999. Твой настоящий гардероб не тронут" : "Режим съёмки выключен — вернулся твой гардероб"); prep(cur); } }); }
+  /* 5.1.3: снеговик гуляет по главной — ходит вдоль нижнего края, останавливается, оставляет следы на снегу */
+  const WK = { x: 30, dir: 1, v: 26, pause: 0, raf: 0, last: 0, step: 0 };
+  function walkKick() { if (!WK.raf && cur === "home" && !legacy && !RM) { WK.last = performance.now(); WK.raf = requestAnimationFrame(walkLoop); } }
+  function walkLoop(t) {
+    WK.raf = 0;
+    if (cur !== "home" || legacy || document.hidden) return;
+    const el = $("#v5walk"), dt = Math.min(0.05, (t - WK.last) / 1000); WK.last = t;
+    const max = Math.max(40, root.clientWidth - el.offsetWidth - 8), lo = Math.max(8, (root.clientWidth - 560) / 2), hi = Math.min(max, lo + 560 - el.offsetWidth);
+    if (WK.pause > 0) { WK.pause -= dt; el.classList.add("idle"); }
+    else {
+      el.classList.remove("idle");
+      WK.x += WK.dir * WK.v * dt; WK.step += WK.v * dt;
+      if (WK.x > hi) { WK.x = hi; WK.dir = -1; WK.pause = 1.2 + Math.random() * 1.5; }
+      if (WK.x < lo) { WK.x = lo; WK.dir = 1; WK.pause = 1.2 + Math.random() * 1.5; }
+      if (Math.random() < dt * 0.12) WK.pause = 1 + Math.random() * 2;
+      if (WK.step > 18) { WK.step = 0; print(WK.x + el.offsetWidth / 2 + (Math.random() * 10 - 5)); }
+    }
+    el.style.transform = `translateX(${WK.x.toFixed(1)}px)`; el.style.setProperty("--lean", WK.pause > 0 ? "0deg" : WK.dir * 5 + "deg");
+    WK.raf = requestAnimationFrame(walkLoop);
+  }
+  function print(x) {
+    if (!snowOn) return;
+    const p = document.createElement("i"); p.style.left = x + "px"; $("#v5prints").appendChild(p); setTimeout(() => p.remove(), 2600);
+  }
+  document.addEventListener("visibilitychange", walkKick);
   window.HB5 = { show, toLegacy, leaveLegacy, refresh: () => cur && prep(cur) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
