@@ -83,6 +83,17 @@
     </div>
     <div class="row wrap3" id="v5stiles"></div>
   </section>
+  <section class="scr" id="cards">
+    <div class="top"><button class="back" type="button" data-back aria-label="Назад">←</button><div class="h" style="flex:1;font-size:18px">Карточки</div><span class="tag" id="cdTot"></span></div>
+    <p class="k" style="margin:-4px 2px 12px">Названия веществ, кислоты, радикалы и полимеры для ЕГЭ. Переворачиваешь — сверяешь — карточка уходит из колоды, когда вспомнил.</p>
+    <div class="seg" id="cdDir"><button type="button" data-cdir="f2n">Формула → название</button><button type="button" data-cdir="n2f">Название → формула</button></div>
+    <div class="row wrap3" id="cdDecks"></div>
+    <p class="k" style="margin-top:12px;font-size:12px">Карточки собраны по материалам репетитора по химии Аси Подгорновой.</p>
+  </section>
+  <section class="scr" id="cardrun">
+    <div class="top"><button class="back" type="button" data-back aria-label="Назад">←</button><div class="h" style="flex:1;font-size:18px" id="crT"></div><span class="tag" id="cardN"></span></div>
+    <div id="crBody"></div>
+  </section>
   ${P.d3}
   <section class="scr" id="hub">
     <div class="top"><button class="back" type="button" data-back aria-label="Назад">←</button><div class="h" style="flex:1;font-size:18px" id="hubT"></div></div>
@@ -104,7 +115,7 @@
     </div>
     <div class="card"><b>Все разделы</b><p class="k" style="margin:4px 0 12px">Темы, схемы, тренировки, ловушки и вариант — полным списком, как раньше.</p><button class="btn ghost" type="button" data-legacy="learn">Открыть все разделы</button></div>
     <div class="card"><b>Канал Матвея</b><p class="k" style="margin:4px 0 12px">Разборы, новые темы тренажёра и подготовка к ЕГЭ.</p><button class="btn ghost" type="button" data-chan>Открыть канал в Telegram</button></div>
-    <p class="ver5">Химбио без зубрёжки · версия 5.0</p>
+    <p class="ver5">Химбио без зубрёжки · версия 5.0.1</p>
   </section>
   <div class="shade" id="v5shade"></div>
   <div class="sheet" id="v5sheet" role="dialog" aria-label="Серия"></div>
@@ -118,6 +129,7 @@
 
   /* ── навигация, переход «листание» ── */
   let cur = null, hist = [], busy = false, legacy = false;
+  const SI = () => (SEASON ? "❄️" : "🔥");
   const RM = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let sj = prof.subj && prof.subj[0] === "bio" ? "bio" : "chem";
   function prep(id) {
@@ -125,8 +137,9 @@
     if (id === "study") rStudy();
     if (id === "progress") rProg();
     if (id === "profile") rProf();
+    if (id === "cards") rCards();
     if (ONB.includes(id)) rOnb(id);
-    $$("[data-streak]").forEach((b) => { const s = streak(); b.textContent = "🔥 " + s.n + (id === "progress" ? " " + plDays(s.n) : ""); });
+    $$("[data-streak]").forEach((b) => { const s = streak(); b.textContent = SI() + " " + s.n + (id === "progress" ? " " + plDays(s.n) : ""); });
     const sc = $("#" + id); sc.scrollTop = 0;
     sc.querySelectorAll(".bar i[data-w]").forEach((i) => { i.style.width = "0"; setTimeout(() => (i.style.width = i.dataset.w), 300); });
   }
@@ -161,11 +174,12 @@
     window.scrollTo(0, 0);
   }
   function leaveLegacy() {
-    legacy = false; document.body.classList.remove("v5-legacy"); document.body.classList.add("v5-on");
+    legacy = false; document.body.classList.remove("v5-legacy"); document.body.classList.add("v5-on"); window.scrollTo(0, 0);
     try { if (window.hbState && window.hbState.module) window.hbGo({ module: null }, { noScroll: true }); } catch (e) {}
   }
 
   /* ── главная ── */
+  let snowMan = null;
   function lastBank() { const l = LS.get("hb.bank.last", null); return l && BANK[l.s] && BANK[l.s][l.l] ? l : null; }
   function rHome() {
     const nm = okName(prof.name) ? esc(prof.name) : "";
@@ -175,7 +189,8 @@
     $("#v5goal").innerHTML = `<div class="k">Цель дня</div>
       <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0 10px"><span class="big">${Math.min(n, 999)}</span><span class="k">из ${g} верных ответов</span></div>
       <div class="bar" style="margin-right:70px"><i data-w="${Math.min(100, Math.round(n / g * 100))}%"></i></div>
-      <button class="btn" style="margin-top:14px" type="button" data-cont>${cont}</button>${SEASON && snowOn ? P.snow : ""}`;
+      <button class="btn" style="margin-top:14px" type="button" data-cont>${cont}</button>`;
+    { const gc = $("#v5goal"); if (SEASON && snowOn) { if (!snowMan) { const t = document.createElement("div"); t.innerHTML = P.snow; snowMan = t.firstElementChild; } gc.appendChild(snowMan); } }
     const c = bankSum("chem"), b = bankSum("bio");
     $("#v5bankc").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>Банк ФИПИ</b><span class="tag">${c.n + b.n} заданий</span></div>
       <div class="mini"><b>Химия</b><div class="bar"><i data-w="${Math.round(c.s / c.n * 100)}%"></i></div><span class="k">${c.s}/${c.n}</span></div>
@@ -199,7 +214,7 @@
     const T = sj === "chem"
       ? [tile('data-legacy="learn"', "📚", "Темы", "Теория, схемы и тренировки"), tile('data-legacy="quiz"', "✅", "Проверь себя", "Тесты по темам"),
          tile('data-legacy="traps"', "🪤", "Ловушки ЕГЭ", "Где теряют баллы"), tile('data-legacy="var"', "📝", "Вариант", "Собери вариант ЕГЭ"),
-         tile('data-legacy="cards"', "🃏", "Карточки", "Повтор за 5 минут"), tile('data-go="hub" data-hub="0"', "🧪", "Пробирки 3D", "Задание 24, ОВР, пары")]
+         tile('data-go="cards"', "🃏", "Карточки", "Названия веществ · 193"), tile('data-go="hub" data-hub="0"', "🧪", "Пробирки 3D", "Задание 24, ОВР, пары")]
       : [tile('data-legacy="learn"', "📚", "Темы", "Теория, схемы и тренировки"), tile('data-legacy="quiz"', "✅", "Проверь себя", "Тесты по темам"),
          tile('data-legacy="traps"', "🪤", "Ловушки ЕГЭ", "Где теряют баллы"), tile('data-anat="&m=quiz"', "🎯", "Угадай орган", "Анатомия на время"),
          tile('data-go="hub" data-hub="1"', "🧬", "Клетка 3D", "12 тем в 3D"), tile('data-go="hub" data-hub="2"', "🫀", "Анатомия 3D", "Атлас и органы")];
@@ -220,12 +235,58 @@
     } catch (e) {}
     toast("Не получилось открыть 3D. Обнови Телеграм и попробуй ещё раз.");
   }
+  /* ── карточки: данные и прогресс из старого раздела (hb.cards.v1), вид — из концепта ── */
+  const CA = () => window.hbCardsApi;
+  const CD = { deck: null, q: [], total: 0, known: 0, flip: false, stage: "ask", again: {} };
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const deckCards = (id) => { const A = CA(); if (!A) return []; return id === "all" ? A.CARDS.decks.flatMap((d) => d.cards.map((c) => Object.assign({ _d: d.id }, c))) : (A.CARDS.decks.find((d) => d.id === id) || { cards: [] }).cards.map((c) => Object.assign({ _d: id }, c)); };
+  const DCOL = ["#C2185B", "#2f80c9", "#1f9d64", "#e8743b", "#7b4fd6", "#b86e00"];
+  function rCards() {
+    const A = CA(); if (!A) { $("#cdDecks").innerHTML = '<p class="empty">Карточки загружаются…</p>'; return; }
+    const all = deckCards("all"), kn = all.filter((c) => A.cs.k[c.id]).length;
+    $("#cdTot").textContent = `${kn} / ${all.length}`;
+    $$("#cdDir button").forEach((b) => b.classList.toggle("on", b.dataset.cdir === A.cs.dir));
+    $("#cdDecks").innerHTML = A.CARDS.decks.map((d, i) => { const cs = d.cards, k = cs.filter((c) => A.cs.k[c.id]).length;
+      return `<button class="tile" type="button" data-cdeck="${d.id}" style="border-top:4px solid ${DCOL[i % 6]}"><span><b style="margin-top:0">${esc(d.title)}</b><span class="k">${esc(d.sub)}</span></span><span><span class="k" style="display:block;margin-bottom:5px">${k} из ${cs.length}</span><span class="bar" style="height:6px;display:block"><i style="width:${Math.round(k / cs.length * 100)}%;background:${DCOL[i % 6]}"></i></span></span></button>`; }).join("")
+      + `<button class="tile" type="button" data-cdeck="all"><span style="font-size:24px">🔀</span><span><b>Все вперемешку</b><span class="k">${all.length - kn} ещё не выучено</span></span></button>`;
+  }
+  function cdStart(id, all) {
+    const A = CA(); if (!A) return;
+    const cs = deckCards(id), fresh = cs.filter((c) => !A.cs.k[c.id]);
+    CD.deck = id; CD.q = shuffle(all || !fresh.length ? cs : fresh).slice(0, 15); CD.total = CD.q.length; CD.known = 0; CD.again = {}; CD.flip = false; CD.stage = "ask";
+    const d = A.CARDS.decks.find((x) => x.id === id);
+    $("#crT").textContent = d ? d.title : "Все вперемешку";
+  }
+  function rRun() {
+    const A = CA(), b = $("#crBody");
+    if (!CD.q.length) {
+      $("#cardN").textContent = `${CD.total} / ${CD.total}`;
+      b.innerHTML = `<div class="card" style="text-align:center;padding:26px 16px"><div style="font-size:44px">🎉</div><b style="font-size:18px;display:block;margin:8px 0 4px">Колода пройдена</b><p class="k">С первого раза вспомнил ${CD.known} из ${CD.total}. Выученные карточки больше не попадутся, пока не начнёшь колоду заново.</p></div>
+        <div class="row"><button class="btn ghost" type="button" data-cdback>К колодам</button><button class="btn" type="button" data-cdmore>Ещё 15</button></div>`;
+      return;
+    }
+    const c = CD.q[0];
+    $("#cardN").textContent = `${CD.total - CD.q.length + 1} / ${CD.total}`;
+    b.innerHTML = `<div class="flip cdf${CD.flip ? " on" : ""}" id="flip" role="button" tabindex="0" aria-label="Перевернуть карточку"><div class="in"><div class="f fr">${A.face(c, "front", c._d)}</div><div class="f bk">${A.face(c, "back", c._d)}</div></div></div>
+      ${CD.stage === "ask" ? `<div class="row"><button class="btn ghost" type="button" data-cd="no">🔁 Не помню</button><button class="btn" type="button" data-cd="know">✓ Знаю</button></div>`
+      : CD.stage === "check" ? `<p class="k" style="text-align:center;margin-bottom:8px">Сверь с ответом. Правильно вспомнил?</p><div class="row"><button class="btn ghost" type="button" data-cd="wrong">Нет, ошибся</button><button class="btn" type="button" data-cd="right">Да, верно</button></div>`
+      : `<p class="k" style="text-align:center;margin-bottom:8px">Ничего — карточка вернётся через пару карточек</p><button class="btn" type="button" data-cd="next">Дальше</button>`}
+      <p class="k" style="text-align:center;margin-top:12px">${CD.q.length > 1 ? "в очереди ещё " + (CD.q.length - 1) : "последняя карточка"}</p>`;
+  }
+  function cdAnswer(k) {
+    const A = CA(), c = CD.q[0];
+    if (k === "know") { CD.flip = true; CD.stage = "check"; hap("light"); return rRun(); }
+    if (k === "no") { CD.flip = true; CD.stage = "miss"; delete A.cs.k[c.id]; A.csave(); CD.again[c.id] = 1; hap("light"); return rRun(); }
+    if (k === "right") { CD.q.shift(); if (!CD.again[c.id]) { CD.known++; A.cs.k[c.id] = 1; A.csave(); A.right(c.id); } hap("success"); }
+    if (k === "wrong" || k === "next") { CD.q.shift(); CD.again[c.id] = 1; delete A.cs.k[c.id]; A.csave(); CD.q.splice(Math.min(3, CD.q.length), 0, c); hap("warning"); }
+    CD.flip = false; CD.stage = "ask"; rRun(); $("#cardrun").scrollTop = 0;
+  }
   /* ── прогресс ── */
   const HC = (r) => r == null ? "none" : r >= 1 ? "#1f9d64" : r >= .6 ? "#7cc08f" : r >= .3 ? "#f0b429" : "#e8743b";
   function rProg() {
     const s = streak(), set = daysSet(), g = goalN(), n = todayN();
     let d14 = ""; const d = new Date(); d.setDate(d.getDate() - 13);
-    for (let i = 0; i < 14; i++) { d14 += `<i class="${set.has(dayKey(d)) ? "on" : ""}${i === 13 ? " today" : ""}" title="${d.getDate()}.${d.getMonth() + 1}"></i>`; d.setDate(d.getDate() + 1); }
+    for (let i = 0; i < 14; i++) { d14 += `<i class="${set.has(dayKey(d)) ? "on" + (SEASON ? " snowy" : "") : ""}${i === 13 ? " today" : ""}" title="${d.getDate()}.${d.getMonth() + 1}"></i>`; d.setDate(d.getDate() + 1); }
     $("#v5days").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><b>Серия</b><span class="k">рекорд — ${s.best} ${plDays(s.best)}</span></div>
       <div class="days14">${d14}</div><p class="k" style="margin-top:8px">Последние 14 дней. День засчитывается за верный ответ или шаг в 3D.</p>
       <div class="tog" style="margin-top:6px"><span>Цель дня · ${n} из ${g}</span><div class="seg sm" id="v5gsel">${[5, 10, 20].map((x) => `<button type="button" data-goal="${x}" class="${x === g ? "on" : ""}">${x}</button>`).join("")}</div></div>`;
@@ -249,9 +310,19 @@
   function applyTheme(t) {
     try { if (t === "auto") localStorage.removeItem("hb.theme"); else localStorage.setItem("hb.theme", t); } catch (e) {}
     const sys = window.HB_TG_THEME || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    document.documentElement.dataset.theme = t === "auto" ? sys : t;
-    try { if (window.hbPaint) window.hbPaint(); } catch (e) {}
+    const next = t === "auto" ? sys : t, html = document.documentElement;
+    const apply = () => { html.dataset.theme = next; try { if (window.hbPaint) window.hbPaint(); } catch (e) {} };
+    if (html.dataset.theme === next || RM) return apply();
+    /* 5.0.2: плавная смена темы — круг расходится от кнопки; где не поддерживается — мягкий переход цветов */
+    if (document.startViewTransition && themeXY) {
+      const [x, y] = themeXY, r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      try { const vt = document.startViewTransition(apply);
+        vt.ready.then(() => html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 650, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+        return; } catch (e) {}
+    }
+    html.classList.add("v5-thx"); apply(); clearTimeout(applyTheme.t); applyTheme.t = setTimeout(() => html.classList.remove("v5-thx"), 700);
   }
+  let themeXY = null;
   function rProf() {
     const nm = okName(prof.name) ? prof.name : "Без имени";
     $("#profAva").textContent = (okName(prof.name) ? prof.name[0] : "Х").toUpperCase();
@@ -277,6 +348,12 @@
     if (ok) prof.name = v;
     $("#bubble").textContent = ok ? "Привет, " + v + "!" : "Привет!";
   }
+  { const c1 = $("#o1 .cta"); c1.classList.remove("cta"); c1.classList.add("cta1"); $("#nameIn").after(c1); }
+  $("#nameIn").setAttribute("enterkeyhint", "done");
+  const unscroll = () => setTimeout(() => { try { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; document.body.scrollTop = 0; } catch (e) {} }, 60);
+  $("#nameIn").addEventListener("focus", unscroll);
+  $("#nameIn").addEventListener("blur", unscroll);
+  $("#o1").addEventListener("pointerdown", (e) => { if (e.target !== $("#nameIn") && document.activeElement === $("#nameIn")) $("#nameIn").blur(); });
   $("#nameIn").addEventListener("input", setName);
   $("#nameIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#nameIn").blur(); show("o2"); } });
   $$("#subj .tile").forEach((t, k) => { t.dataset.k = k ? "bio" : "chem"; t.addEventListener("click", () => {
@@ -294,12 +371,12 @@
     const s = streak(), set = daysSet(), g = goalN(), n = todayN();
     const d = new Date(), wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd);
     const wk = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"].map((nm, i) => { const k = dayKey(d), on = set.has(k), today = i === wd, fut = i > wd; d.setDate(d.getDate() + 1);
-      return `<div class="${on ? "on" : ""}${today ? " today" : ""}"><span>${on ? "🔥" : today ? "⏳" : "·"}</span><small>${nm}</small></div>`; }).join("");
+      return `<div class="${on ? "on" : ""}${today ? " today" : ""}"><span>${on ? SI() : today ? "⏳" : "·"}</span><small>${nm}</small></div>`; }).join("");
     $("#v5sheet").innerHTML = `<div class="grab"></div>
-      <div class="stk-h"><span class="stk-fire">🔥</span><div><b>${s.n} ${plDays(s.n)} подряд</b><span class="k">Рекорд — ${s.best} ${plDays(s.best)}</span></div></div>
+      <div class="stk-h"><span class="stk-fire">${SI()}</span><div><b>${s.n} ${plDays(s.n)} подряд</b><span class="k">Рекорд — ${s.best} ${plDays(s.best)}</span></div></div>
       <div class="stk-w">${wk}</div>
       <div class="stk-today"><div style="display:flex;justify-content:space-between;gap:8px"><b>Сегодня</b><span class="k">${n} из ${g} верных</span></div><div class="bar"><i style="width:${Math.min(100, Math.round(n / g * 100))}%"></i></div>
-      <p class="k" style="margin-top:6px">${s.today ? "Огонёк на сегодня уже горит. Цель дня — " + g + " верных ответов." : "Огонёк загорится после первого верного ответа или шага в 3D."}</p></div>
+      <p class="k" style="margin-top:6px">${s.today ? (SEASON ? "Снежинка на сегодня уже есть" : "Огонёк на сегодня уже горит") + ". Цель дня — " + g + " верных ответов." : (SEASON ? "Снежинка появится" : "Огонёк загорится") + " после первого верного ответа или шага в 3D."}</p></div>
       <button class="btn" style="margin-top:12px" type="button" data-cont>Решать задания</button>`;
     $("#v5sheet").classList.add("on"); $("#v5shade").classList.add("on");
   }
@@ -324,9 +401,15 @@
       if (k === "var") return toLegacy({ subject: "chem", tab: "var", module: null });
       return toLegacy({ subject: s2, tab: k, module: null });
     }
+    const cdir = t.closest("[data-cdir]"); if (cdir && CA()) { CA().cs.dir = cdir.dataset.cdir; CA().csave(); rCards(); hap("sel"); return; }
+    const cdk = t.closest("[data-cdeck]"); if (cdk) { cdStart(cdk.dataset.cdeck); rRun(); show("cardrun", e); pe("v5cards", cdk.dataset.cdeck); return; }
+    const cda = t.closest("[data-cd]"); if (cda) { cdAnswer(cda.dataset.cd); return; }
+    if (t.closest("#flip.cdf")) { if (CD.stage === "ask") cdAnswer("know"); else { CD.flip = !CD.flip; $("#flip").classList.toggle("on", CD.flip); } return; }
+    if (t.closest("[data-cdback]")) { show("cards", e, true); hist = hist.filter((x) => x !== "cards"); return; }
+    if (t.closest("[data-cdmore]")) { cdStart(CD.deck); rRun(); return; }
     const an = t.closest("[data-anat]"); if (an) { open3d("anat", an.dataset.anat); return; }
     const d3 = t.closest("[data-3d]"); if (d3) { const i = d3.dataset["3d"].indexOf("|"); open3d(d3.dataset["3d"].slice(0, i), d3.dataset["3d"].slice(i + 1)); return; }
-    const th = t.closest("[data-th]"); if (th) { applyTheme(th.dataset.th); rProf(); hap("sel"); return; }
+    const th = t.closest("[data-th]"); if (th) { const rb = th.getBoundingClientRect(); themeXY = [rb.left + rb.width / 2, rb.top + rb.height / 2]; applyTheme(th.dataset.th); rProf(); hap("sel"); return; }
     if (t.closest("#v5snowSw")) { setSnow(!snowOn); rProf(); hap("sel"); return; }
     const gl = t.closest("[data-goal]"); if (gl) { try { localStorage.setItem("hb.goal.v1", gl.dataset.goal); } catch (er) {} rProg(); hap("sel"); return; }
     if (t.closest("[data-redo]")) { hist = []; show("o1"); return; }
@@ -355,7 +438,7 @@
   }
   let PV = null, PD = null, pT = 0, pPlay = true, pRate = 1, pLast = 0, pIdx = -1, pRaf = 0;
   function pRender(i) { pIdx = i; const sc = PV.sc[i]; $("#plScene").innerHTML = sc[0]; $("#plSub").textContent = sc[1]; }
-  function pUI() { const p = pT / PD.total; $("#plBar").style.width = p * 100 + "%"; $("#plKnob").style.left = p * 100 + "%"; $("#plTime").textContent = fmt(pT) + " / " + fmt(PD.total); $("#plPlay").textContent = pPlay ? "⏸" : "▶"; }
+  function pUI() { const p = pT / PD.total; $("#plBar").style.width = p * 100 + "%"; $("#plKnob").style.left = p * 100 + "%"; $("#plTime").textContent = fmt(pT) + " / " + fmt(PD.total); $("#plPlay").innerHTML = pPlay ? IC.pause : IC.play; $("#plPlay").setAttribute("aria-label", pPlay ? "Пауза" : "Играть"); }
   function pSeek(t) { pT = Math.max(0, Math.min(PD.total - 0.01, t)); let i = PD.st.length - 1; while (i > 0 && PD.st[i] > pT) i--; if (i !== pIdx) pRender(i); pUI(); }
   function pLoop(n) { if (!pl.classList.contains("on")) return; const dt = Math.min(0.1, Math.max(0, (n - pLast) / 1000)); pLast = n; if (pPlay) { pT += dt * pRate; if (pT >= PD.total - 0.02) { pT = PD.total - 0.01; pPlay = false; } pSeek(pT); } pRaf = requestAnimationFrame(pLoop); }
   let plBack = null;
@@ -371,8 +454,11 @@
     pl.classList.remove("on"); cancelAnimationFrame(pRaf);
     try { const w = tgw(); if (w && w.BackButton && plBack) { w.BackButton.offClick(plBack); w.BackButton.hide(); } } catch (e) {} plBack = null;
   }
+  const IC = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>', pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L8.5 12z"/></svg>', next: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="17" y="5" width="3" height="14" rx="1"/><path d="M4 5v14l11.5-7z"/></svg>' };
+  $("#plPrev").innerHTML = IC.prev; $("#plNext").innerHTML = IC.next;
   $("#plX").onclick = closePlayer; $("#plX").setAttribute("aria-label", "Закрыть");
-  const pToggle = () => { if (!pPlay && pT >= PD.total - 0.05) pSeek(0); pPlay = !pPlay; pLast = performance.now(); const o = $("#plPause"); o.textContent = pPlay ? "▶" : "❚❚"; o.classList.remove("on"); void o.offsetWidth; o.classList.add("on"); pUI(); };
+  const pToggle = () => { if (!pPlay && pT >= PD.total - 0.05) pSeek(0); pPlay = !pPlay; pLast = performance.now(); const o = $("#plPause"); o.innerHTML = pPlay ? IC.play : IC.pause; o.classList.remove("on"); void o.offsetWidth; o.classList.add("on"); pUI(); };
   $("#plStage").onclick = pToggle; $("#plPlay").onclick = pToggle;
   $("#plPrev").onclick = () => { let i = pIdx; if (pT - PD.st[i] < 1.2 && i > 0) i--; pIdx = -1; pSeek(PD.st[i]); };
   $("#plNext").onclick = () => { if (pIdx < PD.st.length - 1) { const i = pIdx + 1; pIdx = -1; pSeek(PD.st[i]); } };
@@ -417,7 +503,7 @@
     g.style.display = on ? "" : "none"; if (on) { snowFromTop(); garlandIn(); } else fl.forEach((f) => (f.dead = 0));
     kick(); if (cur === "home") rHome();
   }
-  $$(".scr").forEach((s) => { let last = 0; s.addEventListener("scroll", () => { const y = s.scrollTop, dy = y - last; last = y; push += dy; hills.style.transform = `translateY(${Math.min(y * 0.12, 30)}px)`; hills.style.opacity = Math.max(0, 1 - y / 500); const sm = s.querySelector(".snowman"); if (sm) sm.style.transform = `rotate(${Math.max(-25, Math.min(25, dy * 1.5))}deg)`; kick(); }, { passive: true }); });
+  $$(".scr").forEach((s) => { let last = 0; s.addEventListener("scroll", () => { const y = s.scrollTop, dy = y - last; last = y; push += dy; hills.style.transform = `translateY(${Math.min(y * 0.12, 30)}px)`; hills.style.opacity = Math.max(0, 1 - y / 500); kick(); }, { passive: true }); });
   document.addEventListener("visibilitychange", kick);
 
   /* ── старт ── */
@@ -439,6 +525,12 @@
     show(prof.done ? "home" : "o1");
     if (SEASON && snowOn) { setTimeout(() => { garlandIn(); snowFromTop(); kick(); }, 900); }
   }
+  /* iOS: клавиатура сдвигает страницу — в оболочке возвращаем её на место */
+  const lockSync = () => document.documentElement.classList.toggle("v5-lock", document.body.classList.contains("v5-on"));
+  try { new MutationObserver(lockSync).observe(document.body, { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
+  const back0 = () => { if (!document.body.classList.contains("v5-on")) return; setTimeout(() => { if (window.scrollY || document.documentElement.scrollTop) { window.scrollTo(0, 0); document.documentElement.scrollTop = 0; } }, 80); };
+  document.addEventListener("focusout", back0, true);
+  try { window.visualViewport && window.visualViewport.addEventListener("resize", back0); } catch (e) {}
   window.HB5 = { show, toLegacy, leaveLegacy, refresh: () => cur && prep(cur) };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

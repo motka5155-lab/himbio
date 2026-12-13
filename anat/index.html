@@ -133,6 +133,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
  .chips>*:first-child,.orgs>*:first-child{margin-left:auto}.chips>*:last-child,.orgs>*:last-child{margin-right:auto}.top{max-width:900px;margin:0 auto}}
 @media (min-width:900px){.sheet{left:auto;right:16px;width:380px;bottom:92px;top:auto;max-height:calc(100vh - 220px)}.sheet.off{transform:translateX(20px)}
  .stepbox{max-height:none}.sheet.mini{width:340px}}
+.ttl{min-width:0}.ttl b,.ttl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top .pill{white-space:nowrap;flex:none}
+@media (max-width:400px){.ttl b{font-size:15px}.ttl span{font-size:11px}.top{gap:7px;padding-left:10px;padding-right:10px}.top .pill{font-size:11px;padding:6px 8px}}
 </style></head><body>
 <div id="bg"></div>
 <div class="load" id="load">Загружаю тело… <span id="lp"></span></div>
@@ -183,9 +185,11 @@ async function getBin(name){const np=man.parts&&man.parts[name];const t=np?(awai
 const buf=await getBin('anat');
 $('load').remove();
 const [lo,hi]=man.bbox;const G={};const root=new THREE.Group();S.add(root);
-const fres=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color('#5fd3ff')},o:{value:1}},
+const SKINM=[];const skinCol=()=>document.documentElement.dataset.theme==='light'?'#2f86d0':'#5fd3ff';
+const skinTheme=()=>{const LT=document.documentElement.dataset.theme==='light';SKINM.forEach(m=>{m.uniforms.c.value.set(skinCol());m.blending=LT?THREE.NormalBlending:THREE.AdditiveBlending;m.needsUpdate=true;});};
+const fres=()=>{const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:document.documentElement.dataset.theme==='light'?THREE.NormalBlending:THREE.AdditiveBlending,uniforms:{c:{value:new THREE.Color(skinCol())},o:{value:1}},
  vertexShader:'varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}',
- fragmentShader:'uniform vec3 c;uniform float o;varying vec3 n;varying vec3 v;void main(){float f=pow(1.-abs(dot(n,v)),2.6);gl_FragColor=vec4(c*(f*1.15+.025),1.)*o;}'});
+ fragmentShader:'uniform vec3 c;uniform float o;varying vec3 n;varying vec3 v;void main(){float f=pow(1.-abs(dot(n,v)),2.6);float a=clamp(f*1.15+.025,0.,1.);gl_FragColor=vec4(c,a*o);}'});SKINM.push(m);return m;};
 const NOISE=`float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fbm(vec3 p){return .5*n3(p)+.25*n3(p*2.03)+.125*n3(p*4.01);}`;
@@ -448,7 +452,7 @@ function labels(){const svg=$('co');if(mode!=='heart'||!$('sheet').hidden&&false
       out+=`<polyline points="${ex},${i.y} ${ex+(side?-10:10)},${i.y} ${i.sx},${i.sy}" fill="none" stroke="${LT?'rgba(255,255,255,.95)':'rgba(0,0,0,.75)'}" stroke-width="3.6"/><polyline points="${ex},${i.y} ${ex+(side?-10:10)},${i.y} ${i.sx},${i.sy}" fill="none" stroke="${c}" stroke-width="1.6"/><circle cx="${i.sx}" cy="${i.sy}" r="4.6" fill="${c}" stroke-width="1.6" stroke="${LT?'#fff':'#000'}" stroke-width=".8"/>`;}}
   svg.innerHTML=out;}
 // ---------- тема: светлая / тёмная (◐ вверху), выбор помнится
-$('thm').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=t;$('thm').textContent=t==='light'?'🌙':'☀️';try{localStorage.setItem('hb.anat.theme',t)}catch(e){}};
+$('thm').onclick=()=>{const d=document.documentElement,t=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=t;$('thm').textContent=t==='light'?'🌙':'☀️';try{localStorage.setItem('hb.anat.theme',t)}catch(e){}try{skinTheme()}catch(e){}};
 $('thm').textContent=document.documentElement.dataset.theme==='light'?'🌙':'☀️';
 // ---------- quiz «Угадай» v4.26: соревнование на время, два режима, рекорд, таблица лидеров недели
 const QP=['frontal','parietal','temporal','occipital','mandible','maxilla','zygomatic','cerv','thor','lumb','sacrum','ribs','sternum','clavicle','scapula','humerus','radius','ulna','carpal','hip','femur','patella','tibia','fibula','tarsal','liver','stomach','smint','colon','pancr','gallb','spleen','kidney','bladder','rlung','llung','trachea','ventr','aorta','hemi','cbl','esoph','duoden','adrenal','diaphr','thymus'];
