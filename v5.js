@@ -124,7 +124,7 @@
     </div>
     <div class="card"><b>Все разделы</b><p class="k" style="margin:4px 0 12px">Темы, схемы, тренировки, ловушки и вариант — полным списком, как раньше.</p><button class="btn ghost" type="button" data-legacy="learn">Открыть все разделы</button></div>
     <div class="card"><b>Канал Матвея</b><p class="k" style="margin:4px 0 12px">Разборы, новые темы тренажёра и подготовка к ЕГЭ.</p><button class="btn ghost" type="button" data-chan>Открыть канал в Telegram</button></div>
-    <p class="ver5">Химбио без зубрёжки · версия 5.1.4</p>
+    <p class="ver5">Химбио без зубрёжки · версия 5.1.5</p>
   </section>
   <div class="shade" id="v5shade"></div>
   <div class="sheet" id="v5sheet" role="dialog" aria-label="Серия"></div>
@@ -375,12 +375,26 @@
     const sl = t.closest("[data-slot]"); if (sl) { shSlot = sl.dataset.slot; shSel = null; hap("sel"); rShop(); return true; }
     const by = t.closest("[data-buy]"); if (by) { const x = IT[by.dataset.buy], st = itemState(x);
       if (st === "buy" && SH5.bal >= x.price) SH5.bal -= x.price; else if (st !== "free") return true;
-      SH5.own.push(x.id); SH5.eq[x.slot] = x.id; shSave(); hap("success"); toast("⛄ Обновка: " + x.name + " — уже на снеговике"); pe("v5shop", x.id); popId = x.id; prep("shop"); popId = null; homePop = true; return true; }
+      const bal0 = SH5.bal + (st === "buy" ? x.price : 0); SH5.own.push(x.id); SH5.eq[x.slot] = x.id; shSave(); hap("success"); buyFx(x, bal0); pe("v5shop", x.id); popId = x.id; prep("shop"); popId = null; homePop = true; return true; }
     const wr = t.closest("[data-wear]"); if (wr) { const x = IT[wr.dataset.wear]; if (SH5.eq[x.slot] === x.id) delete SH5.eq[x.slot]; else { SH5.eq[x.slot] = x.id; popId = x.id; homePop = true; } shSave(); hap("light"); rShop(); popId = null; return true; }
     const cl = t.closest("[data-claim]"); if (cl) { qDay(); const q = QUESTS().find((z) => z.id === cl.dataset.claim);
       if (q && q.n >= q.of && !SH5.q.got.includes(q.id)) { SH5.q.got.push(q.id); SH5.bal += q.r; shSave(); hap("success"); rain(14); toast("+" + q.r + " 🍊 за задание"); pe("v5quest", q.id); }
       prep(cur); return true; }
     return false;
+  }
+  /* 5.1.5: анимация покупки — вспышка, вещь крупно с лучами, салют из мандаринов и снежинок, баланс отсчитывается */
+  function buyFx(x, bal0) {
+    if (RM) { toast("⛄ Обновка: " + x.name + " — уже на снеговике"); return; }
+    const o = document.createElement("div"); o.className = "v5-buy"; o.setAttribute("aria-hidden", "true");
+    let parts = ""; const E = ["🍊", "✨", "❄️", "⭐", "🍊", "🎉"];
+    for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2 + Math.random() * 0.3, r = 140 + Math.random() * 150;
+      parts += `<i style="--dx:${(Math.cos(a) * r).toFixed(0)}px;--dy:${(Math.sin(a) * r).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(0.25 + Math.random() * 0.12).toFixed(2)}s;font-size:${18 + Math.random() * 16}px">${E[i % E.length]}</i>`; }
+    o.innerHTML = `<div class="bf-flash"></div><div class="bf-rays"></div><div class="bf-card"><div class="bf-it">${solo(x)}</div><b>Обновка!</b><span>${x.name}</span></div><div class="bf-parts">${parts}</div>`;
+    root.appendChild(o);
+    o.addEventListener("click", () => o.remove());
+    setTimeout(() => o.classList.add("out"), 1500); setTimeout(() => o.remove(), 1900);
+    const pills = $$("[data-bal]"), b1 = SH5.bal, t0 = performance.now();
+    if (bal0 !== b1) { const tick = (n) => { const k = Math.min(1, (n - t0) / 900), v = Math.round(bal0 + (b1 - bal0) * (1 - Math.pow(1 - k, 3))); pills.forEach((p) => { p.textContent = "🍊 " + v; p.classList.toggle("bal-anim", k < 1); }); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
   }
   /* ── прогресс ── */
   const HC = (r) => r == null ? "none" : r >= 1 ? "#1f9d64" : r >= .6 ? "#7cc08f" : r >= .3 ? "#f0b429" : "#e8743b";
