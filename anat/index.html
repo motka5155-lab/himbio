@@ -527,7 +527,7 @@ function setMode(m){if(m!=='heart'){hemi.intensity=.6;rim.intensity=2.2;key.inte
   else if(m==='explode'){shelfCam(false);ctl.autoRotate=false;}
   else {setView(BODY,V(.9,1.05,3.4));ctl.autoRotate=m==='atlas';}
   applyVis();}
-document.querySelectorAll('#tabs [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));$('eryb').onclick=()=>{const q=new URLSearchParams(location.search);location.replace('../ery/index.html?v=5400&back=anat&theme='+(q.get('theme')||'light'));};
+document.querySelectorAll('#tabs [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));$('eryb').onclick=()=>{const q=new URLSearchParams(location.search);location.replace('../ery/index.html?v=5500&back=anat&theme='+(q.get('theme')||'light'));};
 function setCut(on){cut=on;if(on)$('cutd').value=SC[scn].def;cutPlane.normal.set(...SC[scn].n);$('bcut').classList.toggle('on',on);$('cutrow').hidden=!on;cutPlane.constant=on?cutZ():1;applyVis();}
 const cutZ=()=>{const [a,b]=SC[scn].rng;return a-$('cutd').value/100*(a-b);};
 $('bcut').onclick=()=>setCut(!cut);

@@ -75,7 +75,7 @@ if (window.HB_YM) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./v5.css?v=5400">
+<link rel="stylesheet" href="./v5.css?v=5500">
 <style>
 /* Layout: шапка приложения (предмет + вкладки) → список модулей / модуль «лист в клетку» с карточкой / ловушки. Стиль «Тетрадь». */
 :root {
@@ -1584,7 +1584,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <header class="app-head">
     <div class="brand">
       <h1>Химбио без зубрёжки</h1>
-      <span class="ver" id="ver">v5.4</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
+      <span class="ver" id="ver">v5.5</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
     </div>
     <div class="subj" role="group" aria-label="Предмет">
       <button type="button" id="s-chem" aria-pressed="true">Химия</button>
@@ -1665,7 +1665,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="foot">
-    <p>Версия 5.4. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
+    <p>Версия 5.5. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
   </footer>
 </div>
 
@@ -2360,8 +2360,8 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   function hbOpenAnat(how, scn) {
     if (anOv) return; hbDay();
     anOv = document.createElement("div"); anOv.className = "anat-ov";
-    const ery = scn === "ery";
-    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>' + (ery ? "Готовлю кровоток…" : "Загружаю тело человека…") + '</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="' + (ery ? "ery/index.html?v=5400&tt=" + tgTopPx() : "anat/index.html?embed=1&v=5400") + (scn && !ery ? (scn.charAt(0) === "&" ? scn : "&scn=" + scn) : "") + "&theme=" + (document.documentElement.dataset.theme === "dark" ? "dark" : "light") + '"></iframe>';
+    const ery = /^ery/.test(scn || ""), eq = ery ? scn.split("-") : [];
+    anOv.innerHTML = '<div class="l3d-load"><div class="l3d-load-in"><div class="spin"></div><b>' + (ery ? "Готовлю кровоток…" : "Загружаю тело человека…") + '</b><span>В первый раз — несколько секунд</span></div></div><iframe title="Анатомия 3D" allow="fullscreen" src="' + (ery ? "ery/index.html?v=5500&tt=" + tgTopPx() + (eq[1] ? "&m=" + (+eq[1] || 1) : "") + (eq[2] ? "&t=" + (+eq[2] || 0) : "") : "anat/index.html?embed=1&v=5500") + (scn && !ery ? (scn.charAt(0) === "&" ? scn : "&scn=" + scn) : "") + "&theme=" + (document.documentElement.dataset.theme === "dark" ? "dark" : "light") + '"></iframe>';
     document.body.appendChild(anOv); document.body.style.overflow = "hidden";
     try { if (window.hbPE) window.hbPE("anat", how); } catch (e) {}
   }
@@ -2373,6 +2373,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     else if (d.hb === "anat-seen" && d.k) hbExplore("anat:" + d.k, "anat");
     /* v5.4: «Путешествие эритроцита» */
     else if (d.hb === "ery-start") { try { window.hbPE && window.hbPE("ery", "start"); } catch (er) {} }
+    else if (d.hb === "ery-duel") { try { window.hbPE && window.hbPE("ery", "duel"); } catch (er) {} }
     else if (d.hb === "ery-finish") { try { if (d.gift && window.HB5) window.HB5.addBal(Math.min(15, +d.gift || 0)); window.hbPE && window.hbPE("ery", "finish"); } catch (er) {} }
     else if (d.hb === "ery-task") { try { d.ok && hbRight("anatq", null, "anatq:ery:" + Date.now()); } catch (er) {} }
     else if (d.hb === "anat-right") { try { hbRight("anatq", null, "anatq:" + d.k + ":" + Date.now()); } catch (er) {} }
@@ -9508,6 +9509,6 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
 <script src="./shorts.js?v=5003"></script>
 <script src="./pomo.js?v=5200"></script>
 <script src="./itogi.js?v=5300"></script>
-<script src="./v5.js?v=5400"></script>
+<script src="./v5.js?v=5500"></script>
 </body>
 </html>

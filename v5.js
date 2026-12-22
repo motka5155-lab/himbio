@@ -128,7 +128,7 @@
     </div>
     <div class="card"><b>Все разделы</b><p class="k" style="margin:4px 0 12px">Темы, схемы, тренировки, ловушки и вариант — полным списком, как раньше.</p><button class="btn ghost" type="button" data-legacy="learn">Открыть все разделы</button></div>
     <div class="card"><b>Канал Матвея</b><p class="k" style="margin:4px 0 12px">Разборы, новые темы тренажёра и подготовка к ЕГЭ.</p><button class="btn ghost" type="button" data-chan>Открыть канал в Telegram</button></div>
-    <p class="ver5">Химбио без зубрёжки · версия 5.4</p>
+    <p class="ver5">Химбио без зубрёжки · версия 5.5</p>
   </section>
   <div class="shade" id="v5shade"></div>
   <div class="sheet" id="v5sheet" role="dialog" aria-label="Серия"></div>
@@ -245,7 +245,7 @@
   function rHub(i) {
     const h = HUB[i]; if (!h) return;
     $("#hubT").textContent = h[0];
-    $("#hubBody").innerHTML = `<p class="k" style="margin:-4px 2px 12px">${h[1]}</p>` + (+i === 2 ? '<button class="hub hubgame" type="button" data-anat="ery"><b>Путешествие эритроцита</b><span>Игра: лети по сосудам и доставь кислород мозгу</span><i>+15 🍊 в день</i></button>' : "") + h[2].map((x) => `<button class="scene" type="button" data-3d="${x[2]}|${esc(x[3])}"><span style="display:flex;flex-direction:column;gap:3px;text-align:left"><span>${x[0]}</span><span class="k" style="font-weight:500">${x[1]}</span></span><span class="k">→</span></button>`).join("");
+    $("#hubBody").innerHTML = `<p class="k" style="margin:-4px 2px 12px">${h[1]}</p>` + (+i === 2 ? '<button class="hub hubgame" type="button" data-anat="ery"><b>Путешествие эритроцита</b><span>Игра: доставь кислород мозгу и обгони друга</span><i>+15 🍊 в день</i></button>' : "") + h[2].map((x) => `<button class="scene" type="button" data-3d="${x[2]}|${esc(x[3])}"><span style="display:flex;flex-direction:column;gap:3px;text-align:left"><span>${x[0]}</span><span class="k" style="font-weight:500">${x[1]}</span></span><span class="k">→</span></button>`).join("");
   }
   function open3d(kind, arg) {
     try {
@@ -631,7 +631,7 @@
 
   /* ── ссылка ?start=ery: новичок сначала проходит анкету, потом попадает в игру ── */
   let eryWait = 0;
-  function eryGo() { if (!eryWait) return; let n = 0; const go = () => { if (document.body.classList.contains("locked")) { if (n++ < 600) setTimeout(go, 1000); return; } eryWait = 0; open3d("anat", "ery"); }; setTimeout(go, 1300); }
+  function eryGo() { if (!eryWait) return; let n = 0; const go = () => { if (document.body.classList.contains("locked")) { if (n++ < 600) setTimeout(go, 1000); return; } const a = eryWait; eryWait = 0; open3d("anat", a); }; setTimeout(go, 1300); }
 
   /* ── старт ── */
   function start() {
@@ -640,7 +640,7 @@
     shortsRow();
     if (!SEASON || !snowOn) g.style.display = "none";
     const h = window.HB_START || (location.hash.length > 1 && location.hash.indexOf("=") < 0 ? location.hash.slice(1) : "");
-    if (h && h !== "home" && h !== "v5" && h !== "pomo" && h !== "itogi" && h !== "ery") {
+    if (h && h !== "home" && h !== "v5" && h !== "pomo" && h !== "itogi" && !/^ery/.test(h)) {
       /* ссылка из бота ведёт в раздел — открываем его, оболочка ждёт под нижним меню */
       cur = "home"; prep("home"); $("#home").classList.add("on");
       legacy = true; document.body.classList.add("v5-legacy");
@@ -651,8 +651,7 @@
     document.body.classList.add("v5-on");
     show(prof.done ? "home" : "o1");
     if (h === "itogi" && prof.done && window.HBYEAR) { if (window.HBYEAR.ok()) setTimeout(() => window.HBYEAR.open(), 1500); else setTimeout(() => toast(window.HBYEAR.on ? "Реши пару заданий, и твои итоги появятся здесь" : "Итоги года откроются в декабре"), 1800); }
-    if (h === "ery") eryWait = 1;
-    if (h === "ery" && prof.done) eryGo();
+    if (/^ery/.test(h)) { eryWait = h; if (prof.done) eryGo(); }
     if (h === "pomo" && prof.done && window.HBPM) setTimeout(() => window.HBPM.open(), 1500);
     if (SEASON && snowOn) { setTimeout(() => { garlandIn(); snowFromTop(); kick(); }, 900); }
   }

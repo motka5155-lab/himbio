@@ -100,11 +100,11 @@ export function cellMat(o = {}) {
 }
 export function glowTex() { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,255,255,.42)'); g.addColorStop(.6, 'rgba(255,255,255,.09)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); }
 // полулунный клапан: три кармашка, set(0) закрыт, set(1) открыт
-export function valve(R, mat) {
-  const G = new THREE.Group(), nu = 22, nv = 12, A = [];
-  for (let q = 0; q < 3; q++) {
+export function valve(R, mat, n = 3) {
+  const W = 6.28318 / n, G = new THREE.Group(), nu = 22, nv = 12, A = [];
+  for (let q = 0; q < n; q++) {
     const T = [], g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array((nu + 1) * (nv + 1) * 3), 3));
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * (nu + 1) + i; T.push(a, a + 1, a + nu + 2, a, a + nu + 2, a + nu + 1); } g.setIndex(T); A.push(g); const m = new THREE.Mesh(g, mat); m.frustumCulled = false; G.add(m);
   }
-  G.set = (o) => { for (let q = 0; q < 3; q++) { const a0 = q * 2.0944 + 1.5708, P = A[q].attributes.position; let n = 0; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, a = a0 + u * 2.0944, s = u < .5 ? u * 2 : 2 - u * 2, ea = u < .5 ? a0 : a0 + 2.0944, ca = Math.cos(a), sa = Math.sin(a), ex = Math.cos(ea) * R * (1 - s) * (1 - o) + ca * R * .93 * o, ey = Math.sin(ea) * R * (1 - s) * (1 - o) + sa * R * .93 * o, ez = -(1 - o) - R * o, b = Math.sin(v * Math.PI) * Math.sin(u * Math.PI), k = 1 + b * .06 * o; P.setXYZ(n++, (ca * R * (1 - v) + ex * v) * k, (sa * R * (1 - v) + ey * v) * k, ez * v + b * R * .42 * (1 - o)); } P.needsUpdate = true; A[q].computeVertexNormals(); } }; G.set(0); return G;
+  G.set = (o) => { for (let q = 0; q < n; q++) { const a0 = q * W + (n === 2 ? 0 : 1.5708), P = A[q].attributes.position; let c = 0; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, a = a0 + u * W, s = u < .5 ? u * 2 : 2 - u * 2, ea = u < .5 ? a0 : a0 + W, ca = Math.cos(a), sa = Math.sin(a), ex = Math.cos(ea) * R * (1 - s) * (1 - o) + ca * R * .93 * o, ey = Math.sin(ea) * R * (1 - s) * (1 - o) + sa * R * .93 * o, ez = -(1 - o) - R * o, b = Math.sin(v * Math.PI) * Math.sin(u * Math.PI), k = 1 + b * .06 * o; P.setXYZ(c++, (ca * R * (1 - v) + ex * v) * k, (sa * R * (1 - v) + ey * v) * k, ez * v + b * R * .42 * (1 - o)); } P.needsUpdate = true; A[q].computeVertexNormals(); } }; G.set(0); return G;
 }
