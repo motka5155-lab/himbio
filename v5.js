@@ -61,6 +61,7 @@
   <section class="scr" id="home">
     <div class="top"><div class="h" id="v5hello"></div><button class="pill streak" data-streak type="button"></button></div>
     <div class="card" id="v5goal"></div>
+    <div data-yban></div>
     <div class="card" id="v5pomo"></div>
     <div class="card" id="v5quests"></div>
     <div class="card" id="v5bankc"></div>
@@ -120,13 +121,14 @@
   <section class="scr" id="profile">
     <div class="top"><div class="h">Профиль</div></div>
     <div class="card" style="display:flex;gap:12px;align-items:center"><div class="ava" style="width:52px;height:52px;font-size:20px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#3a7bd5);display:grid;place-items:center;color:#fff;font-weight:800;flex:none" id="profAva"></div><div style="flex:1"><b style="font-size:17px" id="profName"></b><div class="k" id="profGoal"></div></div><button class="btn ghost small" style="width:auto;padding:9px 14px" type="button" data-redo>Изменить</button></div>
+    <div data-yban></div>
     <div class="card"><b>Оформление</b>
       <div class="tog" style="margin-top:6px"><span>Тема</span><div class="seg sm" id="v5theme"><button type="button" data-th="auto">Авто</button><button type="button" data-th="light">Светлая</button><button type="button" data-th="dark">Тёмная</button></div></div>
       <div class="tog" id="v5snowRow"><span>Снег и гирлянда</span><button type="button" class="sw" id="v5snowSw" aria-label="Снег"></button></div>
     </div>
     <div class="card"><b>Все разделы</b><p class="k" style="margin:4px 0 12px">Темы, схемы, тренировки, ловушки и вариант — полным списком, как раньше.</p><button class="btn ghost" type="button" data-legacy="learn">Открыть все разделы</button></div>
     <div class="card"><b>Канал Матвея</b><p class="k" style="margin:4px 0 12px">Разборы, новые темы тренажёра и подготовка к ЕГЭ.</p><button class="btn ghost" type="button" data-chan>Открыть канал в Telegram</button></div>
-    <p class="ver5">Химбио без зубрёжки · версия 5.2</p>
+    <p class="ver5">Химбио без зубрёжки · версия 5.3</p>
   </section>
   <div class="shade" id="v5shade"></div>
   <div class="sheet" id="v5sheet" role="dialog" aria-label="Серия"></div>
@@ -151,6 +153,7 @@
     if (id === "profile") rProf();
     if (id === "cards") rCards();
     if (id === "shop") rShop();
+    if ((id === "home" || id === "profile") && window.HBYEAR) $("#" + id + " [data-yban]").innerHTML = window.HBYEAR.banner();
     if ((id === "home" || id === "progress") && window.HBPM && root.isConnected) window.HBPM.paint();
     $$("[data-bal]").forEach((b) => (b.textContent = "🍊 " + SH5.bal));
     if (ONB.includes(id)) rOnb(id);
@@ -633,7 +636,7 @@
     shortsRow();
     if (!SEASON || !snowOn) g.style.display = "none";
     const h = window.HB_START || (location.hash.length > 1 && location.hash.indexOf("=") < 0 ? location.hash.slice(1) : "");
-    if (h && h !== "home" && h !== "v5" && h !== "pomo") {
+    if (h && h !== "home" && h !== "v5" && h !== "pomo" && h !== "itogi") {
       /* ссылка из бота ведёт в раздел — открываем его, оболочка ждёт под нижним меню */
       cur = "home"; prep("home"); $("#home").classList.add("on");
       legacy = true; document.body.classList.add("v5-legacy");
@@ -643,6 +646,7 @@
     }
     document.body.classList.add("v5-on");
     show(prof.done ? "home" : "o1");
+    if (h === "itogi" && prof.done && window.HBYEAR) { if (window.HBYEAR.ok()) setTimeout(() => window.HBYEAR.open(), 1500); else setTimeout(() => toast(window.HBYEAR.on ? "Реши пару заданий, и твои итоги появятся здесь" : "Итоги года откроются в декабре"), 1800); }
     if (h === "pomo" && prof.done && window.HBPM) setTimeout(() => window.HBPM.open(), 1500);
     if (SEASON && snowOn) { setTimeout(() => { garlandIn(); snowFromTop(); kick(); }, 900); }
   }
@@ -680,6 +684,6 @@
     const p = document.createElement("i"); p.style.left = x + "px"; $("#v5prints").appendChild(p); setTimeout(() => p.remove(), 2600);
   }
   document.addEventListener("visibilitychange", walkKick);
-  window.HB5 = { show, toLegacy, leaveLegacy, refresh: () => cur && !ONB.includes(cur) && prep(cur), addBal: (n) => { SH5.bal += n; shSave(); $$("[data-bal]").forEach((b) => (b.textContent = "🍊 " + SH5.bal)); } };
+  window.HB5 = { man: () => ({ svg: manSvg(SH5.eq), defs: SM.defs }), show, toLegacy, leaveLegacy, refresh: () => cur && !ONB.includes(cur) && prep(cur), addBal: (n) => { SH5.bal += n; shSave(); $$("[data-bal]").forEach((b) => (b.textContent = "🍊 " + SH5.bal)); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -75,7 +75,7 @@ if (window.HB_YM) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="./v5.css?v=5200">
+<link rel="stylesheet" href="./v5.css?v=5300">
 <style>
 /* Layout: шапка приложения (предмет + вкладки) → список модулей / модуль «лист в клетку» с карточкой / ловушки. Стиль «Тетрадь». */
 :root {
@@ -1584,7 +1584,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <header class="app-head">
     <div class="brand">
       <h1>Химбио без зубрёжки</h1>
-      <span class="ver" id="ver">v5.2</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
+      <span class="ver" id="ver">v5.3</span><span class="sk-chip" id="sk-chip" hidden></span><button type="button" class="fs-btn" id="fsbtn" hidden>⛶ На весь экран</button>
     </div>
     <div class="subj" role="group" aria-label="Предмет">
       <button type="button" id="s-chem" aria-pressed="true">Химия</button>
@@ -1665,7 +1665,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
   <div class="toast" id="toast" role="status" hidden></div>
 
   <footer class="foot">
-    <p>Версия 5.2. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
+    <p>Версия 5.3. Тренажёр сделал выпускник, сдающий ЕГЭ по химии и биологии. Реакции проверены вручную.</p>
   </footer>
 </div>
 
@@ -9376,6 +9376,12 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
     if (!api || !initData) return;
     try { fetch(api + "/pomo?a=" + (+o.a || 0) + "&b=" + (+o.b || 0) + "&k=" + (o.k || ""), { method: "POST", headers: { "content-type": "text/plain" }, body: initData, keepalive: true }).catch(() => {}); } catch (e) {}
   };
+  /* v5.3: «Итоги года» — картинка для сторис: Телеграму нужна ссылка, поэтому кладём её боту на 3 дня */
+  if (api && initData) window.hbYc = async function (blob) {
+    const b64 = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1]); f.onerror = no; f.readAsDataURL(blob); });
+    const r = await fetch(api + "/card", { method: "POST", headers: { "content-type": "text/plain" }, body: initData + "\n" + b64 }), j = await r.json();
+    if (!j.ok) throw new Error(j.reason || "card"); return j.url;
+  };
   window.hbAq = async function (score) {
     if (!api || !initData) return { ok: false, reason: "offline" };
     const r = await fetch(api + "/aq?s=" + (+score || 0), { method: "POST", headers: { "content-type": "text/plain" }, body: initData });
@@ -9495,6 +9501,7 @@ mark.h-new { color: inherit; background: var(--ok-soft); border-radius: 5px; pad
 </script>
 <script src="./shorts.js?v=5003"></script>
 <script src="./pomo.js?v=5200"></script>
-<script src="./v5.js?v=5200"></script>
+<script src="./itogi.js?v=5300"></script>
+<script src="./v5.js?v=5300"></script>
 </body>
 </html>
