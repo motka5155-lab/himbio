@@ -61,6 +61,7 @@
   <section class="scr" id="home">
     <div class="top"><div class="h" id="v5hello"></div><button class="pill streak" data-streak type="button"></button></div>
     <div class="card" id="v5goal"></div>
+    <div class="card" id="v5pomo"></div>
     <div class="card" id="v5quests"></div>
     <div class="card" id="v5bankc"></div>
     <div class="row" style="margin-bottom:10px">
@@ -111,6 +112,7 @@
   <section class="scr" id="progress">
     <div class="top"><div class="h">Прогресс</div><button class="pill streak" data-streak type="button"></button></div>
     <div class="card" id="v5days"></div>
+    <div class="card" id="v5focus"></div>
     <div class="seg" data-seg><button type="button" data-sj="chem">Химия</button><button type="button" data-sj="bio">Биология</button></div>
     <div class="card" id="v5heat"></div>
     <div class="card" id="v5errs"></div>
@@ -124,7 +126,7 @@
     </div>
     <div class="card"><b>Все разделы</b><p class="k" style="margin:4px 0 12px">Темы, схемы, тренировки, ловушки и вариант — полным списком, как раньше.</p><button class="btn ghost" type="button" data-legacy="learn">Открыть все разделы</button></div>
     <div class="card"><b>Канал Матвея</b><p class="k" style="margin:4px 0 12px">Разборы, новые темы тренажёра и подготовка к ЕГЭ.</p><button class="btn ghost" type="button" data-chan>Открыть канал в Telegram</button></div>
-    <p class="ver5">Химбио без зубрёжки · версия 5.1.5</p>
+    <p class="ver5">Химбио без зубрёжки · версия 5.2</p>
   </section>
   <div class="shade" id="v5shade"></div>
   <div class="sheet" id="v5sheet" role="dialog" aria-label="Серия"></div>
@@ -149,6 +151,7 @@
     if (id === "profile") rProf();
     if (id === "cards") rCards();
     if (id === "shop") rShop();
+    if ((id === "home" || id === "progress") && window.HBPM && root.isConnected) window.HBPM.paint();
     $$("[data-bal]").forEach((b) => (b.textContent = "🍊 " + SH5.bal));
     if (ONB.includes(id)) rOnb(id);
     $$("[data-streak]").forEach((b) => { const s = streak(); b.textContent = SI() + " " + s.n + (id === "progress" ? " " + plDays(s.n) : ""); });
@@ -630,7 +633,7 @@
     shortsRow();
     if (!SEASON || !snowOn) g.style.display = "none";
     const h = window.HB_START || (location.hash.length > 1 && location.hash.indexOf("=") < 0 ? location.hash.slice(1) : "");
-    if (h && h !== "home" && h !== "v5") {
+    if (h && h !== "home" && h !== "v5" && h !== "pomo") {
       /* ссылка из бота ведёт в раздел — открываем его, оболочка ждёт под нижним меню */
       cur = "home"; prep("home"); $("#home").classList.add("on");
       legacy = true; document.body.classList.add("v5-legacy");
@@ -640,6 +643,7 @@
     }
     document.body.classList.add("v5-on");
     show(prof.done ? "home" : "o1");
+    if (h === "pomo" && prof.done && window.HBPM) setTimeout(() => window.HBPM.open(), 1500);
     if (SEASON && snowOn) { setTimeout(() => { garlandIn(); snowFromTop(); kick(); }, 900); }
   }
   /* iOS: клавиатура сдвигает страницу — в оболочке возвращаем её на место */
@@ -676,6 +680,6 @@
     const p = document.createElement("i"); p.style.left = x + "px"; $("#v5prints").appendChild(p); setTimeout(() => p.remove(), 2600);
   }
   document.addEventListener("visibilitychange", walkKick);
-  window.HB5 = { show, toLegacy, leaveLegacy, refresh: () => cur && prep(cur) };
+  window.HB5 = { show, toLegacy, leaveLegacy, refresh: () => cur && !ONB.includes(cur) && prep(cur), addBal: (n) => { SH5.bal += n; shSave(); $$("[data-bal]").forEach((b) => (b.textContent = "🍊 " + SH5.bal)); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

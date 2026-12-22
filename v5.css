@@ -422,3 +422,4 @@ body.v5-legacy .app-head{padding-top:calc(14px + var(--tg-top,0px))}
 #v5 .bf-parts i{position:absolute;left:0;top:0;font-style:normal;transform:translate(-50%,-50%) scale(.3);opacity:0;animation:bfBurst 1.15s cubic-bezier(.15,.8,.3,1) both}
 @keyframes bfBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 60px)) rotate(var(--r)) scale(1)}}
 #v5 .bal-anim{transform:scale(1.15);transition:transform .2s}
+#v5 #v5goal .bar{margin-right:0!important}
