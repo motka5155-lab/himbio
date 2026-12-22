@@ -139,7 +139,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <div id="bg"></div>
 <div class="load" id="load">Загружаю тело… <span id="lp"></span></div>
 <div class="top"><button class="back">‹</button><div class="ttl"><b>Анатомия 3D</b><span id="sub">тапни на любой орган</span></div><button class="back thm" id="thm" type="button" aria-label="Светлая или тёмная тема" title="Светлая / тёмная тема">🌙</button><span class="pill" id="cnt">0 / 92 изучено</span></div>
-<div class="tabs" id="tabs"><button data-m="atlas" class="on">Атлас</button><button data-m="explode">Разбери</button><button data-m="heart">Органы</button><button data-m="quiz">Угадай</button></div>
+<div class="tabs" id="tabs"><button data-m="atlas" class="on">Атлас</button><button data-m="explode">Разбери</button><button data-m="heart">Органы</button><button data-m="quiz">Угадай</button><button id="eryb" type="button">Игра</button></div>
 <div class="orgs" id="orgs" hidden><button data-s="heart" class="on">❤️ Сердце</button><button data-s="brain">🧠 Мозг</button><button data-s="kidney">🫘 Почка</button><button data-s="nephron">🔬 Нефрон</button><button data-s="lungs">🫁 Лёгкие</button><button data-s="stomach">🍽 Желудок</button><button data-s="gland">🧫 Железа желудка</button><button data-s="villus">🌿 Ворсинки</button><button data-s="eye">👁 Глаз</button><button data-s="spine">⚡ Рефлекс</button><button data-s="neuron">🧬 Нейрон и нерв</button><button data-s="skin">🧴 Кожа</button><button data-s="bone">🦴 Кость</button><button data-s="joints">🦵 Суставы</button><button data-s="muscle">💪 Мышца</button><button data-s="cycle">🫀 Цикл сердца + ЭКГ</button><button data-s="male">♂ Мужская половая</button><button data-s="female">♀ Женская половая</button></div>
 <div class="credit">3D-модели: BodyParts3D, © DBCLS</div>
 <div class="legend" id="legend" hidden></div>
@@ -527,7 +527,7 @@ function setMode(m){if(m!=='heart'){hemi.intensity=.6;rim.intensity=2.2;key.inte
   else if(m==='explode'){shelfCam(false);ctl.autoRotate=false;}
   else {setView(BODY,V(.9,1.05,3.4));ctl.autoRotate=m==='atlas';}
   applyVis();}
-document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('#tabs [data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));$('eryb').onclick=()=>{const q=new URLSearchParams(location.search);location.replace('../ery/index.html?v=5400&back=anat&theme='+(q.get('theme')||'light'));};
 function setCut(on){cut=on;if(on)$('cutd').value=SC[scn].def;cutPlane.normal.set(...SC[scn].n);$('bcut').classList.toggle('on',on);$('cutrow').hidden=!on;cutPlane.constant=on?cutZ():1;applyVis();}
 const cutZ=()=>{const [a,b]=SC[scn].rng;return a-$('cutd').value/100*(a-b);};
 $('bcut').onclick=()=>setCut(!cut);

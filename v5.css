@@ -423,3 +423,4 @@ body.v5-legacy .app-head{padding-top:calc(14px + var(--tg-top,0px))}
 @keyframes bfBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 60px)) rotate(var(--r)) scale(1)}}
 #v5 .bal-anim{transform:scale(1.15);transition:transform .2s}
 #v5 #v5goal .bar{margin-right:0!important}
+#v5 .hubgame{background:linear-gradient(90deg,rgba(60,4,14,.86),rgba(60,4,14,.12) 85%),url(ery/cover.jpg) 50% 45%/cover;margin-bottom:12px}#v5 .hubgame b,#v5 .hubgame span{position:relative;color:#fff}
