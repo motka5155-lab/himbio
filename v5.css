@@ -424,3 +424,5 @@ body.v5-legacy .app-head{padding-top:calc(14px + var(--tg-top,0px))}
 #v5 .bal-anim{transform:scale(1.15);transition:transform .2s}
 #v5 #v5goal .bar{margin-right:0!important}
 #v5 .hubgame{background:linear-gradient(90deg,rgba(60,4,14,.86),rgba(60,4,14,.12) 85%),url(ery/cover.jpg) 50% 45%/cover;margin-bottom:12px}#v5 .hubgame b,#v5 .hubgame span{position:relative;color:#fff}
+
+#v5 .hubswap{background:linear-gradient(90deg,rgba(20,50,96,.9),rgba(20,50,96,.05) 80%),url(swap/cover.jpg) 50% 50%/cover}
