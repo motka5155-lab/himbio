@@ -535,7 +535,7 @@
     if (t.closest("#v5snowSw")) { setSnow(!snowOn); rProf(); hap("sel"); return; }
     const gl = t.closest("[data-goal]"); if (gl) { try { localStorage.setItem("hb.goal.v1", gl.dataset.goal); } catch (er) {} rProg(); hap("sel"); return; }
     if (t.closest("[data-redo]")) { hist = []; show("o1"); return; }
-    if (t.closest("[data-v5done]")) { prof.done = 1; saveProf(); pe("v5onb", "done"); hist = []; show("home"); eryGo(); return; }
+    if (t.closest("[data-v5done]")) { prof.done = 1; saveProf(); pe("v5onb", "done"); hist = []; show("home"); eryGo(); yrGo(); return; }
     if (t.closest("[data-chan]")) { const u = "https://t.me/matveri_md"; try { const w = tgw(); if (w && w.openTelegramLink) return w.openTelegramLink(u); } catch (er) {} window.open(u, "_blank", "noopener"); return; }
     const v = t.closest("[data-video]"); if (v) { openPlayer(v.dataset.video); return; }
     if (t.closest("[data-back]")) { show(hist.pop() || "home", e, true); return; }
@@ -630,7 +630,8 @@
   document.addEventListener("visibilitychange", kick);
 
   /* ── ссылка ?start=ery: новичок сначала проходит анкету, потом попадает в игру ── */
-  let eryWait = 0;
+  let eryWait = 0, yrWait = 0;
+  function yrGo() { if (!yrWait) return; let n = 0; const go = () => { if (document.body.classList.contains("locked")) { if (n++ < 600) setTimeout(go, 1000); return; } yrWait = 0; if (window.HBYEAR.ok()) window.HBYEAR.open(); else toast("Итоги года откроются в декабре"); }; setTimeout(go, 1500); }
   function eryGo() { if (!eryWait) return; let n = 0; const go = () => { if (document.body.classList.contains("locked")) { if (n++ < 600) setTimeout(go, 1000); return; } const a = eryWait; eryWait = 0; open3d("anat", a); }; setTimeout(go, 1300); }
 
   /* ── старт ── */
@@ -650,7 +651,7 @@
     }
     document.body.classList.add("v5-on");
     show(prof.done ? "home" : "o1");
-    if (h === "itogi" && prof.done && window.HBYEAR) { if (window.HBYEAR.ok()) setTimeout(() => window.HBYEAR.open(), 1500); else setTimeout(() => toast(window.HBYEAR.on ? "Реши пару заданий, и твои итоги появятся здесь" : "Итоги года откроются в декабре"), 1800); }
+    if (h === "itogi" && window.HBYEAR) { yrWait = 1; if (prof.done) yrGo(); }
     if (/^(ery|swap)/.test(h)) { eryWait = h; if (prof.done) eryGo(); }
     if (h === "pomo" && prof.done && window.HBPM) setTimeout(() => window.HBPM.open(), 1500);
     if (SEASON && snowOn) { setTimeout(() => { garlandIn(); snowFromTop(); kick(); }, 900); }
